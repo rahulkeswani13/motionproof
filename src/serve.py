@@ -13,7 +13,7 @@ REPORTS = {
     "specs_manifest": "specs/manifest.json",
 }
 PUBLIC = set(REPORTS.values()) | {"runs/dashboard_data.json", "ui/index.html",
-                                  "ui/app.js", "ui/styles.css"}
+                                  "ui/app.js", "ui/styles.css", "assets/demo/wheel_rotation_compare.mp4"}
 
 
 def dashboard():

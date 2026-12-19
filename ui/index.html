@@ -20,23 +20,24 @@
     }
     applyTheme(savedTheme);
   </script>
-  <title>MotionProof · SELENE Rover</title>
+  <title>MotionProof · How Savant found a fault across six rover wheels</title>
+  <meta name="description" content="Compare two SubQ Savant audits of the SELENE rover. See how the complete design helped Savant trace a wheel fault and how independent motion tests checked the repair.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../ui/styles.css">
   <script defer src="../ui/app.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to audit</a>
-  <header id="motion">
+  <header>
     <div class="wrap mast">
-      <a class="brand" href="#motion" translate="no">
+      <a class="brand" href="#overview" translate="no">
         <svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true">
           <path fill="currentColor" fill-rule="evenodd" d="M18 1 32.72 9.5v17L18 35 3.28 26.5v-17ZM18 10a8 8 0 1 0 0 16 8 8 0 1 0 0-16ZM18 4.2a2 2 0 1 0 0 4 2 2 0 1 0 0-4ZM7.8 21.9a2 2 0 1 0 0 4 2 2 0 1 0 0-4ZM28.2 21.9a2 2 0 1 0 0 4 2 2 0 1 0 0-4Z"/>
           <path d="m14 18 3 3 5-6" fill="none" stroke="currentColor" stroke-width="2.3"/>
         </svg>MotionProof
       </a>
       <nav aria-label="Audit sections">
-        <a href="#motion" aria-current="location">Motion</a><a href="#joints">Joints</a><a href="#runs">Runs</a><a href="#findings">Findings</a><a href="#specs">Specs</a>
+        <a href="#overview" aria-current="location">Overview</a><a href="#motion">Motion</a><a href="#runs">Runs</a><a href="#joints">Joints</a><a href="#findings">Findings</a><a href="#specs">Specs</a>
       </nav>
       <div class="utilities">
         <button id="reload" aria-label="Reload reports" title="Reload reports"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1 7M20 4v6h-6"/></svg></button>
@@ -49,12 +50,35 @@
   </header>
   <main class="wrap" id="main">
     <div id="notice" role="alert" hidden></div>
-    <div class="overview">
+    <div class="overview" id="overview">
       <div class="project">
-        <h1>SELENE Rover <span>Rover-v7.solidcraft</span></h1>
-        <p id="subtitle">1,395 solids · 0 CAD errors · 12 specs · 415 pages</p>
+        <p class="entry">SubQ Contextmaxxing Competition</p>
+        <h1 id="headline">Can Savant spot a fault that only appears in motion?</h1>
+        <p id="story">MotionProof checks how the parts of a 3D design move together before anyone builds it.</p>
+        <div id="coverage" aria-live="polite"></div>
+        <div class="actions">
+          <button id="playTest" aria-haspopup="dialog">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4 20 12 6 20Z" fill="currentColor"/></svg>
+            Watch wheel test <span>5s</span>
+          </button>
+          <a href="#runs">Compare runs</a>
+        </div>
       </div>
-      <section id="telemetry" aria-label="Savant context window" aria-live="polite"></section>
+      <figure class="rover">
+        <svg class="drawing" viewBox="235 92 864 535" role="img" aria-label="SELENE rover with a front wheel marked for inspection">
+          <image href="../assets/views/hero_iso.png" width="1280" height="800"/>
+          <g fill="none" stroke="#1856aa" stroke-width="2.8">
+            <circle cx="727" cy="501" r="58"/>
+            <path d="M686 542 657 571H440"/>
+          </g>
+        </svg>
+        <figcaption>SELENE Rover <span>Rover-v7.solidcraft</span></figcaption>
+        <a href="#motion" id="inspectWheel">Inspect wheel <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
+      </figure>
+    </div>
+    <div id="motion" class="motion-intro">
+      <h2>Why the wheel test matters</h2>
+      <p>The bolts should stay in their holes as the wheel turns. Drag the divider to compare the two designs.</p>
     </div>
     <div class="hero">
       <section id="viewer" class="panel" aria-label="CAD comparison">
@@ -69,7 +93,7 @@
           <div id="flange">
             <img width="1000" height="800" fetchpriority="high" src="../assets/views/flange30_after.png" alt="Patched green flange with three aligned bolts and cyan D-shaft">
             <img id="before" width="1000" height="800" fetchpriority="high" src="../assets/views/flange30_before.png" alt="Original Rover-v7 with three yellow bolts intersecting the red flange">
-            <div class="plate left">Original</div><div class="plate right">Patched</div>
+            <div class="plate left">Original</div><div class="plate right">Reference fix</div>
             <div id="divider"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4"/></svg></span></div>
             <input type="range" min="0" max="100" value="50" id="reveal" aria-label="Original view percentage">
           </div>
@@ -78,24 +102,37 @@
         <div id="gallery" role="group" aria-label="CAD views"></div>
       </section>
       <section class="panel sweep">
-        <div class="toolbar"><h2>Bolt–flange overlap</h2><label class="angle">Wheel angle <select id="angleLabel"><option>30°</option></select></label></div>
+        <div class="toolbar"><h2>Bolt overlap with the plate</h2><label class="angle">Wheel angle <select id="angleLabel"><option>30°</option></select></label></div>
         <div id="chart"></div>
       </section>
     </div>
+    <div class="motion-caption">
+      <p><b>Image</b> The reference design moves the plate, shaft and two other parts on each wheel.</p>
+      <p id="testCaption"></p>
+    </div>
+    <section class="panel" id="runs">
+      <div class="run-heading">
+        <div>
+          <h2>Run comparison</h2>
+          <p id="subtitle"></p>
+        </div>
+        <div id="telemetry" aria-label="Savant context window" aria-live="polite"></div>
+      </div>
+      <p id="method"></p>
+      <div id="scores"></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Run checks" id="comparison"></div>
+      <p id="scope" class="note" hidden></p>
+    </section>
     <section class="panel" id="joints">
       <div class="toolbar">
         <h2>Joint motion matrix <span class="count" id="jointCount"></span></h2>
-        <div id="summary"></div>
+        <div id="summary" aria-live="polite"></div>
       </div>
       <div id="filters" role="group" aria-label="Filter joints and findings">
         <button aria-pressed="true">All</button><button>Verified CAD</button><button>Spec Citation</button><button>Failed Drive</button><button>Needs Review</button><button>Unverified</button>
+        <a id="matching" href="#findings" hidden></a>
       </div>
       <div class="scroll" tabindex="0" role="region" aria-label="Joint measurements" id="matrix"></div>
-    </section>
-    <section class="panel" id="runs">
-      <div class="toolbar"><h2>Run comparison</h2></div>
-      <div id="scores"></div>
-      <div class="scroll" tabindex="0" role="region" aria-label="Run checks" id="comparison"></div>
     </section>
     <section class="panel" id="findings">
       <div class="toolbar">
@@ -109,7 +146,15 @@
       <div class="toolbar"><h2>Spec library</h2><span id="docCount"></span></div>
       <div class="scroll" tabindex="0" role="region" aria-label="Specifications" id="library"></div>
     </section>
-    <footer><span>MotionProof / Rover-v7.solidcraft · Recorded audit</span><a href="#motion">Back to top</a></footer>
+    <footer><span>MotionProof / Rover-v7.solidcraft · Recorded audit</span><a href="#overview">Back to top</a></footer>
   </main>
+  <dialog id="testFilm" aria-labelledby="filmTitle" aria-describedby="filmCaption">
+    <form method="dialog">
+      <h2 id="filmTitle">Watch the yellow bolts</h2>
+      <button aria-label="Close video" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </form>
+    <video controls playsinline muted preload="none" width="1500" height="720" aria-describedby="filmCaption" src="../assets/demo/wheel_rotation_compare.mp4"></video>
+    <p id="filmCaption">On the left, the bolts slide out of their holes, then line up again at 120°. On the right, the plate turns with them. This clip shows the 24-edit reference design. The chart measures Savant’s six plate changes.</p>
+  </dialog>
 </body>
 </html>

@@ -12,6 +12,14 @@ def main():
     data = json.loads((ROOT / "snapshot/dashboard_data.json").read_text(encoding="utf-8"))
     data["specs_manifest"] = json.loads((ROOT / "specs/manifest.json").read_text(encoding="utf-8"))
     data["external_specs"] = True
+    # The hosted results need the repair counts, but not workstation paths or API IDs.
+    for key in ("baseline_cad", "patched_cad"):
+        if data.get(key):
+            data[key].pop("cli", None)
+    for run in data["runs"].values():
+        run.pop("response_id", None)
+        if run.get("round2_repair"):
+            run["round2_repair"].pop("response_id", None)
 
     if DIST.exists():
         shutil.rmtree(DIST)
@@ -26,6 +34,9 @@ def main():
                  "side", "suspension_closeup", "top", "rear"):
         filename = name + ".png"
         shutil.copyfile(ROOT / "assets/views" / filename, views / filename)
+    movie = Path("assets/demo/wheel_rotation_compare.mp4")
+    (DIST / movie).parent.mkdir()
+    shutil.copyfile(ROOT / movie, DIST / movie)
     (DIST / "runs").mkdir()
     (DIST / "runs/dashboard_data.json").write_text(json.dumps(data), encoding="utf-8")
     print(f"Built static dashboard at {DIST}")

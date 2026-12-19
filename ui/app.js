@@ -47,6 +47,65 @@ function markSection() {
 }
 window.addEventListener("scroll", markSection, {passive:true});
 
+const film = $("#testFilm");
+const video = film.querySelector("video");
+$("#playTest").onclick = () => {
+  film.showModal();
+  video.currentTime = 0;
+  video.play().catch(() => { /* Native controls remain available if playback is blocked. */ });
+};
+film.onclose = () => video.pause();
+film.onclick = event => {
+  if (event.target === film) film.close();
+};
+
+function overview() {
+  const full = data.runs?.full_context;
+  const rag = data.runs?.rag_baseline;
+  const wheels = data.baseline_cad?.wheels ?? [];
+  const total = wheels.length;
+  const pages = data.specs_manifest?.total_pages;
+  const parts = data.baseline_cad?.eval?.bodies_total;
+  const found = full?.cad_score?.wheels_found;
+  const compared = [rag,full].every(r => r?.status === "completed" && Number.isInteger(r.cad_score?.wheels_found));
+  const allSix = full?.status === "completed" && found === 6 && total === 6
+    && wheels.every(w => w.has_motion_inconsistency);
+  const fixed = allSix && wheels.every(w => {
+    const result = data.patched_cad?.wheels?.find(p => p.joint === w.joint);
+    return result?.bolt_delta_max_mm3 === 0 && result.sweep?.length === 5
+      && result.sweep.every(s => s.bolt_x_flange_complete && (s.angle_deg === 0 || s.drive?.moved));
+  });
+  $("#headline").textContent = allSix ? "Savant found a hidden fault on all six wheels."
+    : "Can Savant spot a fault that only appears in motion?";
+  $("#story").textContent = allSix
+    ? `In the 3D model, the wheels turned but their mounting plates stayed still. MotionProof gave Savant ${parts ? "all " + num(parts) + " parts" : "the full design"}, motion tests and ${pages ? num(pages) + " pages of " : ""}specs in one request.`
+    : "MotionProof checks how parts move together before anyone builds the rover. It compares what Savant can find using excerpts with what it can find using the complete design.";
+  const wheelRow = (label,n) => `<div><span>${label}</span>
+    <span class="wheels" aria-hidden="true">${wheels.map((_,i) =>
+      `<i class="${i<n ? "found" : ""}"></i>`).join("")}</span>
+    <b>${num(n)}/${total}</b> wheels identified</div>`;
+  $("#coverage").innerHTML = compared && total
+    ? wheelRow("With excerpts",rag.cad_score.wheels_found) + wheelRow("With full context",found) : "";
+  $("#motion h2").textContent = fixed ? "The fix kept the bolts aligned on all six wheels" : "What happens when the wheel turns?";
+  $("#motion p").textContent = fixed
+    ? "Savant made each plate turn with its wheel. SolidCraft independently checked bolt alignment at five angles from 0° to 120°."
+    : "The bolts should stay in their holes as the wheel turns. Drag the divider to compare the two designs.";
+  $("#testCaption").innerHTML = fixed
+    ? "<b>Measurements</b> Savant changed just the six plates. The chart shows one wheel. A flat line means the bolts stay aligned."
+    : "<b>Measurements</b> The chart shows one wheel. Reference values appear when a motion report is unavailable.";
+  $("#method").textContent = compared
+    ? `Both runs used the same model and question. The first saw part of the design and 18 selected pages. The second saw the complete rover and all 12 documents together (${num(full.prompt_tokens)} input tokens).`
+    : "Both runs use the same prompt. The retrieval baseline uses selected excerpts. The full run uses the complete design and document set.";
+  if (compared && rag.cad_score.wheels_found === 1 && allSix) {
+    $("#method").textContent += " The excerpt run inferred the fault might repeat. With full context, Savant identified the specific parts at all six wheels.";
+  }
+  const repair = full?.round2_repair;
+  $("#scope").hidden = !repair;
+  if (repair) {
+    $("#scope").textContent = `Repair check · SolidCraft rejected ${num(full.round1_patch_rejected)} initial edits because they referenced the wrong features. After feedback, Savant corrected the part IDs and SolidCraft applied ${num(repair.applied_edits)} edits. The full drivetrain check requires 24, including the shafts, barrels and screws.`;
+  }
+}
+
 const views = [
   ["flange30_before", "Flange", "Hub flange · 30°"],
   ["solar30_before", "Solar", "Solar tilt · 30°"],
@@ -79,13 +138,19 @@ $("#gallery").onclick = e => {
   if (button) showView(Number(button.dataset.index));
 };
 showView(0);
+$("#inspectWheel").onclick = () => {
+  showView(0);
+  split(50);
+  $("#angleLabel").value = "30";
+  $("#angleLabel").dispatchEvent(new Event("change"));
+};
 
 function split(pct) {
   $("#reveal").value = pct;
   $("#flange").style.setProperty("--split", pct + "%");
   $("#divider").hidden = pct === 0 || pct === 100;
   $(".plate.left").hidden = pct < 22;
-  $(".plate.right").hidden = pct > 78;
+  $(".plate.right").hidden = pct > 72;
   selected("#modes", b => Number(b.dataset.value) === (pct > 0 && pct < 100 ? 50 : pct));
 }
 $("#reveal").oninput = e => split(Number(e.target.value));
@@ -174,7 +239,7 @@ function chart() {
     picker.value = angles[i];
     $("#guide").setAttribute("d", `M${x(i)} 12v166`);
     $("#chart .values").innerHTML = readout("Original",before,"red",!original?.sweep?.length,i)
-      + readout("Patched",after,"green",!patch?.sweep?.length,i);
+      + readout(patch?.sweep?.length ? "Savant fix" : "Patched",after,"green",!patch?.sweep?.length,i);
     $("#chart").querySelectorAll("text[text-anchor=middle]").forEach((t,j) => t.classList.toggle("current", j === i));
   }
   picker.onchange = () => inspect(picker.selectedIndex);
@@ -239,9 +304,9 @@ function matrix() {
     "Needs Review":row.issue || !row.verified || row.moved === false, Unverified:!row.verified
   })[filter]);
   $("#jointCount").textContent = visible.length === all.length ? all.length : visible.length + " / " + all.length;
-  $("#summary").innerHTML = all.length ? `<span class="red">${all.filter(r => r.moved === false).length} failed drives</span>
-    <span class="amber">${all.filter(r => r.issue).length} overlap changes</span>
-    <span class="green">${all.filter(r => r.moved && !r.issue && r.verified).length} stable</span>` : "";
+  $("#summary").innerHTML = visible.length ? `<span class="red">${visible.filter(r => r.moved === false).length} failed drives</span>
+    <span class="amber">${visible.filter(r => r.issue).length} overlap changes</span>
+    <span class="green">${visible.filter(r => r.moved && !r.issue && r.verified).length} stable</span>` : "";
   if (!visible.length) {
     $("#matrix").innerHTML = !all.length ? empty("Waiting for the baseline motion report.")
       : filter === "Spec Citation" ? '<p class="empty">PDF citations are in the <a href="#findings">findings inspector ↓</a></p>'
@@ -262,7 +327,9 @@ function matrix() {
       ${patch ? `<div class="patch">${table(heads.slice(0,-1),`<tr><td>Patched</td>${cells(patch)}</tr>`)}${jointDetail(patch,"Patched")}</div>` : ""}
       </td></tr>`;
   }).join("");
-  $("#matrix").innerHTML = table(heads,rows) + '<p class="note">Wheel rows show the 30° drive and the largest change per bolt–flange pair across the sweep. A dash indicates an unavailable or inapplicable measurement.</p>';
+  const wheelNote = visible.some(row => row.wheel)
+    ? "Wheel rows show the 30° drive and the largest change per bolt–plate pair across the sweep. " : "";
+  $("#matrix").innerHTML = table(heads,rows) + `<p class="note">${wheelNote}A dash means the measurement was unavailable or did not apply.</p>`;
 }
 $("#matrix").onclick = e => {
   const tr = e.target.closest(".joint");
@@ -274,14 +341,14 @@ $("#matrix").onclick = e => {
 
 function scoreboard() {
   const runs = [data.runs?.rag_baseline ?? {}, data.runs?.full_context ?? {}];
-  const labels = ["RAG Baseline","Full-Context Savant"];
+  const labels = ["Excerpts (RAG)", "Full-context Savant"];
   const completed = r => r.status === "completed";
   const metrics = (r) => [
     ["Prompt tokens", r => r.prompt_tokens], ["Cached tokens", r => r.cached_tokens],
     ["Elapsed", r => r.elapsed_s, n => num(n) + " s"],
     ["Est. cost", r => r.est_cost_usd, n => "$" + num(n,5)],
-    ["Wheels", r => r.cad_score?.wheels_found, n => n + " / 6", 6],
-    ["Failed drives", r => r.cad_score?.failed_drives_found, n => n + " / 4", 4],
+    ["Wheels identified", r => r.cad_score?.wheels_found, n => n + " / 6", 6],
+    ["Failed drives found", r => r.cad_score?.failed_drives_found, n => n + " / 4", 4],
     ["Citations verified", r => r.citation_score?.verified, (n,r) => n + " / " + num(r.citation_score.total), r.citation_score?.total ?? 0]
   ];
   $("#scores").innerHTML = runs.map((r,index) => {
@@ -298,10 +365,18 @@ function scoreboard() {
       ${live ? `<p>Solar ${check(cad.solar_found)} · Boss overlap ${check(cad.boss_overlap_handled)} · ${num(cad.false_positives)} false positives</p>
         <p>${num(cit.wrong_page)} wrong page · ${num(cit.unverified)} unverified citations</p>` : ""}</article>`;
   }).join("");
-  const rows = (data.comparison_matrix ?? []).map(item => `<tr><td>${esc(item.check)}</td>
+  const checks = new Map([
+    ["Wheel bolt–flange motion interpenetration (all 6)", "Identified the bolt fault on all six wheels"],
+    ["Solar wing actuator detachment (both wings)", "Identified both solar wings pulling away from their supports"],
+    ["4 silent failed articulation drives (moved=false)", "Found all four joints that failed to move"],
+    ["25D output boss persistent overlap handled properly", "Recognized the constant overlap around the motor shaft"],
+    ["Executable body_transfer repair patch (0 false positives)", "Produced the full 24-edit drivetrain repair"],
+    ["Verbatim verified PDF spec citations (≥1)", "Provided at least one verified citation"]
+  ]);
+  const rows = (data.comparison_matrix ?? []).map(item => `<tr><td>${esc(checks.get(item.check) ?? item.check)}</td>
     <td>${check(item.static_only)}</td><td>${check(completed(runs[0]) ? item.rag : null)}</td>
     <td>${check(completed(runs[1]) ? item.full_context : null)}</td></tr>`).join("");
-  $("#comparison").innerHTML = rows ? table(["Check","Static Check",...labels],rows) : empty("No comparison results yet.");
+  $("#comparison").innerHTML = rows ? table(["Check","Static model",...labels],rows) : empty("No comparison results yet.");
 }
 
 const statuses = new Map([
@@ -343,6 +418,8 @@ function inspector() {
     })[filter];
   });
   $("#findingCount").textContent = visible.length;
+  $("#matching").textContent = visible.length + (visible.length === 1 ? " matching finding" : " matching findings");
+  $("#matching").hidden = filter === "All";
   $("#clearFilter").hidden = filter === "All";
   $("#clearFilter").textContent = filter + " ×";
   selected("#runChoice", b => b.dataset.run === runKey);
@@ -371,16 +448,18 @@ $("#runChoice").onclick = e => {
   runKey = e.target.dataset.run;
   inspector();
 };
-$("#clearFilter").onclick = () => $("#filters button").click();
+$("#clearFilter").onclick = () => {
+  $("#filters button").click();
+  $("#findings").scrollIntoView();
+  $("#runChoice button[aria-pressed=true]").focus({preventScroll:true});
+};
 $("#filters").onclick = e => {
   if (!e.target.matches("button")) return;
   filter = e.target.textContent;
   selected("#filters", b => b.textContent === filter);
   matrix();
   inspector();
-  if (filter === "Spec Citation" || (filter === "Unverified" && !$(".joint"))) {
-    $("#findings").scrollIntoView();
-  }
+  markSection();
 };
 
 function library() {
@@ -414,6 +493,7 @@ async function load() {
   if (!data.runs?.full_context && data.runs?.rag_baseline?.findings?.length) runKey = "rag_baseline";
   $("#notice").hidden = !!next;
   $("#notice").textContent = "Dashboard data unavailable. Showing local files and reference values. Use Reload reports to try again.";
+  overview();
   telemetry(data.runs?.full_context ?? {});
   chart();
   matrix();
