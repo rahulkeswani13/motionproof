@@ -16,6 +16,37 @@ const table = (headers, rows) => `<table><thead><tr>${headers.map(h => `<th>${h}
 const selected = (group, test) => $(group).querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", test(b)));
 let data = {}, filter = "All", runKey = "full_context";
 
+applyTheme(savedTheme);
+$("#theme").onclick = event => {
+  const button = event.target.closest("[data-mode]");
+  if (!button) return;
+  savedTheme = button.dataset.mode;
+  applyTheme(savedTheme);
+  try { localStorage.setItem("motionproof-theme", savedTheme); } catch {}
+};
+systemTheme.addEventListener("change", () => {
+  if (!savedTheme) applyTheme();
+});
+window.addEventListener("storage", event => {
+  if (event.key === "motionproof-theme" || event.key === null) {
+    savedTheme = event.newValue;
+    applyTheme(savedTheme);
+  }
+});
+
+const links = [...document.querySelectorAll("nav a")];
+const sections = links.map(link => $(link.hash));
+function markSection() {
+  const atEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+  const index = atEnd ? links.length-1 : sections.findLastIndex(el => el.getBoundingClientRect().top <= 125);
+  if (links[index]?.hasAttribute("aria-current")) return;
+  links.forEach((link,i) => {
+    if (i === index) link.setAttribute("aria-current","location");
+    else link.removeAttribute("aria-current");
+  });
+}
+window.addEventListener("scroll", markSection, {passive:true});
+
 const views = [
   ["flange30_before", "Flange", "Hub flange · 30°"],
   ["solar30_before", "Solar", "Solar tilt · 30°"],
@@ -42,7 +73,7 @@ function showView(index) {
 }
 
 $("#gallery").innerHTML = views.map(([file, label], i) =>
-  `<button data-index="${i}"><img src="../assets/views/${file}.png" alt="">${label}</button>`).join("");
+  `<button data-index="${i}" title="${esc(views[i][2])}" aria-label="${label}"><img width="80" height="52" src="../assets/views/${file}.png" alt=""><span>${label}</span></button>`).join("");
 $("#gallery").onclick = e => {
   const button = e.target.closest("button");
   if (button) showView(Number(button.dataset.index));
@@ -66,7 +97,7 @@ function enlarge(open) {
   $("#expand").setAttribute("aria-pressed", open);
   $("#expand").title = open ? "Exit enlarged view (Esc)" : "Enlarge CAD view";
   $("#expand").setAttribute("aria-label", $("#expand").title);
-  document.querySelectorAll("header,main > :not(.hero),.sweep").forEach(el => el.inert = open);
+  document.querySelectorAll(".skip,header,main > :not(.hero),.sweep").forEach(el => el.inert = open);
   $("#expand").focus({preventScroll:true});
 }
 $("#expand").onclick = () => enlarge(!document.body.classList.contains("enlarged"));
@@ -79,18 +110,17 @@ function telemetry(run) {
   const current = run.status === "completed" ? run : {};
   const pct = Math.min(100, (current.prompt_tokens || 0) / limit * 100);
   const status = run.status === "error" ? badge("Savant run failed", "red")
-    : run.status === "completed" ? badge("Completed", "green") : badge("Pending live Savant run", "amber");
-  const metric = (title, value) => `<div><small>${title}</small><b>${value}</b></div>`;
+    : run.status === "completed" ? "" : badge("Pending live Savant run", "amber");
   $("#telemetry").innerHTML = `
-    <div class="context">
-      <div><small>4M context window</small><span>${num(current.prompt_tokens)} <em>/ ${num(limit)}</em></span></div>
-      <div class="meter"><i style="width:${pct}%"></i></div>
+    <div class="model">
+      <b>${esc(run.model || "subq-savant-1.4")}</b>
+      ${status || `<span><i></i>Completed in ${num(current.elapsed_s)} s</span>`}
     </div>
-    ${metric("Cached tokens", num(current.cached_tokens))}
-    ${metric("Cached follow-up", "$0.01 / 1M")}
-    ${metric("Model", esc(run.model || "subq-savant-1.4"))}
-    ${metric("Elapsed", current.elapsed_s == null ? "—" : num(current.elapsed_s) + " s")}
-    ${status}`;
+    <div class="context">
+      <div><span>4M context</span><span>${num(current.prompt_tokens)} <em>/ ${num(limit)}</em></span></div>
+      <div class="meter"><i style="width:${pct}%"></i></div>
+      <div><span>${num(current.cached_tokens)} cached</span><span>$0.01 / 1M cached</span></div>
+    </div>`;
 }
 
 // Reference values are from the original Rover-v7 sweep and supplied patch.
@@ -116,20 +146,42 @@ function chart() {
         <title>${name} · ${angle(angles[i])} · ${num(v,4)} mm³</title></circle>`).join("")}
     </g>`;
   };
-  const readout = (name, values, tone, reference) => `
-    <div class="${tone}"><small>${name} · 30°${reference ? " · Reference" : ""}</small>
-    <b>${volume(values[2])}</b> <em>Δ ${delta((values[2] ?? NaN) - (values[0] ?? NaN))}</em></div>`;
+  const readout = (name, values, tone, reference, i) => `
+    <div class="${tone}"><small>${name}${reference ? " · Reference" : ""}</small>
+    <div><b>${volume(values[i])}</b> <em>mm³</em></div>
+    <span title="Change from rest">Δ ${delta((values[i] ?? NaN) - (values[0] ?? NaN))}</span></div>`;
   const trap = Number.isFinite(before[4]) && Number.isFinite(before[0]) && Math.abs(before[4] - before[0]) <= .1 && Math.max(...before.filter(Number.isFinite)) > before[0] + .1;
   $("#chart").innerHTML = `
-    <div class="values">${readout("Original", before, "red", !original?.sweep?.length)}${readout("Patched", after, "green", !patch?.sweep?.length)}</div>
-    <svg viewBox="0 0 470 210" role="img" aria-label="Overlap by wheel angle, original and patched, in cubic millimeters">
-      <defs><linearGradient id="shade" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".24"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
+    <div class="values" aria-live="polite"></div>
+    <svg viewBox="0 0 470 210" role="img" aria-label="Wheel bolt and hub flange overlap by angle in cubic millimeters. Select a wheel angle above to inspect values.">
+      <defs><linearGradient id="shade" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".13"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
       ${[0,1,2,3,4].map(i => `<path d="M36 ${178-i*40}h408"/><text x="27" y="${182-i*40}" text-anchor="end">${ceiling*i/4}</text>`).join("")}
-      ${angles.map((a,i) => `<path class="${i===4 && trap ? "amber" : ""}" stroke-dasharray="3 4" d="M${x(i)} 18v160"/><text x="${x(i)}" y="200" text-anchor="middle">${angle(a)}</text>`).join("")}
+      ${angles.map((a,i) => `<text x="${x(i)}" y="200" text-anchor="middle">${angle(a)}</text>`).join("")}
+      <path id="guide" stroke-dasharray="3 3"/>
       ${line(before,"red","Original")}${line(after,"green","Patched")}
-      ${trap ? `<circle cx="444" cy="${y(before[4])}" r="11" fill="none" stroke="var(--amber)" stroke-width="1.5"/>` : ""}
+      ${trap ? `<circle cx="444" cy="${y(before[4])}" r="10" fill="none" stroke="var(--amber)" stroke-width="1.5"/>` : ""}
+      ${angles.map((a,i) => {
+        const start = i === 0 ? 18 : (x(i-1)+x(i))/2;
+        const end = i === angles.length-1 ? 465 : (x(i)+x(i+1))/2;
+        return `<rect data-step="${i}" x="${start}" width="${end-start}" height="210" fill="transparent"><title>${angle(a)} · Original ${volume(before[i])} mm³ · Patched ${volume(after[i])} mm³</title></rect>`;
+      }).join("")}
     </svg>
-    <div class="trap">${trap ? `<b>⚠ &nbsp;120° false pass</b>At 120°, the three bolts realign. Overlap returns to ${volume(before[4])} mm³ and hides the interference at intermediate angles.` : "Compare intermediate angles with the rest position to detect motion interference."}</div>`;
+    <div class="trap">${trap ? `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 10 17H2ZM12 9v5m0 3v.1"/></svg>
+      <div><b>False pass at 120°</b><p>The three bolts line up with the next set of holes. Overlap returns to ${volume(before[4])}&nbsp;mm³, hiding the interference mid-turn.</p></div>` : "Compare intermediate angles with the rest position to detect motion interference."}</div>`;
+  const picker = $("#angleLabel");
+  picker.innerHTML = angles.map(a => `<option value="${a}">${angle(a)}</option>`).join("");
+  function inspect(i) {
+    picker.value = angles[i];
+    $("#guide").setAttribute("d", `M${x(i)} 12v166`);
+    $("#chart .values").innerHTML = readout("Original",before,"red",!original?.sweep?.length,i)
+      + readout("Patched",after,"green",!patch?.sweep?.length,i);
+    $("#chart").querySelectorAll("text[text-anchor=middle]").forEach((t,j) => t.classList.toggle("current", j === i));
+  }
+  picker.onchange = () => inspect(picker.selectedIndex);
+  $("#chart > svg").onclick = event => {
+    if (event.target.hasAttribute("data-step")) inspect(Number(event.target.dataset.step));
+  };
+  inspect(2);
 }
 
 function wheelChanges(samples) {
@@ -163,8 +215,8 @@ function jointInfo(joint) {
   const max = wheel ? joint.bolt_x_flange_max_mm3 : Math.max(...samples.map(s => s.total_mm3));
   const issue = wheel ? joint.has_motion_inconsistency : joint.status === "changing_interference";
   const verified = complete && typeof moved === "boolean";
-  const status = moved === false ? badge("Failed drive", "red") : !verified ? badge("Unverified", "amber")
-    : issue ? wheel ? badge("Motion shear", "red") : badge("Overlap change", "amber") : badge("No delta", "green");
+  const status = moved === false ? badge("No motion", "red") : !verified ? badge("Unverified", "amber")
+    : issue ? wheel ? badge("Interference", "red") : badge("Overlap change", "amber") : badge("No delta", "green");
   return {joint, wheel, samples, moved, verified, issue, rest, max, status, changed,
     count: joint.changed_pair_count ?? (samples.length ? changed.length : null),
     requested: drive.requested_deg ?? sample?.angle_deg, actual: drive.actual_deg};
@@ -336,7 +388,7 @@ function library() {
   const docs = manifest.documents ?? [];
   const pages = manifest.total_pages ?? docs.reduce((n,d) => n+d.pages,0);
   const evaluation = data.baseline_cad?.eval;
-  $("#subtitle").textContent = `SELENE Rover (${num(evaluation?.bodies_total ?? 1395)} solids · ${num(evaluation?.timeline_errors ?? 0)} CAD errors) × ${docs.length || 12} Real Engineering Specs (${pages || 415} pp)`;
+  $("#subtitle").textContent = `${num(evaluation?.bodies_total ?? 1395)} solids  ·  ${num(evaluation?.timeline_errors ?? 0)} CAD errors  ·  ${docs.length || 12} specs  ·  ${pages || 415} pages`;
   $("#docCount").textContent = docs.length ? `${docs.length} PDFs · ${num(pages)} pages · ${num(manifest.total_bytes/1e6,2)} MB` : "";
   const rows = docs.map(d => `<tr><td>${pdfLink(d.filename,d.title)}</td><td>${num(d.pages)}</td><td>${num(d.bytes/1e6,2)}</td>
     <td>${esc(d.subsystem_scope)}</td><td>${d.license === "public_domain" ? badge("Public Domain","green") : badge("Fetch Script","blue")}</td></tr>`).join("");
@@ -361,13 +413,14 @@ async function load() {
   }
   if (!data.runs?.full_context && data.runs?.rag_baseline?.findings?.length) runKey = "rag_baseline";
   $("#notice").hidden = !!next;
-  $("#notice").textContent = "Dashboard data unavailable. Showing local files and reference values.";
+  $("#notice").textContent = "Dashboard data unavailable. Showing local files and reference values. Use Reload reports to try again.";
   telemetry(data.runs?.full_context ?? {});
   chart();
   matrix();
   scoreboard();
   inspector();
   library();
+  markSection();
   $("#reload").disabled = false;
 }
 $("#reload").onclick = load;
