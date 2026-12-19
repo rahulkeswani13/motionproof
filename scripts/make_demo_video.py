@@ -145,8 +145,8 @@ def main() -> None:
             dr.text((pad, 16), f"BEFORE: Original Rover-v7  ({ang}°)", fill=(248, 113, 113), font=f_t)
             note = "120° false-pass!" if ang == 120 else f"bolt × flange: {ov:.1f} mm³"
             dr.text((pad, 50), note, fill=(226, 232, 240), font=f_s)
-            dr.text((w + pad * 2, 16), f"AFTER: Savant-Patched  ({ang}°)", fill=(52, 211, 153), font=f_t)
-            dr.text((w + pad * 2, 50), "bolt × flange: 25.9 mm³ (Δ 0.000 mm³)", fill=(226, 232, 240), font=f_s)
+            dr.text((w + pad * 2, 16), f"AFTER: 24-Edit Wheel Fix  ({ang}°)", fill=(52, 211, 153), font=f_t)
+            dr.text((w + pad * 2, 50), "bolt × flange: 25.9 mm³ (Δ 0.000 mm³; D-shaft rotates)", fill=(226, 232, 240), font=f_s)
             canvas.paste(im_o, (pad, hdr))
             canvas.paste(im_f, (w + pad * 2, hdr))
             dr.rectangle([pad - 2, hdr - 2, pad + w + 2, hdr + h + 2], outline=(239, 68, 68), width=3)

@@ -1,46 +1,266 @@
 {
+  "generated_at": "2026-12-19T04:21:07.289068+00:00",
   "project": "MotionProof",
   "design": "Rover-v7.solidcraft",
-  "generated_at": "2026-12-19T04:14:00.451788+00:00",
-  "comparison_matrix": [
-    {
-      "check": "Wheel bolt–flange motion interpenetration (all 6)",
-      "static_only": false,
-      "rag": false,
-      "full_context": true
-    },
-    {
-      "check": "Solar wing actuator detachment (both wings)",
-      "static_only": false,
-      "rag": true,
-      "full_context": true
-    },
-    {
-      "check": "4 silent failed articulation drives (moved=false)",
-      "static_only": false,
-      "rag": true,
-      "full_context": true
-    },
-    {
-      "check": "25D output boss persistent overlap handled properly",
-      "static_only": false,
-      "rag": false,
-      "full_context": false
-    },
-    {
-      "check": "Executable body_transfer repair patch (0 false positives)",
-      "static_only": false,
-      "rag": false,
-      "full_context": false
-    },
-    {
-      "check": "Verbatim verified PDF spec citations (≥1)",
-      "static_only": false,
-      "rag": true,
-      "full_context": true
-    }
-  ],
   "baseline_cad": {
+    "design": "Rover-v7.solidcraft",
+    "sha256": "fcb08540b1db08325f366fd0ff235f84f66d96406961482736bc097d7248c6d6",
+    "cli": "solidcraft-cli 0.67.1",
+    "body_count": 1395,
+    "component_count": 36,
+    "joint_count": 17,
+    "feature_count": 3324,
+    "params": [
+      {
+        "expr": "38",
+        "model": false,
+        "name": "wheel_radius",
+        "unit": "mm"
+      },
+      {
+        "expr": "3",
+        "model": false,
+        "name": "wall",
+        "unit": "mm"
+      },
+      {
+        "expr": "180",
+        "model": false,
+        "name": "wheelbase",
+        "unit": "mm"
+      },
+      {
+        "expr": "66",
+        "model": false,
+        "name": "motor_face_y",
+        "unit": "mm"
+      },
+      {
+        "expr": "20",
+        "model": false,
+        "name": "solar_tilt",
+        "unit": "deg"
+      },
+      {
+        "expr": "11",
+        "model": false,
+        "name": "hydraulic_bore",
+        "unit": "mm"
+      }
+    ],
+    "eval": {
+      "bodies_total": 1395,
+      "bodies_closed": 1395,
+      "timeline_errors": 0,
+      "totals": {}
+    },
+    "dof_table": [
+      {
+        "occurrence": 0,
+        "name": "Root",
+        "dof": 0
+      },
+      {
+        "occurrence": 1930,
+        "name": "Structure",
+        "dof": 0
+      },
+      {
+        "occurrence": 2109,
+        "name": "Drive module -1:-90",
+        "dof": 6
+      },
+      {
+        "occurrence": 2162,
+        "name": "Wheel -1:-90",
+        "dof": 1
+      },
+      {
+        "occurrence": 2192,
+        "name": "Drive module -1:0",
+        "dof": 6
+      },
+      {
+        "occurrence": 2245,
+        "name": "Wheel -1:0",
+        "dof": 1
+      },
+      {
+        "occurrence": 2275,
+        "name": "Drive module -1:90",
+        "dof": 6
+      },
+      {
+        "occurrence": 2328,
+        "name": "Wheel -1:90",
+        "dof": 1
+      },
+      {
+        "occurrence": 2358,
+        "name": "Drive module 1:-90",
+        "dof": 6
+      },
+      {
+        "occurrence": 2411,
+        "name": "Wheel 1:-90",
+        "dof": 1
+      },
+      {
+        "occurrence": 2441,
+        "name": "Drive module 1:0",
+        "dof": 6
+      },
+      {
+        "occurrence": 2494,
+        "name": "Wheel 1:0",
+        "dof": 1
+      },
+      {
+        "occurrence": 2524,
+        "name": "Drive module 1:90",
+        "dof": 6
+      },
+      {
+        "occurrence": 2577,
+        "name": "Wheel 1:90",
+        "dof": 1
+      },
+      {
+        "occurrence": 2607,
+        "name": "Avionics",
+        "dof": 6
+      },
+      {
+        "occurrence": 2630,
+        "name": "Power bay",
+        "dof": 6
+      },
+      {
+        "occurrence": 2672,
+        "name": "Service lid",
+        "dof": 6
+      },
+      {
+        "occurrence": 2698,
+        "name": "Payload mounts",
+        "dof": 6
+      },
+      {
+        "occurrence": 2710,
+        "name": "Communication antennas",
+        "dof": 6
+      },
+      {
+        "occurrence": 2736,
+        "name": "Arm turret",
+        "dof": 1
+      },
+      {
+        "occurrence": 2751,
+        "name": "Upper arm",
+        "dof": 2
+      },
+      {
+        "occurrence": 2782,
+        "name": "Forearm",
+        "dof": 3
+      },
+      {
+        "occurrence": 2813,
+        "name": "Distal arm",
+        "dof": 4
+      },
+      {
+        "occurrence": 2844,
+        "name": "Gripper tool",
+        "dof": 5
+      },
+      {
+        "occurrence": 2854,
+        "name": "Service armour",
+        "dof": 6
+      },
+      {
+        "occurrence": 2882,
+        "name": "Solar wing -1",
+        "dof": 1
+      },
+      {
+        "occurrence": 2951,
+        "name": "Solar wing 1",
+        "dof": 1
+      },
+      {
+        "occurrence": 3020,
+        "name": "Sample laboratory",
+        "dof": 6
+      },
+      {
+        "occurrence": 3142,
+        "name": "Dish pedestal",
+        "dof": 0
+      },
+      {
+        "occurrence": 3154,
+        "name": "Dish yaw mount",
+        "dof": 1
+      },
+      {
+        "occurrence": 3162,
+        "name": "Parabolic antenna",
+        "dof": 2
+      },
+      {
+        "occurrence": 3173,
+        "name": "Navigation lights",
+        "dof": 6
+      },
+      {
+        "occurrence": 3229,
+        "name": "Turret pedestal",
+        "dof": 0
+      },
+      {
+        "occurrence": 3241,
+        "name": "Turret yaw",
+        "dof": 1
+      },
+      {
+        "occurrence": 3257,
+        "name": "Turret sensor head",
+        "dof": 2
+      },
+      {
+        "occurrence": 3287,
+        "name": "Underbody LEDs",
+        "dof": 6
+      },
+      {
+        "occurrence": 3353,
+        "name": "Project wordmark",
+        "dof": 6
+      }
+    ],
+    "free_occurrences": [
+      "Drive module -1:-90",
+      "Drive module -1:0",
+      "Drive module -1:90",
+      "Drive module 1:-90",
+      "Drive module 1:0",
+      "Drive module 1:90",
+      "Avionics",
+      "Power bay",
+      "Service lid",
+      "Payload mounts",
+      "Communication antennas",
+      "Service armour",
+      "Sample laboratory",
+      "Navigation lights",
+      "Underbody LEDs",
+      "Project wordmark"
+    ],
+    "free_occurrence_count": 16,
+    "solver_conflicts": [],
     "wheels": [
       {
         "station": "-1:-90",
@@ -2615,26 +2835,2929 @@
         "status": "failed_drive"
       }
     ],
+    "elapsed_s": 325.95
+  },
+  "patched_cad": {
+    "design": "Rover-v7-savant-patched.solidcraft",
+    "sha256": "c8a2956b92cce6e11e05f95d6b2f4780114790e4fefd7b0a313f2fcb1ce6ffba",
+    "cli": "solidcraft-cli 0.67.1",
+    "body_count": 1395,
+    "component_count": 36,
     "joint_count": 17,
     "feature_count": 3324,
+    "params": [
+      {
+        "expr": "38",
+        "model": false,
+        "name": "wheel_radius",
+        "unit": "mm"
+      },
+      {
+        "expr": "3",
+        "model": false,
+        "name": "wall",
+        "unit": "mm"
+      },
+      {
+        "expr": "180",
+        "model": false,
+        "name": "wheelbase",
+        "unit": "mm"
+      },
+      {
+        "expr": "66",
+        "model": false,
+        "name": "motor_face_y",
+        "unit": "mm"
+      },
+      {
+        "expr": "20",
+        "model": false,
+        "name": "solar_tilt",
+        "unit": "deg"
+      },
+      {
+        "expr": "11",
+        "model": false,
+        "name": "hydraulic_bore",
+        "unit": "mm"
+      }
+    ],
     "eval": {
       "bodies_total": 1395,
       "bodies_closed": 1395,
-      "timeline_errors": 0
-    }
+      "timeline_errors": 0,
+      "totals": {}
+    },
+    "dof_table": [
+      {
+        "occurrence": 0,
+        "name": "Root",
+        "dof": 0
+      },
+      {
+        "occurrence": 1930,
+        "name": "Structure",
+        "dof": 0
+      },
+      {
+        "occurrence": 2109,
+        "name": "Drive module -1:-90",
+        "dof": 6
+      },
+      {
+        "occurrence": 2162,
+        "name": "Wheel -1:-90",
+        "dof": 1
+      },
+      {
+        "occurrence": 2192,
+        "name": "Drive module -1:0",
+        "dof": 6
+      },
+      {
+        "occurrence": 2245,
+        "name": "Wheel -1:0",
+        "dof": 1
+      },
+      {
+        "occurrence": 2275,
+        "name": "Drive module -1:90",
+        "dof": 6
+      },
+      {
+        "occurrence": 2328,
+        "name": "Wheel -1:90",
+        "dof": 1
+      },
+      {
+        "occurrence": 2358,
+        "name": "Drive module 1:-90",
+        "dof": 6
+      },
+      {
+        "occurrence": 2411,
+        "name": "Wheel 1:-90",
+        "dof": 1
+      },
+      {
+        "occurrence": 2441,
+        "name": "Drive module 1:0",
+        "dof": 6
+      },
+      {
+        "occurrence": 2494,
+        "name": "Wheel 1:0",
+        "dof": 1
+      },
+      {
+        "occurrence": 2524,
+        "name": "Drive module 1:90",
+        "dof": 6
+      },
+      {
+        "occurrence": 2577,
+        "name": "Wheel 1:90",
+        "dof": 1
+      },
+      {
+        "occurrence": 2607,
+        "name": "Avionics",
+        "dof": 6
+      },
+      {
+        "occurrence": 2630,
+        "name": "Power bay",
+        "dof": 6
+      },
+      {
+        "occurrence": 2672,
+        "name": "Service lid",
+        "dof": 6
+      },
+      {
+        "occurrence": 2698,
+        "name": "Payload mounts",
+        "dof": 6
+      },
+      {
+        "occurrence": 2710,
+        "name": "Communication antennas",
+        "dof": 6
+      },
+      {
+        "occurrence": 2736,
+        "name": "Arm turret",
+        "dof": 1
+      },
+      {
+        "occurrence": 2751,
+        "name": "Upper arm",
+        "dof": 2
+      },
+      {
+        "occurrence": 2782,
+        "name": "Forearm",
+        "dof": 3
+      },
+      {
+        "occurrence": 2813,
+        "name": "Distal arm",
+        "dof": 4
+      },
+      {
+        "occurrence": 2844,
+        "name": "Gripper tool",
+        "dof": 5
+      },
+      {
+        "occurrence": 2854,
+        "name": "Service armour",
+        "dof": 6
+      },
+      {
+        "occurrence": 2882,
+        "name": "Solar wing -1",
+        "dof": 1
+      },
+      {
+        "occurrence": 2951,
+        "name": "Solar wing 1",
+        "dof": 1
+      },
+      {
+        "occurrence": 3020,
+        "name": "Sample laboratory",
+        "dof": 6
+      },
+      {
+        "occurrence": 3142,
+        "name": "Dish pedestal",
+        "dof": 0
+      },
+      {
+        "occurrence": 3154,
+        "name": "Dish yaw mount",
+        "dof": 1
+      },
+      {
+        "occurrence": 3162,
+        "name": "Parabolic antenna",
+        "dof": 2
+      },
+      {
+        "occurrence": 3173,
+        "name": "Navigation lights",
+        "dof": 6
+      },
+      {
+        "occurrence": 3229,
+        "name": "Turret pedestal",
+        "dof": 0
+      },
+      {
+        "occurrence": 3241,
+        "name": "Turret yaw",
+        "dof": 1
+      },
+      {
+        "occurrence": 3257,
+        "name": "Turret sensor head",
+        "dof": 2
+      },
+      {
+        "occurrence": 3287,
+        "name": "Underbody LEDs",
+        "dof": 6
+      },
+      {
+        "occurrence": 3353,
+        "name": "Project wordmark",
+        "dof": 6
+      }
+    ],
+    "free_occurrences": [
+      "Drive module -1:-90",
+      "Drive module -1:0",
+      "Drive module -1:90",
+      "Drive module 1:-90",
+      "Drive module 1:0",
+      "Drive module 1:90",
+      "Avionics",
+      "Power bay",
+      "Service lid",
+      "Payload mounts",
+      "Communication antennas",
+      "Service armour",
+      "Sample laboratory",
+      "Navigation lights",
+      "Underbody LEDs",
+      "Project wordmark"
+    ],
+    "free_occurrence_count": 16,
+    "solver_conflicts": [],
+    "wheels": [
+      {
+        "station": "-1:-90",
+        "joint": "Wheel axis -1:-90",
+        "boss_present": true,
+        "bolt_x_flange_0deg_mm3": 25.9182,
+        "bolt_x_flange_max_mm3": 25.9182,
+        "bolt_x_flange_120deg_mm3": 25.9182,
+        "bolt_delta_max_mm3": 0.0,
+        "has_motion_inconsistency": false,
+        "flange_owner": "Wheel -1:-90",
+        "bolt0_owner": "Wheel -1:-90",
+        "shaft_owner": "Drive module -1:-90",
+        "sweep": [
+          {
+            "angle_deg": 0.0,
+            "drive": {
+              "requested_deg": 0.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": null,
+                "name": "angle",
+                "unit": "deg",
+                "value": 0.0
+              },
+              "moved": false,
+              "reason": null,
+              "unconnected": null,
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "bolt_x_flange_pairs": {
+              "Hub flange -1:-90 || Wheel fixing M3 -1:-90:0 shank": 8.6394,
+              "Hub flange -1:-90 || Wheel fixing M3 -1:-90:1 shank": 8.6394,
+              "Hub flange -1:-90 || Wheel fixing M3 -1:-90:2 shank": 8.6394
+            },
+            "bolt_x_flange_total_mm3": 25.9182,
+            "bolt_x_flange_complete": true,
+            "shaft_x_neighbors_pairs": {
+              "25D output boss -1:-90 || 4mm D output shaft -1:-90": 29.1494
+            },
+            "shaft_x_neighbors_complete": true
+          },
+          {
+            "angle_deg": 15.0,
+            "drive": {
+              "requested_deg": 15.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": null,
+                "name": "angle",
+                "unit": "deg",
+                "value": 15.0
+              },
+              "moved": true,
+              "reason": null,
+              "unconnected": null,
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "bolt_x_flange_pairs": {
+              "Hub flange -1:-90 || Wheel fixing M3 -1:-90:0 shank": 8.6394,
+              "Hub flange -1:-90 || Wheel fixing M3 -1:-90:1 shank": 8.6394,
+              "Hub flange -1:-90 || Wheel fixing M3 -1:-90:2 shank": 8.6394
+            },
+            "bolt_x_flange_total_mm3": 25.9182,
+            "bolt_x_flange_complete": true,
+            "shaft_x_neighbors_pairs": {
+              "25D output boss -1:-90 || 4mm D output shaft -1:-90": 29.1494
+            },
+            "shaft_x_neighbors_complete": true
+          },
+          {
+            "angle_deg": 30.0,
+            "drive": {
+              "requested_deg": 30.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": null,
+                "name": "angle",
+                "unit": "deg",
+                "value": 30.0
+              },
+              "moved": true,
+              "reason": null,
+              "unconnected": null,
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "bolt_x_flange_pairs": {
+              "Hub flange -1:-90 || Wheel fixing M3 -1:-90:0 shank": 8.6394,
+              "Hub flange -1:-90 || Wheel fixing M3 -1:-90:1 shank": 8.6394,
+              "Hub flange -1:-90 || Wheel fixing M3 -1:-90:2 shank": 8.6394
+            },
+            "bolt_x_flange_total_mm3": 25.9182,
+            "bolt_x_flange_complete": true,
+            "shaft_x_neighbors_pairs": {
+              "25D output boss -1:-90 || 4mm D output shaft -1:-90": 29.1494
+            },
+            "shaft_x_neighbors_complete": true
+          },
+          {
+            "angle_deg": 60.0,
+            "drive": {
+              "requested_deg": 60.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": null,
+                "name": "angle",
+                "unit": "deg",
+                "value": 60.0
+              },
+              "moved": true,
+              "reason": null,
+              "unconnected": null,
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "bolt_x_flange_pairs": {
+              "Hub flange -1:-90 || Wheel fixing M3 -1:-90:0 shank": 8.6394,
+              "Hub flange -1:-90 || Wheel fixing M3 -1:-90:1 shank": 8.6394,
+              "Hub flange -1:-90 || Wheel fixing M3 -1:-90:2 shank": 8.6394
+            },
+            "bolt_x_flange_total_mm3": 25.9182,
+            "bolt_x_flange_complete": true,
+            "shaft_x_neighbors_pairs": {
+              "25D output boss -1:-90 || 4mm D output shaft -1:-90": 29.1494
+            },
+            "shaft_x_neighbors_complete": true
+          },
+          {
+            "angle_deg": 120.0,
+            "drive": {
+              "requested_deg": 120.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": null,
+                "name": "angle",
+                "unit": "deg",
+                "value": 120.0
+              },
+              "moved": true,
+              "reason": null,
+              "unconnected": null,
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "bolt_x_flange_pairs": {
+              "Hub flange -1:-90 || Wheel fixing M3 -1:-90:0 shank": 8.6394,
+              "Hub flange -1:-90 || Wheel fixing M3 -1:-90:1 shank": 8.6394,
+              "Hub flange -1:-90 || Wheel fixing M3 -1:-90:2 shank": 8.6394
+            },
+            "bolt_x_flange_total_mm3": 25.9182,
+            "bolt_x_flange_complete": true,
+            "shaft_x_neighbors_pairs": {
+              "25D output boss -1:-90 || 4mm D output shaft -1:-90": 29.1494
+            },
+            "shaft_x_neighbors_complete": true
+          }
+        ]
+      },
+      {
+        "station": "-1:0",
+        "joint": "Wheel axis -1:0",
+        "boss_present": true,
+        "bolt_x_flange_0deg_mm3": 25.9182,
+        "bolt_x_flange_max_mm3": 25.9182,
+        "bolt_x_flange_120deg_mm3": 25.9182,
+        "bolt_delta_max_mm3": 0.0,
+        "has_motion_inconsistency": false,
+        "flange_owner": "Wheel -1:0",
+        "bolt0_owner": "Wheel -1:0",
+        "shaft_owner": "Drive module -1:0",
+        "sweep": [
+          {
+            "angle_deg": 0.0,
+            "drive": {
+              "requested_deg": 0.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": null,
+                "name": "angle",
+                "unit": "deg",
+                "value": 0.0
+              },
+              "moved": false,
+              "reason": null,
+              "unconnected": null,
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "bolt_x_flange_pairs": {
+              "Hub flange -1:0 || Wheel fixing M3 -1:0:0 shank": 8.6394,
+              "Hub flange -1:0 || Wheel fixing M3 -1:0:1 shank": 8.6394,
+              "Hub flange -1:0 || Wheel fixing M3 -1:0:2 shank": 8.6394
+            },
+            "bolt_x_flange_total_mm3": 25.9182,
+            "bolt_x_flange_complete": true,
+            "shaft_x_neighbors_pairs": {
+              "25D output boss -1:0 || 4mm D output shaft -1:0": 29.1494
+            },
+            "shaft_x_neighbors_complete": true
+          },
+          {
+            "angle_deg": 15.0,
+            "drive": {
+              "requested_deg": 15.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": null,
+                "name": "angle",
+                "unit": "deg",
+                "value": 15.0
+              },
+              "moved": true,
+              "reason": null,
+              "unconnected": null,
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "bolt_x_flange_pairs": {
+              "Hub flange -1:0 || Wheel fixing M3 -1:0:0 shank": 8.6394,
+              "Hub flange -1:0 || Wheel fixing M3 -1:0:1 shank": 8.6394,
+              "Hub flange -1:0 || Wheel fixing M3 -1:0:2 shank": 8.6394
+            },
+            "bolt_x_flange_total_mm3": 25.9182,
+            "bolt_x_flange_complete": true,
+            "shaft_x_neighbors_pairs": {
+              "25D output boss -1:0 || 4mm D output shaft -1:0": 29.1494
+            },
+            "shaft_x_neighbors_complete": true
+          },
+          {
+            "angle_deg": 30.0,
+            "drive": {
+              "requested_deg": 30.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": null,
+                "name": "angle",
+                "unit": "deg",
+                "value": 30.0
+              },
+              "moved": true,
+              "reason": null,
+              "unconnected": null,
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "bolt_x_flange_pairs": {
+              "Hub flange -1:0 || Wheel fixing M3 -1:0:0 shank": 8.6394,
+              "Hub flange -1:0 || Wheel fixing M3 -1:0:1 shank": 8.6394,
+              "Hub flange -1:0 || Wheel fixing M3 -1:0:2 shank": 8.6394
+            },
+            "bolt_x_flange_total_mm3": 25.9182,
+            "bolt_x_flange_complete": true,
+            "shaft_x_neighbors_pairs": {
+              "25D output boss -1:0 || 4mm D output shaft -1:0": 29.1494
+            },
+            "shaft_x_neighbors_complete": true
+          },
+          {
+            "angle_deg": 60.0,
+            "drive": {
+              "requested_deg": 60.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": null,
+                "name": "angle",
+                "unit": "deg",
+                "value": 60.0
+              },
+              "moved": true,
+              "reason": null,
+              "unconnected": null,
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "bolt_x_flange_pairs": {
+              "Hub flange -1:0 || Wheel fixing M3 -1:0:0 shank": 8.6394,
+              "Hub flange -1:0 || Wheel fixing M3 -1:0:1 shank": 8.6394,
+              "Hub flange -1:0 || Wheel fixing M3 -1:0:2 shank": 8.6394
+            },
+            "bolt_x_flange_total_mm3": 25.9182,
+            "bolt_x_flange_complete": true,
+            "shaft_x_neighbors_pairs": {
+              "25D output boss -1:0 || 4mm D output shaft -1:0": 29.1494
+            },
+            "shaft_x_neighbors_complete": true
+          },
+          {
+            "angle_deg": 120.0,
+            "drive": {
+              "requested_deg": 120.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": null,
+                "name": "angle",
+                "unit": "deg",
+                "value": 120.0
+              },
+              "moved": true,
+              "reason": null,
+              "unconnected": null,
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "bolt_x_flange_pairs": {
+              "Hub flange -1:0 || Wheel fixing M3 -1:0:0 shank": 8.6394,
+              "Hub flange -1:0 || Wheel fixing M3 -1:0:1 shank": 8.6394,
+              "Hub flange -1:0 || Wheel fixing M3 -1:0:2 shank": 8.6394
+            },
+            "bolt_x_flange_total_mm3": 25.9182,
+            "bolt_x_flange_complete": true,
+            "shaft_x_neighbors_pairs": {
+              "25D output boss -1:0 || 4mm D output shaft -1:0": 29.1494
+            },
+            "shaft_x_neighbors_complete": true
+          }
+        ]
+      },
+      {
+        "station": "-1:90",
+        "joint": "Wheel axis -1:90",
+        "boss_present": true,
+        "bolt_x_flange_0deg_mm3": 25.9182,
+        "bolt_x_flange_max_mm3": 25.9182,
+        "bolt_x_flange_120deg_mm3": 25.9182,
+        "bolt_delta_max_mm3": 0.0,
+        "has_motion_inconsistency": false,
+        "flange_owner": "Wheel -1:90",
+        "bolt0_owner": "Wheel -1:90",
+        "shaft_owner": "Drive module -1:90",
+        "sweep": [
+          {
+            "angle_deg": 0.0,
+            "drive": {
+              "requested_deg": 0.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": null,
+                "name": "angle",
+                "unit": "deg",
+                "value": 0.0
+              },
+              "moved": false,
+              "reason": null,
+              "unconnected": null,
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "bolt_x_flange_pairs": {
+              "Hub flange -1:90 || Wheel fixing M3 -1:90:0 shank": 8.6394,
+              "Hub flange -1:90 || Wheel fixing M3 -1:90:1 shank": 8.6394,
+              "Hub flange -1:90 || Wheel fixing M3 -1:90:2 shank": 8.6394
+            },
+            "bolt_x_flange_total_mm3": 25.9182,
+            "bolt_x_flange_complete": true,
+            "shaft_x_neighbors_pairs": {
+              "25D output boss -1:90 || 4mm D output shaft -1:90": 29.1494
+            },
+            "shaft_x_neighbors_complete": true
+          },
+          {
+            "angle_deg": 15.0,
+            "drive": {
+              "requested_deg": 15.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": null,
+                "name": "angle",
+                "unit": "deg",
+                "value": 15.0
+              },
+              "moved": true,
+              "reason": null,
+              "unconnected": null,
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "bolt_x_flange_pairs": {
+              "Hub flange -1:90 || Wheel fixing M3 -1:90:0 shank": 8.6394,
+              "Hub flange -1:90 || Wheel fixing M3 -1:90:1 shank": 8.6394,
+              "Hub flange -1:90 || Wheel fixing M3 -1:90:2 shank": 8.6394
+            },
+            "bolt_x_flange_total_mm3": 25.9182,
+            "bolt_x_flange_complete": true,
+            "shaft_x_neighbors_pairs": {
+              "25D output boss -1:90 || 4mm D output shaft -1:90": 29.1494
+            },
+            "shaft_x_neighbors_complete": true
+          },
+          {
+            "angle_deg": 30.0,
+            "drive": {
+              "requested_deg": 30.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": null,
+                "name": "angle",
+                "unit": "deg",
+                "value": 30.0
+              },
+              "moved": true,
+              "reason": null,
+              "unconnected": null,
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "bolt_x_flange_pairs": {
+              "Hub flange -1:90 || Wheel fixing M3 -1:90:0 shank": 8.6394,
+              "Hub flange -1:90 || Wheel fixing M3 -1:90:1 shank": 8.6394,
+              "Hub flange -1:90 || Wheel fixing M3 -1:90:2 shank": 8.6394
+            },
+            "bolt_x_flange_total_mm3": 25.9182,
+            "bolt_x_flange_complete": true,
+            "shaft_x_neighbors_pairs": {
+              "25D output boss -1:90 || 4mm D output shaft -1:90": 29.1494
+            },
+            "shaft_x_neighbors_complete": true
+          },
+          {
+            "angle_deg": 60.0,
+            "drive": {
+              "requested_deg": 60.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": null,
+                "name": "angle",
+                "unit": "deg",
+                "value": 60.0
+              },
+              "moved": true,
+              "reason": null,
+              "unconnected": null,
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "bolt_x_flange_pairs": {
+              "Hub flange -1:90 || Wheel fixing M3 -1:90:0 shank": 8.6394,
+              "Hub flange -1:90 || Wheel fixing M3 -1:90:1 shank": 8.6394,
+              "Hub flange -1:90 || Wheel fixing M3 -1:90:2 shank": 8.6394
+            },
+            "bolt_x_flange_total_mm3": 25.9182,
+            "bolt_x_flange_complete": true,
+            "shaft_x_neighbors_pairs": {
+              "25D output boss -1:90 || 4mm D output shaft -1:90": 29.1494
+            },
+            "shaft_x_neighbors_complete": true
+          },
+          {
+            "angle_deg": 120.0,
+            "drive": {
+              "requested_deg": 120.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": null,
+                "name": "angle",
+                "unit": "deg",
+                "value": 120.0
+              },
+              "moved": true,
+              "reason": null,
+              "unconnected": null,
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "bolt_x_flange_pairs": {
+              "Hub flange -1:90 || Wheel fixing M3 -1:90:0 shank": 8.6394,
+              "Hub flange -1:90 || Wheel fixing M3 -1:90:1 shank": 8.6394,
+              "Hub flange -1:90 || Wheel fixing M3 -1:90:2 shank": 8.6394
+            },
+            "bolt_x_flange_total_mm3": 25.9182,
+            "bolt_x_flange_complete": true,
+            "shaft_x_neighbors_pairs": {
+              "25D output boss -1:90 || 4mm D output shaft -1:90": 29.1494
+            },
+            "shaft_x_neighbors_complete": true
+          }
+        ]
+      },
+      {
+        "station": "1:-90",
+        "joint": "Wheel axis 1:-90",
+        "boss_present": true,
+        "bolt_x_flange_0deg_mm3": 25.9182,
+        "bolt_x_flange_max_mm3": 25.9182,
+        "bolt_x_flange_120deg_mm3": 25.9182,
+        "bolt_delta_max_mm3": 0.0,
+        "has_motion_inconsistency": false,
+        "flange_owner": "Wheel 1:-90",
+        "bolt0_owner": "Wheel 1:-90",
+        "shaft_owner": "Drive module 1:-90",
+        "sweep": [
+          {
+            "angle_deg": 0.0,
+            "drive": {
+              "requested_deg": 0.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": null,
+                "name": "angle",
+                "unit": "deg",
+                "value": 0.0
+              },
+              "moved": false,
+              "reason": null,
+              "unconnected": null,
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "bolt_x_flange_pairs": {
+              "Hub flange 1:-90 || Wheel fixing M3 1:-90:0 shank": 8.6394,
+              "Hub flange 1:-90 || Wheel fixing M3 1:-90:1 shank": 8.6394,
+              "Hub flange 1:-90 || Wheel fixing M3 1:-90:2 shank": 8.6394
+            },
+            "bolt_x_flange_total_mm3": 25.9182,
+            "bolt_x_flange_complete": true,
+            "shaft_x_neighbors_pairs": {
+              "25D output boss 1:-90 || 4mm D output shaft 1:-90": 29.1494
+            },
+            "shaft_x_neighbors_complete": true
+          },
+          {
+            "angle_deg": 15.0,
+            "drive": {
+              "requested_deg": 15.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": null,
+                "name": "angle",
+                "unit": "deg",
+                "value": 15.0
+              },
+              "moved": true,
+              "reason": null,
+              "unconnected": null,
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "bolt_x_flange_pairs": {
+              "Hub flange 1:-90 || Wheel fixing M3 1:-90:0 shank": 8.6394,
+              "Hub flange 1:-90 || Wheel fixing M3 1:-90:1 shank": 8.6394,
+              "Hub flange 1:-90 || Wheel fixing M3 1:-90:2 shank": 8.6394
+            },
+            "bolt_x_flange_total_mm3": 25.9182,
+            "bolt_x_flange_complete": true,
+            "shaft_x_neighbors_pairs": {
+              "25D output boss 1:-90 || 4mm D output shaft 1:-90": 29.1494
+            },
+            "shaft_x_neighbors_complete": true
+          },
+          {
+            "angle_deg": 30.0,
+            "drive": {
+              "requested_deg": 30.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": null,
+                "name": "angle",
+                "unit": "deg",
+                "value": 30.0
+              },
+              "moved": true,
+              "reason": null,
+              "unconnected": null,
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "bolt_x_flange_pairs": {
+              "Hub flange 1:-90 || Wheel fixing M3 1:-90:0 shank": 8.6394,
+              "Hub flange 1:-90 || Wheel fixing M3 1:-90:1 shank": 8.6394,
+              "Hub flange 1:-90 || Wheel fixing M3 1:-90:2 shank": 8.6394
+            },
+            "bolt_x_flange_total_mm3": 25.9182,
+            "bolt_x_flange_complete": true,
+            "shaft_x_neighbors_pairs": {
+              "25D output boss 1:-90 || 4mm D output shaft 1:-90": 29.1494
+            },
+            "shaft_x_neighbors_complete": true
+          },
+          {
+            "angle_deg": 60.0,
+            "drive": {
+              "requested_deg": 60.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": null,
+                "name": "angle",
+                "unit": "deg",
+                "value": 60.0
+              },
+              "moved": true,
+              "reason": null,
+              "unconnected": null,
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "bolt_x_flange_pairs": {
+              "Hub flange 1:-90 || Wheel fixing M3 1:-90:0 shank": 8.6394,
+              "Hub flange 1:-90 || Wheel fixing M3 1:-90:1 shank": 8.6394,
+              "Hub flange 1:-90 || Wheel fixing M3 1:-90:2 shank": 8.6394
+            },
+            "bolt_x_flange_total_mm3": 25.9182,
+            "bolt_x_flange_complete": true,
+            "shaft_x_neighbors_pairs": {
+              "25D output boss 1:-90 || 4mm D output shaft 1:-90": 29.1494
+            },
+            "shaft_x_neighbors_complete": true
+          },
+          {
+            "angle_deg": 120.0,
+            "drive": {
+              "requested_deg": 120.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": null,
+                "name": "angle",
+                "unit": "deg",
+                "value": 120.0
+              },
+              "moved": true,
+              "reason": null,
+              "unconnected": null,
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "bolt_x_flange_pairs": {
+              "Hub flange 1:-90 || Wheel fixing M3 1:-90:0 shank": 8.6394,
+              "Hub flange 1:-90 || Wheel fixing M3 1:-90:1 shank": 8.6394,
+              "Hub flange 1:-90 || Wheel fixing M3 1:-90:2 shank": 8.6394
+            },
+            "bolt_x_flange_total_mm3": 25.9182,
+            "bolt_x_flange_complete": true,
+            "shaft_x_neighbors_pairs": {
+              "25D output boss 1:-90 || 4mm D output shaft 1:-90": 29.1494
+            },
+            "shaft_x_neighbors_complete": true
+          }
+        ]
+      },
+      {
+        "station": "1:0",
+        "joint": "Wheel axis 1:0",
+        "boss_present": true,
+        "bolt_x_flange_0deg_mm3": 25.9182,
+        "bolt_x_flange_max_mm3": 25.9182,
+        "bolt_x_flange_120deg_mm3": 25.9182,
+        "bolt_delta_max_mm3": 0.0,
+        "has_motion_inconsistency": false,
+        "flange_owner": "Wheel 1:0",
+        "bolt0_owner": "Wheel 1:0",
+        "shaft_owner": "Drive module 1:0",
+        "sweep": [
+          {
+            "angle_deg": 0.0,
+            "drive": {
+              "requested_deg": 0.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": null,
+                "name": "angle",
+                "unit": "deg",
+                "value": 0.0
+              },
+              "moved": false,
+              "reason": null,
+              "unconnected": null,
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "bolt_x_flange_pairs": {
+              "Hub flange 1:0 || Wheel fixing M3 1:0:0 shank": 8.6394,
+              "Hub flange 1:0 || Wheel fixing M3 1:0:1 shank": 8.6394,
+              "Hub flange 1:0 || Wheel fixing M3 1:0:2 shank": 8.6394
+            },
+            "bolt_x_flange_total_mm3": 25.9182,
+            "bolt_x_flange_complete": true,
+            "shaft_x_neighbors_pairs": {
+              "25D output boss 1:0 || 4mm D output shaft 1:0": 29.1494
+            },
+            "shaft_x_neighbors_complete": true
+          },
+          {
+            "angle_deg": 15.0,
+            "drive": {
+              "requested_deg": 15.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": null,
+                "name": "angle",
+                "unit": "deg",
+                "value": 15.0
+              },
+              "moved": true,
+              "reason": null,
+              "unconnected": null,
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "bolt_x_flange_pairs": {
+              "Hub flange 1:0 || Wheel fixing M3 1:0:0 shank": 8.6394,
+              "Hub flange 1:0 || Wheel fixing M3 1:0:1 shank": 8.6394,
+              "Hub flange 1:0 || Wheel fixing M3 1:0:2 shank": 8.6394
+            },
+            "bolt_x_flange_total_mm3": 25.9182,
+            "bolt_x_flange_complete": true,
+            "shaft_x_neighbors_pairs": {
+              "25D output boss 1:0 || 4mm D output shaft 1:0": 29.1494
+            },
+            "shaft_x_neighbors_complete": true
+          },
+          {
+            "angle_deg": 30.0,
+            "drive": {
+              "requested_deg": 30.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": null,
+                "name": "angle",
+                "unit": "deg",
+                "value": 30.0
+              },
+              "moved": true,
+              "reason": null,
+              "unconnected": null,
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "bolt_x_flange_pairs": {
+              "Hub flange 1:0 || Wheel fixing M3 1:0:0 shank": 8.6394,
+              "Hub flange 1:0 || Wheel fixing M3 1:0:1 shank": 8.6394,
+              "Hub flange 1:0 || Wheel fixing M3 1:0:2 shank": 8.6394
+            },
+            "bolt_x_flange_total_mm3": 25.9182,
+            "bolt_x_flange_complete": true,
+            "shaft_x_neighbors_pairs": {
+              "25D output boss 1:0 || 4mm D output shaft 1:0": 29.1494
+            },
+            "shaft_x_neighbors_complete": true
+          },
+          {
+            "angle_deg": 60.0,
+            "drive": {
+              "requested_deg": 60.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": null,
+                "name": "angle",
+                "unit": "deg",
+                "value": 60.0
+              },
+              "moved": true,
+              "reason": null,
+              "unconnected": null,
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "bolt_x_flange_pairs": {
+              "Hub flange 1:0 || Wheel fixing M3 1:0:0 shank": 8.6394,
+              "Hub flange 1:0 || Wheel fixing M3 1:0:1 shank": 8.6394,
+              "Hub flange 1:0 || Wheel fixing M3 1:0:2 shank": 8.6394
+            },
+            "bolt_x_flange_total_mm3": 25.9182,
+            "bolt_x_flange_complete": true,
+            "shaft_x_neighbors_pairs": {
+              "25D output boss 1:0 || 4mm D output shaft 1:0": 29.1494
+            },
+            "shaft_x_neighbors_complete": true
+          },
+          {
+            "angle_deg": 120.0,
+            "drive": {
+              "requested_deg": 120.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": null,
+                "name": "angle",
+                "unit": "deg",
+                "value": 120.0
+              },
+              "moved": true,
+              "reason": null,
+              "unconnected": null,
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "bolt_x_flange_pairs": {
+              "Hub flange 1:0 || Wheel fixing M3 1:0:0 shank": 8.6394,
+              "Hub flange 1:0 || Wheel fixing M3 1:0:1 shank": 8.6394,
+              "Hub flange 1:0 || Wheel fixing M3 1:0:2 shank": 8.6394
+            },
+            "bolt_x_flange_total_mm3": 25.9182,
+            "bolt_x_flange_complete": true,
+            "shaft_x_neighbors_pairs": {
+              "25D output boss 1:0 || 4mm D output shaft 1:0": 29.1494
+            },
+            "shaft_x_neighbors_complete": true
+          }
+        ]
+      },
+      {
+        "station": "1:90",
+        "joint": "Wheel axis 1:90",
+        "boss_present": true,
+        "bolt_x_flange_0deg_mm3": 25.9182,
+        "bolt_x_flange_max_mm3": 25.9182,
+        "bolt_x_flange_120deg_mm3": 25.9182,
+        "bolt_delta_max_mm3": 0.0,
+        "has_motion_inconsistency": false,
+        "flange_owner": "Wheel 1:90",
+        "bolt0_owner": "Wheel 1:90",
+        "shaft_owner": "Drive module 1:90",
+        "sweep": [
+          {
+            "angle_deg": 0.0,
+            "drive": {
+              "requested_deg": 0.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": null,
+                "name": "angle",
+                "unit": "deg",
+                "value": 0.0
+              },
+              "moved": false,
+              "reason": null,
+              "unconnected": null,
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "bolt_x_flange_pairs": {
+              "Hub flange 1:90 || Wheel fixing M3 1:90:0 shank": 8.6394,
+              "Hub flange 1:90 || Wheel fixing M3 1:90:1 shank": 8.6394,
+              "Hub flange 1:90 || Wheel fixing M3 1:90:2 shank": 8.6394
+            },
+            "bolt_x_flange_total_mm3": 25.9182,
+            "bolt_x_flange_complete": true,
+            "shaft_x_neighbors_pairs": {
+              "25D output boss 1:90 || 4mm D output shaft 1:90": 29.1494
+            },
+            "shaft_x_neighbors_complete": true
+          },
+          {
+            "angle_deg": 15.0,
+            "drive": {
+              "requested_deg": 15.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": null,
+                "name": "angle",
+                "unit": "deg",
+                "value": 15.0
+              },
+              "moved": true,
+              "reason": null,
+              "unconnected": null,
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "bolt_x_flange_pairs": {
+              "Hub flange 1:90 || Wheel fixing M3 1:90:0 shank": 8.6394,
+              "Hub flange 1:90 || Wheel fixing M3 1:90:1 shank": 8.6394,
+              "Hub flange 1:90 || Wheel fixing M3 1:90:2 shank": 8.6394
+            },
+            "bolt_x_flange_total_mm3": 25.9182,
+            "bolt_x_flange_complete": true,
+            "shaft_x_neighbors_pairs": {
+              "25D output boss 1:90 || 4mm D output shaft 1:90": 29.1494
+            },
+            "shaft_x_neighbors_complete": true
+          },
+          {
+            "angle_deg": 30.0,
+            "drive": {
+              "requested_deg": 30.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": null,
+                "name": "angle",
+                "unit": "deg",
+                "value": 30.0
+              },
+              "moved": true,
+              "reason": null,
+              "unconnected": null,
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "bolt_x_flange_pairs": {
+              "Hub flange 1:90 || Wheel fixing M3 1:90:0 shank": 8.6394,
+              "Hub flange 1:90 || Wheel fixing M3 1:90:1 shank": 8.6394,
+              "Hub flange 1:90 || Wheel fixing M3 1:90:2 shank": 8.6394
+            },
+            "bolt_x_flange_total_mm3": 25.9182,
+            "bolt_x_flange_complete": true,
+            "shaft_x_neighbors_pairs": {
+              "25D output boss 1:90 || 4mm D output shaft 1:90": 29.1494
+            },
+            "shaft_x_neighbors_complete": true
+          },
+          {
+            "angle_deg": 60.0,
+            "drive": {
+              "requested_deg": 60.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": null,
+                "name": "angle",
+                "unit": "deg",
+                "value": 60.0
+              },
+              "moved": true,
+              "reason": null,
+              "unconnected": null,
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "bolt_x_flange_pairs": {
+              "Hub flange 1:90 || Wheel fixing M3 1:90:0 shank": 8.6394,
+              "Hub flange 1:90 || Wheel fixing M3 1:90:1 shank": 8.6394,
+              "Hub flange 1:90 || Wheel fixing M3 1:90:2 shank": 8.6394
+            },
+            "bolt_x_flange_total_mm3": 25.9182,
+            "bolt_x_flange_complete": true,
+            "shaft_x_neighbors_pairs": {
+              "25D output boss 1:90 || 4mm D output shaft 1:90": 29.1494
+            },
+            "shaft_x_neighbors_complete": true
+          },
+          {
+            "angle_deg": 120.0,
+            "drive": {
+              "requested_deg": 120.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": null,
+                "name": "angle",
+                "unit": "deg",
+                "value": 120.0
+              },
+              "moved": true,
+              "reason": null,
+              "unconnected": null,
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "bolt_x_flange_pairs": {
+              "Hub flange 1:90 || Wheel fixing M3 1:90:0 shank": 8.6394,
+              "Hub flange 1:90 || Wheel fixing M3 1:90:1 shank": 8.6394,
+              "Hub flange 1:90 || Wheel fixing M3 1:90:2 shank": 8.6394
+            },
+            "bolt_x_flange_total_mm3": 25.9182,
+            "bolt_x_flange_complete": true,
+            "shaft_x_neighbors_pairs": {
+              "25D output boss 1:90 || 4mm D output shaft 1:90": 29.1494
+            },
+            "shaft_x_neighbors_complete": true
+          }
+        ]
+      }
+    ],
+    "non_wheel_joints": [
+      {
+        "joint": "Turret azimuth articulation",
+        "child": "Turret yaw",
+        "parent": "Turret pedestal",
+        "orig_angle_deg": 0.0,
+        "samples": [
+          {
+            "angle_deg": 0.0,
+            "drive": {
+              "requested_deg": 0.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": [
+                  -160.0,
+                  160.0
+                ],
+                "name": "angle",
+                "unit": "deg",
+                "value": 0.0
+              },
+              "moved": false,
+              "reason": "Turret pedestal:1 is not connected to anything grounded (ground it, or join it to a grounded part)",
+              "unconnected": "Turret pedestal:1",
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "pairs": {},
+            "pair_count": 0,
+            "total_mm3": 0,
+            "complete": true,
+            "ms": 23.534
+          },
+          {
+            "angle_deg": 30.0,
+            "drive": {
+              "requested_deg": 30.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": [
+                  -160.0,
+                  160.0
+                ],
+                "name": "angle",
+                "unit": "deg",
+                "value": 0.0
+              },
+              "moved": false,
+              "reason": "Turret pedestal:1 is not connected to anything grounded (ground it, or join it to a grounded part)",
+              "unconnected": "Turret pedestal:1",
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "pairs": {},
+            "pair_count": 0,
+            "total_mm3": 0,
+            "complete": true,
+            "ms": 0.558
+          }
+        ],
+        "changed_pairs": [],
+        "changed_pair_count": 0,
+        "status": "failed_drive"
+      },
+      {
+        "joint": "Turret elevation articulation",
+        "child": "Turret sensor head",
+        "parent": "Turret yaw",
+        "orig_angle_deg": -0.20943951023931956,
+        "samples": [
+          {
+            "angle_deg": 0.0,
+            "drive": {
+              "requested_deg": 0.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": [
+                  -35.0,
+                  60.0
+                ],
+                "name": "angle",
+                "unit": "deg",
+                "value": -12.0
+              },
+              "moved": false,
+              "reason": "Turret yaw:1 is not connected to anything grounded (ground it, or join it to a grounded part)",
+              "unconnected": "Turret yaw:1",
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "pairs": {
+              "Turret elevation shaft || Unified sensor crossbeam": 2657.7874,
+              "Stereo camera housing || Turret elevation shaft": 1017.876,
+              "Searchlight housing -33 || Turret elevation shaft": 559.0513,
+              "Searchlight housing 33 || Turret elevation shaft": 559.0513,
+              "Turret elevation shaft || Turret pivot cap -56": 56.5487,
+              "Turret elevation shaft || Turret pivot cap 54": 56.5487,
+              "Turret pivot cap -56 || Turret tilt actuator boss": 157.0796,
+              "Tilt actuator mounting -50 shank || Turret pivot cap -56": 3.0081,
+              "Tilt actuator mounting -40 shank || Turret pivot cap -56": 3.0081
+            },
+            "pair_count": 9,
+            "total_mm3": 5069.9592,
+            "complete": true,
+            "ms": 82.166
+          },
+          {
+            "angle_deg": 30.0,
+            "drive": {
+              "requested_deg": 30.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": [
+                  -35.0,
+                  60.0
+                ],
+                "name": "angle",
+                "unit": "deg",
+                "value": -12.0
+              },
+              "moved": false,
+              "reason": "Turret yaw:1 is not connected to anything grounded (ground it, or join it to a grounded part)",
+              "unconnected": "Turret yaw:1",
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "pairs": {
+              "Turret elevation shaft || Unified sensor crossbeam": 2657.7874,
+              "Stereo camera housing || Turret elevation shaft": 1017.876,
+              "Searchlight housing -33 || Turret elevation shaft": 559.0513,
+              "Searchlight housing 33 || Turret elevation shaft": 559.0513,
+              "Turret elevation shaft || Turret pivot cap -56": 56.5487,
+              "Turret elevation shaft || Turret pivot cap 54": 56.5487,
+              "Turret pivot cap -56 || Turret tilt actuator boss": 157.0796,
+              "Tilt actuator mounting -50 shank || Turret pivot cap -56": 3.0081,
+              "Tilt actuator mounting -40 shank || Turret pivot cap -56": 3.0081
+            },
+            "pair_count": 9,
+            "total_mm3": 5069.9592,
+            "complete": true,
+            "ms": 0.662
+          }
+        ],
+        "changed_pairs": [],
+        "changed_pair_count": 0,
+        "status": "failed_drive"
+      },
+      {
+        "joint": "Port solar tilt articulation",
+        "child": "Solar wing -1",
+        "parent": "Structure",
+        "orig_angle_deg": 0.0,
+        "samples": [
+          {
+            "angle_deg": 0.0,
+            "drive": {
+              "requested_deg": 0.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": [
+                  -15.0,
+                  45.0
+                ],
+                "name": "angle",
+                "unit": "deg",
+                "value": 0.0
+              },
+              "moved": false,
+              "reason": null,
+              "unconnected": null,
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "pairs": {
+              "Solar outrigger beam (-1, -62) || Solar rotating knuckle (-1, -62)": 231.292,
+              "Orange solar frame -1 || Solar fixed hinge cheek (-1, -62, -15)": 157.2801,
+              "Photovoltaic tile (-1, 0, 4) || Solar fixed hinge cheek (-1, -62, -15)": 3.8384,
+              "Solar fixed hinge cheek (-1, -62, -15) || Solar frame M2 (-1, -76, -142) shank": 2.9732,
+              "Solar fixed hinge cheek (-1, -62, -15) || Solar frame M2 (-1, -76, -142) head": 13.5946,
+              "Orange solar frame -1 || Solar fixed hinge cheek (-1, -62, 9)": 157.2801,
+              "Photovoltaic tile (-1, 1, 4) || Solar fixed hinge cheek (-1, -62, 9)": 4.6061,
+              "Orange solar frame -1 || Solar hinge pin (-1, -62)": 346.3606,
+              "Solar frame M2 (-1, -76, -142) shank || Solar hinge pin (-1, -62)": 15.0848,
+              "Solar hinge pin (-1, -62) || Solar rotating knuckle (-1, -62)": 692.7212,
+              "Orange solar frame -1 || Solar hinge end cap (-1, -62, 18)": 17.5912,
+              "Orange solar frame -1 || Solar actuator barrel (-1, -62)": 1.0089,
+              "Solar actuator barrel (-1, -62) || Solar rotating knuckle (-1, -62)": 227.0408,
+              "Solar actuator rod (-1, -62) || Solar rotating knuckle (-1, -62)": 95.4757,
+              "Solar actuator rod (-1, -62) || Solar underside rib (-1, -62)": 476.2658,
+              "Solar actuator rod (-1, -62) || Solar actuator wing clevis (-1, -62)": 61.3213,
+              "Solar actuator pin (-1, -62, 'wing') || Solar underside rib (-1, -62)": 75.3982,
+              "Solar actuator pin (-1, -62, 'wing') || Solar actuator wing clevis (-1, -62)": 125.6637,
+              "Orange solar frame -1 || Solar actuator eye (-1, -62, 'wing')": 27.7161,
+              "Solar actuator eye (-1, -62, 'wing') || Solar underside rib (-1, -62)": 222.3178,
+              "Solar actuator eye (-1, -62, 'wing') || Solar actuator wing clevis (-1, -62)": 242.6311,
+              "Solar outrigger beam (-1, 62) || Solar rotating knuckle (-1, 62)": 231.292,
+              "Orange solar frame -1 || Solar fixed hinge cheek (-1, 62, -15)": 157.2801,
+              "Photovoltaic tile (-1, 6, 4) || Solar fixed hinge cheek (-1, 62, -15)": 4.6061,
+              "Orange solar frame -1 || Solar fixed hinge cheek (-1, 62, 9)": 157.2801,
+              "Photovoltaic tile (-1, 7, 4) || Solar fixed hinge cheek (-1, 62, 9)": 2.6869,
+              "Solar fixed hinge cheek (-1, 62, 9) || Solar frame M2 (-1, 76, -142) shank": 2.9732,
+              "Solar fixed hinge cheek (-1, 62, 9) || Solar frame M2 (-1, 76, -142) head": 13.5946,
+              "Orange solar frame -1 || Solar hinge pin (-1, 62)": 346.3606,
+              "Solar frame M2 (-1, 76, -142) shank || Solar hinge pin (-1, 62)": 15.0848,
+              "Solar hinge pin (-1, 62) || Solar rotating knuckle (-1, 62)": 692.7212,
+              "Orange solar frame -1 || Solar hinge end cap (-1, 62, -19)": 17.5912,
+              "Orange solar frame -1 || Solar actuator barrel (-1, 62)": 1.0089,
+              "Solar actuator barrel (-1, 62) || Solar rotating knuckle (-1, 62)": 227.0408,
+              "Solar actuator rod (-1, 62) || Solar rotating knuckle (-1, 62)": 95.4757,
+              "Solar actuator rod (-1, 62) || Solar underside rib (-1, 62)": 476.2658,
+              "Solar actuator rod (-1, 62) || Solar actuator wing clevis (-1, 62)": 61.3213,
+              "Solar actuator pin (-1, 62, 'wing') || Solar underside rib (-1, 62)": 75.3982,
+              "Solar actuator pin (-1, 62, 'wing') || Solar actuator wing clevis (-1, 62)": 125.6637,
+              "Orange solar frame -1 || Solar actuator eye (-1, 62, 'wing')": 27.7161,
+              "Solar actuator eye (-1, 62, 'wing') || Solar underside rib (-1, 62)": 222.3178,
+              "Solar actuator eye (-1, 62, 'wing') || Solar actuator wing clevis (-1, 62)": 242.6311
+            },
+            "pair_count": 42,
+            "total_mm3": 6393.7719,
+            "complete": true,
+            "ms": 336.019
+          },
+          {
+            "angle_deg": 30.0,
+            "drive": {
+              "requested_deg": 30.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": [
+                  -15.0,
+                  45.0
+                ],
+                "name": "angle",
+                "unit": "deg",
+                "value": 30.0
+              },
+              "moved": true,
+              "reason": null,
+              "unconnected": null,
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "pairs": {
+              "Solar outrigger beam (-1, -62) || Solar rotating knuckle (-1, -62)": 231.292,
+              "Orange solar frame -1 || Solar fixed hinge cheek (-1, -62, -15)": 121.9856,
+              "Solar fixed hinge cheek (-1, -62, -15) || Solar frame M2 (-1, -76, -142) shank": 2.9732,
+              "Solar fixed hinge cheek (-1, -62, -15) || Solar frame M2 (-1, -76, -142) head": 13.5946,
+              "Orange solar frame -1 || Solar fixed hinge cheek (-1, -62, 9)": 121.9856,
+              "Orange solar frame -1 || Solar hinge pin (-1, -62)": 346.3606,
+              "Solar frame M2 (-1, -76, -142) shank || Solar hinge pin (-1, -62)": 15.0848,
+              "Solar hinge pin (-1, -62) || Solar rotating knuckle (-1, -62)": 692.7212,
+              "Orange solar frame -1 || Solar hinge end cap (-1, -62, 18)": 17.5912,
+              "Orange solar frame -1 || Solar actuator barrel (-1, -62)": 27.6333,
+              "Solar actuator barrel (-1, -62) || Solar rotating knuckle (-1, -62)": 227.0408,
+              "Solar actuator barrel (-1, -62) || Solar underside rib (-1, -62)": 0.0027,
+              "Orange solar frame -1 || Solar actuator rod (-1, -62)": 115.5158,
+              "Photovoltaic tile (-1, 0, 4) || Solar actuator rod (-1, -62)": 20.2153,
+              "Solar actuator rod (-1, -62) || Solar rotating knuckle (-1, -62)": 95.4757,
+              "Solar actuator rod (-1, -62) || Solar underside rib (-1, -62)": 14.2484,
+              "Solar outrigger beam (-1, 62) || Solar rotating knuckle (-1, 62)": 231.292,
+              "Orange solar frame -1 || Solar fixed hinge cheek (-1, 62, -15)": 121.9856,
+              "Orange solar frame -1 || Solar fixed hinge cheek (-1, 62, 9)": 121.9856,
+              "Solar fixed hinge cheek (-1, 62, 9) || Solar frame M2 (-1, 76, -142) shank": 2.9732,
+              "Solar fixed hinge cheek (-1, 62, 9) || Solar frame M2 (-1, 76, -142) head": 13.5946,
+              "Orange solar frame -1 || Solar hinge pin (-1, 62)": 346.3606,
+              "Solar frame M2 (-1, 76, -142) shank || Solar hinge pin (-1, 62)": 15.0848,
+              "Solar hinge pin (-1, 62) || Solar rotating knuckle (-1, 62)": 692.7212,
+              "Orange solar frame -1 || Solar hinge end cap (-1, 62, -19)": 17.5912,
+              "Orange solar frame -1 || Solar actuator barrel (-1, 62)": 27.6333,
+              "Solar actuator barrel (-1, 62) || Solar rotating knuckle (-1, 62)": 227.0408,
+              "Solar actuator barrel (-1, 62) || Solar underside rib (-1, 62)": 0.0027,
+              "Orange solar frame -1 || Solar actuator rod (-1, 62)": 115.5158,
+              "Photovoltaic tile (-1, 7, 4) || Solar actuator rod (-1, 62)": 20.2153,
+              "Solar actuator rod (-1, 62) || Solar rotating knuckle (-1, 62)": 95.4757,
+              "Solar actuator rod (-1, 62) || Solar underside rib (-1, 62)": 14.2484
+            },
+            "pair_count": 32,
+            "total_mm3": 4127.4416,
+            "complete": true,
+            "ms": 264.86
+          }
+        ],
+        "changed_pairs": [
+          {
+            "pair": "Solar actuator rod (-1, -62) || Solar underside rib (-1, -62)",
+            "v0_mm3": 476.2658,
+            "v1_mm3": 14.2484,
+            "delta_mm3": -462.0174
+          },
+          {
+            "pair": "Solar actuator rod (-1, 62) || Solar underside rib (-1, 62)",
+            "v0_mm3": 476.2658,
+            "v1_mm3": 14.2484,
+            "delta_mm3": -462.0174
+          },
+          {
+            "pair": "Solar actuator eye (-1, -62, 'wing') || Solar actuator wing clevis (-1, -62)",
+            "v0_mm3": 242.6311,
+            "v1_mm3": 0.0,
+            "delta_mm3": -242.6311
+          },
+          {
+            "pair": "Solar actuator eye (-1, 62, 'wing') || Solar actuator wing clevis (-1, 62)",
+            "v0_mm3": 242.6311,
+            "v1_mm3": 0.0,
+            "delta_mm3": -242.6311
+          },
+          {
+            "pair": "Solar actuator eye (-1, -62, 'wing') || Solar underside rib (-1, -62)",
+            "v0_mm3": 222.3178,
+            "v1_mm3": 0.0,
+            "delta_mm3": -222.3178
+          },
+          {
+            "pair": "Solar actuator eye (-1, 62, 'wing') || Solar underside rib (-1, 62)",
+            "v0_mm3": 222.3178,
+            "v1_mm3": 0.0,
+            "delta_mm3": -222.3178
+          },
+          {
+            "pair": "Solar actuator pin (-1, -62, 'wing') || Solar actuator wing clevis (-1, -62)",
+            "v0_mm3": 125.6637,
+            "v1_mm3": 0.0,
+            "delta_mm3": -125.6637
+          },
+          {
+            "pair": "Solar actuator pin (-1, 62, 'wing') || Solar actuator wing clevis (-1, 62)",
+            "v0_mm3": 125.6637,
+            "v1_mm3": 0.0,
+            "delta_mm3": -125.6637
+          },
+          {
+            "pair": "Orange solar frame -1 || Solar actuator rod (-1, -62)",
+            "v0_mm3": 0.0,
+            "v1_mm3": 115.5158,
+            "delta_mm3": 115.5158
+          },
+          {
+            "pair": "Orange solar frame -1 || Solar actuator rod (-1, 62)",
+            "v0_mm3": 0.0,
+            "v1_mm3": 115.5158,
+            "delta_mm3": 115.5158
+          },
+          {
+            "pair": "Solar actuator pin (-1, -62, 'wing') || Solar underside rib (-1, -62)",
+            "v0_mm3": 75.3982,
+            "v1_mm3": 0.0,
+            "delta_mm3": -75.3982
+          },
+          {
+            "pair": "Solar actuator pin (-1, 62, 'wing') || Solar underside rib (-1, 62)",
+            "v0_mm3": 75.3982,
+            "v1_mm3": 0.0,
+            "delta_mm3": -75.3982
+          },
+          {
+            "pair": "Solar actuator rod (-1, -62) || Solar actuator wing clevis (-1, -62)",
+            "v0_mm3": 61.3213,
+            "v1_mm3": 0.0,
+            "delta_mm3": -61.3213
+          },
+          {
+            "pair": "Solar actuator rod (-1, 62) || Solar actuator wing clevis (-1, 62)",
+            "v0_mm3": 61.3213,
+            "v1_mm3": 0.0,
+            "delta_mm3": -61.3213
+          },
+          {
+            "pair": "Orange solar frame -1 || Solar fixed hinge cheek (-1, -62, -15)",
+            "v0_mm3": 157.2801,
+            "v1_mm3": 121.9856,
+            "delta_mm3": -35.2945
+          },
+          {
+            "pair": "Orange solar frame -1 || Solar fixed hinge cheek (-1, -62, 9)",
+            "v0_mm3": 157.2801,
+            "v1_mm3": 121.9856,
+            "delta_mm3": -35.2945
+          },
+          {
+            "pair": "Orange solar frame -1 || Solar fixed hinge cheek (-1, 62, -15)",
+            "v0_mm3": 157.2801,
+            "v1_mm3": 121.9856,
+            "delta_mm3": -35.2945
+          },
+          {
+            "pair": "Orange solar frame -1 || Solar fixed hinge cheek (-1, 62, 9)",
+            "v0_mm3": 157.2801,
+            "v1_mm3": 121.9856,
+            "delta_mm3": -35.2945
+          },
+          {
+            "pair": "Orange solar frame -1 || Solar actuator eye (-1, -62, 'wing')",
+            "v0_mm3": 27.7161,
+            "v1_mm3": 0.0,
+            "delta_mm3": -27.7161
+          },
+          {
+            "pair": "Orange solar frame -1 || Solar actuator eye (-1, 62, 'wing')",
+            "v0_mm3": 27.7161,
+            "v1_mm3": 0.0,
+            "delta_mm3": -27.7161
+          },
+          {
+            "pair": "Orange solar frame -1 || Solar actuator barrel (-1, -62)",
+            "v0_mm3": 1.0089,
+            "v1_mm3": 27.6333,
+            "delta_mm3": 26.6244
+          },
+          {
+            "pair": "Orange solar frame -1 || Solar actuator barrel (-1, 62)",
+            "v0_mm3": 1.0089,
+            "v1_mm3": 27.6333,
+            "delta_mm3": 26.6244
+          },
+          {
+            "pair": "Photovoltaic tile (-1, 0, 4) || Solar actuator rod (-1, -62)",
+            "v0_mm3": 0.0,
+            "v1_mm3": 20.2153,
+            "delta_mm3": 20.2153
+          },
+          {
+            "pair": "Photovoltaic tile (-1, 7, 4) || Solar actuator rod (-1, 62)",
+            "v0_mm3": 0.0,
+            "v1_mm3": 20.2153,
+            "delta_mm3": 20.2153
+          },
+          {
+            "pair": "Photovoltaic tile (-1, 1, 4) || Solar fixed hinge cheek (-1, -62, 9)",
+            "v0_mm3": 4.6061,
+            "v1_mm3": 0.0,
+            "delta_mm3": -4.6061
+          },
+          {
+            "pair": "Photovoltaic tile (-1, 6, 4) || Solar fixed hinge cheek (-1, 62, -15)",
+            "v0_mm3": 4.6061,
+            "v1_mm3": 0.0,
+            "delta_mm3": -4.6061
+          },
+          {
+            "pair": "Photovoltaic tile (-1, 0, 4) || Solar fixed hinge cheek (-1, -62, -15)",
+            "v0_mm3": 3.8384,
+            "v1_mm3": 0.0,
+            "delta_mm3": -3.8384
+          },
+          {
+            "pair": "Photovoltaic tile (-1, 7, 4) || Solar fixed hinge cheek (-1, 62, 9)",
+            "v0_mm3": 2.6869,
+            "v1_mm3": 0.0,
+            "delta_mm3": -2.6869
+          }
+        ],
+        "changed_pair_count": 28,
+        "status": "changing_interference"
+      },
+      {
+        "joint": "Starboard solar tilt articulation",
+        "child": "Solar wing 1",
+        "parent": "Structure",
+        "orig_angle_deg": 0.0,
+        "samples": [
+          {
+            "angle_deg": 0.0,
+            "drive": {
+              "requested_deg": 0.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": [
+                  -45.0,
+                  15.0
+                ],
+                "name": "angle",
+                "unit": "deg",
+                "value": 0.0
+              },
+              "moved": false,
+              "reason": null,
+              "unconnected": null,
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "pairs": {
+              "Solar outrigger beam (1, -62) || Solar rotating knuckle (1, -62)": 231.292,
+              "Orange solar frame 1 || Solar fixed hinge cheek (1, -62, -15)": 157.2801,
+              "Photovoltaic tile (1, 0, 0) || Solar fixed hinge cheek (1, -62, -15)": 17.8384,
+              "Solar fixed hinge cheek (1, -62, -15) || Solar frame M2 (1, -76, 142) shank": 2.9732,
+              "Solar fixed hinge cheek (1, -62, -15) || Solar frame M2 (1, -76, 142) head": 13.5946,
+              "Orange solar frame 1 || Solar fixed hinge cheek (1, -62, 9)": 157.2801,
+              "Photovoltaic tile (1, 1, 0) || Solar fixed hinge cheek (1, -62, 9)": 21.4061,
+              "Orange solar frame 1 || Solar hinge pin (1, -62)": 346.3606,
+              "Solar frame M2 (1, -76, 142) shank || Solar hinge pin (1, -62)": 15.0848,
+              "Solar hinge pin (1, -62) || Solar rotating knuckle (1, -62)": 692.7212,
+              "Orange solar frame 1 || Solar hinge end cap (1, -62, 18)": 17.5912,
+              "Orange solar frame 1 || Solar actuator barrel (1, -62)": 1.0089,
+              "Solar actuator barrel (1, -62) || Solar rotating knuckle (1, -62)": 227.0408,
+              "Solar actuator rod (1, -62) || Solar rotating knuckle (1, -62)": 95.4757,
+              "Solar actuator rod (1, -62) || Solar underside rib (1, -62)": 476.2658,
+              "Solar actuator rod (1, -62) || Solar actuator wing clevis (1, -62)": 61.3213,
+              "Solar actuator pin (1, -62, 'wing') || Solar underside rib (1, -62)": 75.3982,
+              "Solar actuator pin (1, -62, 'wing') || Solar actuator wing clevis (1, -62)": 125.6637,
+              "Orange solar frame 1 || Solar actuator eye (1, -62, 'wing')": 27.7161,
+              "Solar actuator eye (1, -62, 'wing') || Solar underside rib (1, -62)": 222.3178,
+              "Solar actuator eye (1, -62, 'wing') || Solar actuator wing clevis (1, -62)": 242.6311,
+              "Solar outrigger beam (1, 62) || Solar rotating knuckle (1, 62)": 231.292,
+              "Orange solar frame 1 || Solar fixed hinge cheek (1, 62, -15)": 157.2801,
+              "Photovoltaic tile (1, 6, 0) || Solar fixed hinge cheek (1, 62, -15)": 21.4061,
+              "Orange solar frame 1 || Solar fixed hinge cheek (1, 62, 9)": 157.2801,
+              "Photovoltaic tile (1, 7, 0) || Solar fixed hinge cheek (1, 62, 9)": 12.4869,
+              "Solar fixed hinge cheek (1, 62, 9) || Solar frame M2 (1, 76, 142) shank": 2.9732,
+              "Solar fixed hinge cheek (1, 62, 9) || Solar frame M2 (1, 76, 142) head": 13.5946,
+              "Orange solar frame 1 || Solar hinge pin (1, 62)": 346.3606,
+              "Solar frame M2 (1, 76, 142) shank || Solar hinge pin (1, 62)": 15.0848,
+              "Solar hinge pin (1, 62) || Solar rotating knuckle (1, 62)": 692.7212,
+              "Orange solar frame 1 || Solar hinge end cap (1, 62, -19)": 17.5912,
+              "Orange solar frame 1 || Solar actuator barrel (1, 62)": 1.0089,
+              "Solar actuator barrel (1, 62) || Solar rotating knuckle (1, 62)": 227.0408,
+              "Solar actuator rod (1, 62) || Solar rotating knuckle (1, 62)": 95.4757,
+              "Solar actuator rod (1, 62) || Solar underside rib (1, 62)": 476.2658,
+              "Solar actuator rod (1, 62) || Solar actuator wing clevis (1, 62)": 61.3213,
+              "Solar actuator pin (1, 62, 'wing') || Solar underside rib (1, 62)": 75.3982,
+              "Solar actuator pin (1, 62, 'wing') || Solar actuator wing clevis (1, 62)": 125.6637,
+              "Orange solar frame 1 || Solar actuator eye (1, 62, 'wing')": 27.7161,
+              "Solar actuator eye (1, 62, 'wing') || Solar underside rib (1, 62)": 222.3178,
+              "Solar actuator eye (1, 62, 'wing') || Solar actuator wing clevis (1, 62)": 242.6311
+            },
+            "pair_count": 42,
+            "total_mm3": 6451.1719,
+            "complete": true,
+            "ms": 319.465
+          },
+          {
+            "angle_deg": -30.0,
+            "drive": {
+              "requested_deg": -30.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": [
+                  -45.0,
+                  15.0
+                ],
+                "name": "angle",
+                "unit": "deg",
+                "value": -30.0
+              },
+              "moved": true,
+              "reason": null,
+              "unconnected": null,
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "pairs": {
+              "Solar outrigger beam (1, -62) || Solar rotating knuckle (1, -62)": 231.292,
+              "Orange solar frame 1 || Solar fixed hinge cheek (1, -62, -15)": 121.9856,
+              "Photovoltaic tile (1, 0, 0) || Solar fixed hinge cheek (1, -62, -15)": 8.2474,
+              "Solar fixed hinge cheek (1, -62, -15) || Solar frame M2 (1, -76, 142) shank": 2.9732,
+              "Solar fixed hinge cheek (1, -62, -15) || Solar frame M2 (1, -76, 142) head": 13.5946,
+              "Orange solar frame 1 || Solar fixed hinge cheek (1, -62, 9)": 121.9856,
+              "Photovoltaic tile (1, 1, 0) || Solar fixed hinge cheek (1, -62, 9)": 9.8968,
+              "Orange solar frame 1 || Solar hinge pin (1, -62)": 346.3606,
+              "Solar frame M2 (1, -76, 142) shank || Solar hinge pin (1, -62)": 15.0848,
+              "Solar hinge pin (1, -62) || Solar rotating knuckle (1, -62)": 692.7212,
+              "Orange solar frame 1 || Solar hinge end cap (1, -62, 18)": 17.5912,
+              "Orange solar frame 1 || Solar actuator barrel (1, -62)": 27.6333,
+              "Solar actuator barrel (1, -62) || Solar rotating knuckle (1, -62)": 227.0408,
+              "Solar actuator barrel (1, -62) || Solar underside rib (1, -62)": 0.0027,
+              "Orange solar frame 1 || Solar actuator rod (1, -62)": 115.5158,
+              "Photovoltaic tile (1, 0, 0) || Solar actuator rod (1, -62)": 20.2153,
+              "Solar actuator rod (1, -62) || Solar rotating knuckle (1, -62)": 95.4757,
+              "Solar actuator rod (1, -62) || Solar underside rib (1, -62)": 14.2484,
+              "Solar outrigger beam (1, 62) || Solar rotating knuckle (1, 62)": 231.292,
+              "Orange solar frame 1 || Solar fixed hinge cheek (1, 62, -15)": 121.9856,
+              "Photovoltaic tile (1, 6, 0) || Solar fixed hinge cheek (1, 62, -15)": 9.8968,
+              "Orange solar frame 1 || Solar fixed hinge cheek (1, 62, 9)": 121.9856,
+              "Photovoltaic tile (1, 7, 0) || Solar fixed hinge cheek (1, 62, 9)": 5.7732,
+              "Solar fixed hinge cheek (1, 62, 9) || Solar frame M2 (1, 76, 142) shank": 2.9732,
+              "Solar fixed hinge cheek (1, 62, 9) || Solar frame M2 (1, 76, 142) head": 13.5946,
+              "Orange solar frame 1 || Solar hinge pin (1, 62)": 346.3606,
+              "Solar frame M2 (1, 76, 142) shank || Solar hinge pin (1, 62)": 15.0848,
+              "Solar hinge pin (1, 62) || Solar rotating knuckle (1, 62)": 692.7212,
+              "Orange solar frame 1 || Solar hinge end cap (1, 62, -19)": 17.5912,
+              "Orange solar frame 1 || Solar actuator barrel (1, 62)": 27.6333,
+              "Solar actuator barrel (1, 62) || Solar rotating knuckle (1, 62)": 227.0408,
+              "Solar actuator barrel (1, 62) || Solar underside rib (1, 62)": 0.0027,
+              "Orange solar frame 1 || Solar actuator rod (1, 62)": 115.5158,
+              "Photovoltaic tile (1, 7, 0) || Solar actuator rod (1, 62)": 20.2153,
+              "Solar actuator rod (1, 62) || Solar rotating knuckle (1, 62)": 95.4757,
+              "Solar actuator rod (1, 62) || Solar underside rib (1, 62)": 14.2484
+            },
+            "pair_count": 36,
+            "total_mm3": 4161.2558,
+            "complete": true,
+            "ms": 333.448
+          }
+        ],
+        "changed_pairs": [
+          {
+            "pair": "Solar actuator rod (1, -62) || Solar underside rib (1, -62)",
+            "v0_mm3": 476.2658,
+            "v1_mm3": 14.2484,
+            "delta_mm3": -462.0174
+          },
+          {
+            "pair": "Solar actuator rod (1, 62) || Solar underside rib (1, 62)",
+            "v0_mm3": 476.2658,
+            "v1_mm3": 14.2484,
+            "delta_mm3": -462.0174
+          },
+          {
+            "pair": "Solar actuator eye (1, -62, 'wing') || Solar actuator wing clevis (1, -62)",
+            "v0_mm3": 242.6311,
+            "v1_mm3": 0.0,
+            "delta_mm3": -242.6311
+          },
+          {
+            "pair": "Solar actuator eye (1, 62, 'wing') || Solar actuator wing clevis (1, 62)",
+            "v0_mm3": 242.6311,
+            "v1_mm3": 0.0,
+            "delta_mm3": -242.6311
+          },
+          {
+            "pair": "Solar actuator eye (1, -62, 'wing') || Solar underside rib (1, -62)",
+            "v0_mm3": 222.3178,
+            "v1_mm3": 0.0,
+            "delta_mm3": -222.3178
+          },
+          {
+            "pair": "Solar actuator eye (1, 62, 'wing') || Solar underside rib (1, 62)",
+            "v0_mm3": 222.3178,
+            "v1_mm3": 0.0,
+            "delta_mm3": -222.3178
+          },
+          {
+            "pair": "Solar actuator pin (1, -62, 'wing') || Solar actuator wing clevis (1, -62)",
+            "v0_mm3": 125.6637,
+            "v1_mm3": 0.0,
+            "delta_mm3": -125.6637
+          },
+          {
+            "pair": "Solar actuator pin (1, 62, 'wing') || Solar actuator wing clevis (1, 62)",
+            "v0_mm3": 125.6637,
+            "v1_mm3": 0.0,
+            "delta_mm3": -125.6637
+          },
+          {
+            "pair": "Orange solar frame 1 || Solar actuator rod (1, -62)",
+            "v0_mm3": 0.0,
+            "v1_mm3": 115.5158,
+            "delta_mm3": 115.5158
+          },
+          {
+            "pair": "Orange solar frame 1 || Solar actuator rod (1, 62)",
+            "v0_mm3": 0.0,
+            "v1_mm3": 115.5158,
+            "delta_mm3": 115.5158
+          },
+          {
+            "pair": "Solar actuator pin (1, -62, 'wing') || Solar underside rib (1, -62)",
+            "v0_mm3": 75.3982,
+            "v1_mm3": 0.0,
+            "delta_mm3": -75.3982
+          },
+          {
+            "pair": "Solar actuator pin (1, 62, 'wing') || Solar underside rib (1, 62)",
+            "v0_mm3": 75.3982,
+            "v1_mm3": 0.0,
+            "delta_mm3": -75.3982
+          },
+          {
+            "pair": "Solar actuator rod (1, -62) || Solar actuator wing clevis (1, -62)",
+            "v0_mm3": 61.3213,
+            "v1_mm3": 0.0,
+            "delta_mm3": -61.3213
+          },
+          {
+            "pair": "Solar actuator rod (1, 62) || Solar actuator wing clevis (1, 62)",
+            "v0_mm3": 61.3213,
+            "v1_mm3": 0.0,
+            "delta_mm3": -61.3213
+          },
+          {
+            "pair": "Orange solar frame 1 || Solar fixed hinge cheek (1, -62, -15)",
+            "v0_mm3": 157.2801,
+            "v1_mm3": 121.9856,
+            "delta_mm3": -35.2945
+          },
+          {
+            "pair": "Orange solar frame 1 || Solar fixed hinge cheek (1, -62, 9)",
+            "v0_mm3": 157.2801,
+            "v1_mm3": 121.9856,
+            "delta_mm3": -35.2945
+          },
+          {
+            "pair": "Orange solar frame 1 || Solar fixed hinge cheek (1, 62, -15)",
+            "v0_mm3": 157.2801,
+            "v1_mm3": 121.9856,
+            "delta_mm3": -35.2945
+          },
+          {
+            "pair": "Orange solar frame 1 || Solar fixed hinge cheek (1, 62, 9)",
+            "v0_mm3": 157.2801,
+            "v1_mm3": 121.9856,
+            "delta_mm3": -35.2945
+          },
+          {
+            "pair": "Orange solar frame 1 || Solar actuator eye (1, -62, 'wing')",
+            "v0_mm3": 27.7161,
+            "v1_mm3": 0.0,
+            "delta_mm3": -27.7161
+          },
+          {
+            "pair": "Orange solar frame 1 || Solar actuator eye (1, 62, 'wing')",
+            "v0_mm3": 27.7161,
+            "v1_mm3": 0.0,
+            "delta_mm3": -27.7161
+          },
+          {
+            "pair": "Orange solar frame 1 || Solar actuator barrel (1, -62)",
+            "v0_mm3": 1.0089,
+            "v1_mm3": 27.6333,
+            "delta_mm3": 26.6244
+          },
+          {
+            "pair": "Orange solar frame 1 || Solar actuator barrel (1, 62)",
+            "v0_mm3": 1.0089,
+            "v1_mm3": 27.6333,
+            "delta_mm3": 26.6244
+          },
+          {
+            "pair": "Photovoltaic tile (1, 0, 0) || Solar actuator rod (1, -62)",
+            "v0_mm3": 0.0,
+            "v1_mm3": 20.2153,
+            "delta_mm3": 20.2153
+          },
+          {
+            "pair": "Photovoltaic tile (1, 7, 0) || Solar actuator rod (1, 62)",
+            "v0_mm3": 0.0,
+            "v1_mm3": 20.2153,
+            "delta_mm3": 20.2153
+          },
+          {
+            "pair": "Photovoltaic tile (1, 1, 0) || Solar fixed hinge cheek (1, -62, 9)",
+            "v0_mm3": 21.4061,
+            "v1_mm3": 9.8968,
+            "delta_mm3": -11.5093
+          },
+          {
+            "pair": "Photovoltaic tile (1, 6, 0) || Solar fixed hinge cheek (1, 62, -15)",
+            "v0_mm3": 21.4061,
+            "v1_mm3": 9.8968,
+            "delta_mm3": -11.5093
+          },
+          {
+            "pair": "Photovoltaic tile (1, 0, 0) || Solar fixed hinge cheek (1, -62, -15)",
+            "v0_mm3": 17.8384,
+            "v1_mm3": 8.2474,
+            "delta_mm3": -9.591
+          },
+          {
+            "pair": "Photovoltaic tile (1, 7, 0) || Solar fixed hinge cheek (1, 62, 9)",
+            "v0_mm3": 12.4869,
+            "v1_mm3": 5.7732,
+            "delta_mm3": -6.7137
+          }
+        ],
+        "changed_pair_count": 28,
+        "status": "changing_interference"
+      },
+      {
+        "joint": "Arm azimuth articulation",
+        "child": "Arm turret",
+        "parent": "Structure",
+        "orig_angle_deg": 0.0,
+        "samples": [
+          {
+            "angle_deg": 0.0,
+            "drive": {
+              "requested_deg": 0.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": [
+                  -160.0,
+                  160.0
+                ],
+                "name": "angle",
+                "unit": "deg",
+                "value": 0.0
+              },
+              "moved": false,
+              "reason": null,
+              "unconnected": null,
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "pairs": {},
+            "pair_count": 0,
+            "total_mm3": 0,
+            "complete": true,
+            "ms": 28.172
+          },
+          {
+            "angle_deg": 30.0,
+            "drive": {
+              "requested_deg": 30.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": [
+                  -160.0,
+                  160.0
+                ],
+                "name": "angle",
+                "unit": "deg",
+                "value": 30.0
+              },
+              "moved": true,
+              "reason": null,
+              "unconnected": null,
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "pairs": {},
+            "pair_count": 0,
+            "total_mm3": 0,
+            "complete": true,
+            "ms": 14.018
+          }
+        ],
+        "changed_pairs": [],
+        "changed_pair_count": 0,
+        "status": "static_only_no_delta"
+      },
+      {
+        "joint": "Shoulder articulation",
+        "child": "Upper arm",
+        "parent": "Arm turret",
+        "orig_angle_deg": 0.0,
+        "samples": [
+          {
+            "angle_deg": 0.0,
+            "drive": {
+              "requested_deg": 0.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": [
+                  -95.0,
+                  65.0
+                ],
+                "name": "angle",
+                "unit": "deg",
+                "value": 0.0
+              },
+              "moved": false,
+              "reason": null,
+              "unconnected": null,
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "pairs": {
+              "Shoulder clevis 9 || Shoulder hydraulic barrel eye pin": 12.5664,
+              "Shoulder clevis 9 || Shoulder hydraulic barrel eye fork": 400.0,
+              "Shoulder hydraulic barrel eye || Shoulder joint shaft": 22.6781,
+              "Shoulder hydraulic barrel eye pin || Shoulder joint shaft": 16.116,
+              "Shoulder hydraulic barrel eye fork || Shoulder joint shaft": 428.0065,
+              "Shoulder hydraulic barrel eye fork || Shoulder rolling bearing 5": 149.7338,
+              "Shoulder hydraulic gold cylinder || Shoulder retaining cap 17": 1.5642,
+              "Shoulder hydraulic barrel eye || Shoulder retaining cap 17": 86.5473,
+              "Shoulder hydraulic barrel eye pin || Shoulder retaining cap 17": 22.235,
+              "Shoulder hydraulic barrel eye fork || Shoulder retaining cap 17": 98.8105
+            },
+            "pair_count": 10,
+            "total_mm3": 1238.2578,
+            "complete": true,
+            "ms": 9832.697
+          },
+          {
+            "angle_deg": 30.0,
+            "drive": {
+              "requested_deg": 30.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": [
+                  -95.0,
+                  65.0
+                ],
+                "name": "angle",
+                "unit": "deg",
+                "value": 30.0
+              },
+              "moved": true,
+              "reason": null,
+              "unconnected": null,
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "pairs": {
+              "Shoulder clevis 9 || Shoulder hydraulic barrel eye pin": 12.5664,
+              "Shoulder clevis 9 || Shoulder hydraulic barrel eye fork": 400.0,
+              "Shoulder hydraulic barrel eye || Shoulder joint shaft": 22.6781,
+              "Shoulder hydraulic barrel eye pin || Shoulder joint shaft": 16.116,
+              "Shoulder hydraulic barrel eye fork || Shoulder joint shaft": 428.0065,
+              "Shoulder hydraulic barrel eye fork || Shoulder rolling bearing 5": 149.7338,
+              "Shoulder hydraulic gold cylinder || Shoulder retaining cap 17": 1.5642,
+              "Shoulder hydraulic barrel eye || Shoulder retaining cap 17": 86.5473,
+              "Shoulder hydraulic barrel eye pin || Shoulder retaining cap 17": 22.235,
+              "Shoulder hydraulic barrel eye fork || Shoulder retaining cap 17": 98.8105
+            },
+            "pair_count": 10,
+            "total_mm3": 1238.2578,
+            "complete": true,
+            "ms": 9753.324
+          }
+        ],
+        "changed_pairs": [],
+        "changed_pair_count": 0,
+        "status": "static_only_no_delta"
+      },
+      {
+        "joint": "Elbow articulation",
+        "child": "Forearm",
+        "parent": "Upper arm",
+        "orig_angle_deg": 0.0,
+        "samples": [
+          {
+            "angle_deg": 0.0,
+            "drive": {
+              "requested_deg": 0.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": [
+                  -180.0,
+                  180.0
+                ],
+                "name": "angle",
+                "unit": "deg",
+                "value": 0.0
+              },
+              "moved": false,
+              "reason": null,
+              "unconnected": null,
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "pairs": {
+              "Elbow link -9 || Shoulder link -9": 1072.2848,
+              "Elbow hydraulic barrel eye fork || Shoulder link -9": 299.5778,
+              "Elbow link 5 || Shoulder link 5": 1072.2848,
+              "Elbow hydraulic gold cylinder || Elbow joint shaft": 68.5867,
+              "Elbow hydraulic barrel eye fork || Elbow rolling bearing -9": 49.5597,
+              "Elbow hydraulic gold cylinder || Elbow retaining cap -18": 73.4868,
+              "Elbow hydraulic barrel eye || Elbow retaining cap -18": 17.1077,
+              "Elbow hydraulic barrel eye fork || Elbow retaining cap -18": 8.1751,
+              "Elbow actuator case || Elbow hydraulic gold cylinder": 775.9385,
+              "Elbow actuator case || Elbow hydraulic barrel eye": 226.2719,
+              "Elbow actuator case || Elbow hydraulic barrel eye pin": 79.0776,
+              "Elbow actuator case || Elbow hydraulic barrel eye fork": 55.3128,
+              "Elbow actuator case || Elbow hydraulic hose union A": 6.288,
+              "Elbow actuator ear -14 || Elbow hydraulic barrel eye": 126.649,
+              "Elbow actuator ear -14 || Elbow hydraulic barrel eye pin": 31.9376,
+              "Elbow actuator ear -14 || Elbow hydraulic barrel eye fork": 168.0,
+              "Elbow actuator ear -14 || Elbow hydraulic flexible hose": 7.5949,
+              "Elbow actuator ear -14 || Elbow hydraulic hose union A": 9.4317,
+              "Elbow ear screw -14 || Elbow hydraulic barrel eye pin": 1.2051,
+              "Elbow ear screw -14 || Elbow hydraulic barrel eye fork": 14.1372,
+              "Elbow ear screw -14 || Elbow hydraulic flexible hose": 1.274,
+              "Elbow ear screw -14 || Elbow hydraulic hose union A": 0.2982,
+              "Elbow actuator ear 10 || Elbow hydraulic gold cylinder": 81.7248
+            },
+            "pair_count": 23,
+            "total_mm3": 4246.2047,
+            "complete": true,
+            "ms": 11117.453
+          },
+          {
+            "angle_deg": 30.0,
+            "drive": {
+              "requested_deg": 30.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": [
+                  -180.0,
+                  180.0
+                ],
+                "name": "angle",
+                "unit": "deg",
+                "value": 30.0
+              },
+              "moved": true,
+              "reason": null,
+              "unconnected": null,
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "pairs": {
+              "Elbow link -9 || Shoulder link -9": 1204.6233,
+              "Elbow hydraulic barrel eye fork || Shoulder link -9": 238.2431,
+              "Elbow link 5 || Shoulder link 5": 1204.6233,
+              "Elbow hydraulic gold cylinder || Elbow joint shaft": 68.5867,
+              "Elbow hydraulic barrel eye fork || Elbow rolling bearing -9": 49.5597,
+              "Elbow hydraulic gold cylinder || Elbow retaining cap -18": 73.4868,
+              "Elbow hydraulic barrel eye || Elbow retaining cap -18": 17.1077,
+              "Elbow hydraulic barrel eye fork || Elbow retaining cap -18": 8.1751,
+              "Elbow actuator case || Elbow hydraulic gold cylinder": 739.9739,
+              "Elbow actuator case || Elbow hydraulic barrel eye": 241.6869,
+              "Elbow actuator case || Elbow hydraulic barrel eye pin": 99.9988,
+              "Elbow actuator case || Elbow hydraulic barrel eye fork": 65.5402,
+              "Elbow actuator case || Elbow hydraulic hose union A": 8.8939,
+              "Elbow actuator ear -14 || Elbow hydraulic gold cylinder": 14.8732,
+              "Elbow actuator ear -14 || Elbow hydraulic barrel eye": 58.4849,
+              "Elbow actuator ear -14 || Elbow hydraulic barrel eye fork": 51.6684,
+              "Elbow actuator ear -14 || Elbow hydraulic flexible hose": 0.3721,
+              "Elbow ear screw -14 || Elbow hydraulic barrel eye fork": 1.5487
+            },
+            "pair_count": 18,
+            "total_mm3": 4147.4467,
+            "complete": true,
+            "ms": 11081.707
+          }
+        ],
+        "changed_pairs": [
+          {
+            "pair": "Elbow link -9 || Shoulder link -9",
+            "v0_mm3": 1072.2848,
+            "v1_mm3": 1204.6233,
+            "delta_mm3": 132.3385
+          },
+          {
+            "pair": "Elbow link 5 || Shoulder link 5",
+            "v0_mm3": 1072.2848,
+            "v1_mm3": 1204.6233,
+            "delta_mm3": 132.3385
+          },
+          {
+            "pair": "Elbow actuator ear -14 || Elbow hydraulic barrel eye fork",
+            "v0_mm3": 168.0,
+            "v1_mm3": 51.6684,
+            "delta_mm3": -116.3316
+          },
+          {
+            "pair": "Elbow actuator ear 10 || Elbow hydraulic gold cylinder",
+            "v0_mm3": 81.7248,
+            "v1_mm3": 0.0,
+            "delta_mm3": -81.7248
+          },
+          {
+            "pair": "Elbow actuator ear -14 || Elbow hydraulic barrel eye",
+            "v0_mm3": 126.649,
+            "v1_mm3": 58.4849,
+            "delta_mm3": -68.1641
+          },
+          {
+            "pair": "Elbow hydraulic barrel eye fork || Shoulder link -9",
+            "v0_mm3": 299.5778,
+            "v1_mm3": 238.2431,
+            "delta_mm3": -61.3347
+          },
+          {
+            "pair": "Elbow actuator case || Elbow hydraulic gold cylinder",
+            "v0_mm3": 775.9385,
+            "v1_mm3": 739.9739,
+            "delta_mm3": -35.9646
+          },
+          {
+            "pair": "Elbow actuator ear -14 || Elbow hydraulic barrel eye pin",
+            "v0_mm3": 31.9376,
+            "v1_mm3": 0.0,
+            "delta_mm3": -31.9376
+          },
+          {
+            "pair": "Elbow actuator case || Elbow hydraulic barrel eye pin",
+            "v0_mm3": 79.0776,
+            "v1_mm3": 99.9988,
+            "delta_mm3": 20.9212
+          },
+          {
+            "pair": "Elbow actuator case || Elbow hydraulic barrel eye",
+            "v0_mm3": 226.2719,
+            "v1_mm3": 241.6869,
+            "delta_mm3": 15.415
+          },
+          {
+            "pair": "Elbow actuator ear -14 || Elbow hydraulic gold cylinder",
+            "v0_mm3": 0.0,
+            "v1_mm3": 14.8732,
+            "delta_mm3": 14.8732
+          },
+          {
+            "pair": "Elbow ear screw -14 || Elbow hydraulic barrel eye fork",
+            "v0_mm3": 14.1372,
+            "v1_mm3": 1.5487,
+            "delta_mm3": -12.5885
+          },
+          {
+            "pair": "Elbow actuator case || Elbow hydraulic barrel eye fork",
+            "v0_mm3": 55.3128,
+            "v1_mm3": 65.5402,
+            "delta_mm3": 10.2274
+          },
+          {
+            "pair": "Elbow actuator ear -14 || Elbow hydraulic hose union A",
+            "v0_mm3": 9.4317,
+            "v1_mm3": 0.0,
+            "delta_mm3": -9.4317
+          },
+          {
+            "pair": "Elbow actuator ear -14 || Elbow hydraulic flexible hose",
+            "v0_mm3": 7.5949,
+            "v1_mm3": 0.3721,
+            "delta_mm3": -7.2228
+          },
+          {
+            "pair": "Elbow actuator case || Elbow hydraulic hose union A",
+            "v0_mm3": 6.288,
+            "v1_mm3": 8.8939,
+            "delta_mm3": 2.6059
+          },
+          {
+            "pair": "Elbow ear screw -14 || Elbow hydraulic flexible hose",
+            "v0_mm3": 1.274,
+            "v1_mm3": 0.0,
+            "delta_mm3": -1.274
+          },
+          {
+            "pair": "Elbow ear screw -14 || Elbow hydraulic barrel eye pin",
+            "v0_mm3": 1.2051,
+            "v1_mm3": 0.0,
+            "delta_mm3": -1.2051
+          }
+        ],
+        "changed_pair_count": 18,
+        "status": "changing_interference"
+      },
+      {
+        "joint": "Wrist articulation",
+        "child": "Distal arm",
+        "parent": "Forearm",
+        "orig_angle_deg": 0.0,
+        "samples": [
+          {
+            "angle_deg": 0.0,
+            "drive": {
+              "requested_deg": 0.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": [
+                  -160.0,
+                  160.0
+                ],
+                "name": "angle",
+                "unit": "deg",
+                "value": 0.0
+              },
+              "moved": false,
+              "reason": null,
+              "unconnected": null,
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "pairs": {
+              "Distal wrist link -9 || Elbow link -9": 690.1434,
+              "Distal wrist link 5 || Elbow link 5": 690.1434,
+              "Elbow link 5 || Wrist hydraulic barrel eye fork": 75.4918,
+              "Wrist hydraulic gold cylinder || Wrist joint shaft": 49.2277,
+              "Wrist hydraulic barrel eye || Wrist joint shaft": 38.5216,
+              "Wrist hydraulic barrel eye pin || Wrist joint shaft": 50.2716,
+              "Wrist hydraulic barrel eye fork || Wrist joint shaft": 480.6637,
+              "Wrist hydraulic barrel eye fork || Wrist rolling bearing 5": 201.5391,
+              "Wrist hydraulic gold cylinder || Wrist retaining cap 17": 27.3279,
+              "Wrist hydraulic barrel eye || Wrist retaining cap 17": 109.9722,
+              "Wrist hydraulic barrel eye pin || Wrist retaining cap 17": 25.1327,
+              "Wrist hydraulic barrel eye fork || Wrist retaining cap 17": 63.2699,
+              "Wrist hydraulic hose union A || Wrist retaining cap 17": 9.0792
+            },
+            "pair_count": 13,
+            "total_mm3": 2510.7842,
+            "complete": true,
+            "ms": 11544.831
+          },
+          {
+            "angle_deg": 30.0,
+            "drive": {
+              "requested_deg": 30.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": [
+                  -160.0,
+                  160.0
+                ],
+                "name": "angle",
+                "unit": "deg",
+                "value": 30.0
+              },
+              "moved": true,
+              "reason": null,
+              "unconnected": null,
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "pairs": {
+              "Distal wrist link -9 || Elbow link -9": 690.1394,
+              "Distal wrist link 5 || Elbow link 5": 690.1394,
+              "Elbow link 5 || Wrist hydraulic barrel eye fork": 75.4918,
+              "Wrist hydraulic gold cylinder || Wrist joint shaft": 49.2277,
+              "Wrist hydraulic barrel eye || Wrist joint shaft": 38.5216,
+              "Wrist hydraulic barrel eye pin || Wrist joint shaft": 50.2716,
+              "Wrist hydraulic barrel eye fork || Wrist joint shaft": 480.6637,
+              "Wrist hydraulic barrel eye fork || Wrist rolling bearing 5": 201.5391,
+              "Wrist hydraulic gold cylinder || Wrist retaining cap 17": 27.3279,
+              "Wrist hydraulic barrel eye || Wrist retaining cap 17": 109.9722,
+              "Wrist hydraulic barrel eye pin || Wrist retaining cap 17": 25.1327,
+              "Wrist hydraulic barrel eye fork || Wrist retaining cap 17": 63.2699,
+              "Wrist hydraulic hose union A || Wrist retaining cap 17": 9.0792
+            },
+            "pair_count": 13,
+            "total_mm3": 2510.7762,
+            "complete": true,
+            "ms": 11208.93
+          }
+        ],
+        "changed_pairs": [],
+        "changed_pair_count": 0,
+        "status": "static_only_no_delta"
+      },
+      {
+        "joint": "Tool tilt articulation",
+        "child": "Gripper tool",
+        "parent": "Distal arm",
+        "orig_angle_deg": 0.0,
+        "samples": [
+          {
+            "angle_deg": 0.0,
+            "drive": {
+              "requested_deg": 0.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": [
+                  -160.0,
+                  160.0
+                ],
+                "name": "angle",
+                "unit": "deg",
+                "value": 0.0
+              },
+              "moved": false,
+              "reason": null,
+              "unconnected": null,
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "pairs": {
+              "Distal wrist link -9 || Tool wrist": 41.2516,
+              "Distal wrist link 5 || Tool wrist": 41.2516,
+              "Tool tilt joint shaft || Tool wrist": 193.2654,
+              "Tool tilt rolling bearing -9 || Tool wrist": 48.0779,
+              "Tool tilt rolling bearing 5 || Tool wrist": 48.0779,
+              "Tool wrist || Wrist hydraulic rod eye fork": 41.9303
+            },
+            "pair_count": 6,
+            "total_mm3": 413.8547,
+            "complete": true,
+            "ms": 88.995
+          },
+          {
+            "angle_deg": 30.0,
+            "drive": {
+              "requested_deg": 30.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": [
+                  -160.0,
+                  160.0
+                ],
+                "name": "angle",
+                "unit": "deg",
+                "value": 30.0
+              },
+              "moved": true,
+              "reason": null,
+              "unconnected": null,
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "pairs": {
+              "Distal wrist link -9 || Tool wrist": 42.3437,
+              "Distal wrist link 5 || Tool wrist": 42.3437,
+              "Tool tilt joint shaft || Tool wrist": 193.2654,
+              "Tool tilt rolling bearing -9 || Tool wrist": 48.0779,
+              "Tool tilt rolling bearing 5 || Tool wrist": 48.0779,
+              "Tool wrist || Wrist hydraulic rod eye fork": 115.0429
+            },
+            "pair_count": 6,
+            "total_mm3": 489.1515,
+            "complete": true,
+            "ms": 61.813
+          }
+        ],
+        "changed_pairs": [
+          {
+            "pair": "Tool wrist || Wrist hydraulic rod eye fork",
+            "v0_mm3": 41.9303,
+            "v1_mm3": 115.0429,
+            "delta_mm3": 73.1126
+          },
+          {
+            "pair": "Distal wrist link -9 || Tool wrist",
+            "v0_mm3": 41.2516,
+            "v1_mm3": 42.3437,
+            "delta_mm3": 1.0921
+          },
+          {
+            "pair": "Distal wrist link 5 || Tool wrist",
+            "v0_mm3": 41.2516,
+            "v1_mm3": 42.3437,
+            "delta_mm3": 1.0921
+          }
+        ],
+        "changed_pair_count": 3,
+        "status": "changing_interference"
+      },
+      {
+        "joint": "Dish azimuth articulation",
+        "child": "Dish yaw mount",
+        "parent": "Dish pedestal",
+        "orig_angle_deg": 0.0,
+        "samples": [
+          {
+            "angle_deg": 0.0,
+            "drive": {
+              "requested_deg": 0.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": [
+                  -150.0,
+                  150.0
+                ],
+                "name": "angle",
+                "unit": "deg",
+                "value": 0.0
+              },
+              "moved": false,
+              "reason": "Dish pedestal:1 is not connected to anything grounded (ground it, or join it to a grounded part)",
+              "unconnected": "Dish pedestal:1",
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "pairs": {},
+            "pair_count": 0,
+            "total_mm3": 0,
+            "complete": true,
+            "ms": 14.152
+          },
+          {
+            "angle_deg": 30.0,
+            "drive": {
+              "requested_deg": 30.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": [
+                  -150.0,
+                  150.0
+                ],
+                "name": "angle",
+                "unit": "deg",
+                "value": 0.0
+              },
+              "moved": false,
+              "reason": "Dish pedestal:1 is not connected to anything grounded (ground it, or join it to a grounded part)",
+              "unconnected": "Dish pedestal:1",
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "pairs": {},
+            "pair_count": 0,
+            "total_mm3": 0,
+            "complete": true,
+            "ms": 0.621
+          }
+        ],
+        "changed_pairs": [],
+        "changed_pair_count": 0,
+        "status": "failed_drive"
+      },
+      {
+        "joint": "Dish elevation articulation",
+        "child": "Parabolic antenna",
+        "parent": "Dish yaw mount",
+        "orig_angle_deg": 0.0,
+        "samples": [
+          {
+            "angle_deg": 0.0,
+            "drive": {
+              "requested_deg": 0.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": [
+                  -45.0,
+                  45.0
+                ],
+                "name": "angle",
+                "unit": "deg",
+                "value": 0.0
+              },
+              "moved": false,
+              "reason": "Dish yaw mount:1 is not connected to anything grounded (ground it, or join it to a grounded part)",
+              "unconnected": "Dish yaw mount:1",
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "pairs": {
+              "Dish elevation stub axle -15 || Dish rear pivot hub": 39.2699,
+              "Dish elevation stub axle -15 || Dish rear standoff": 8.2313,
+              "Dish elevation stub axle 4 || Dish rear pivot hub": 39.2699,
+              "Dish elevation stub axle 4 || Dish rear standoff": 8.2313
+            },
+            "pair_count": 4,
+            "total_mm3": 95.0024,
+            "complete": true,
+            "ms": 53.491
+          },
+          {
+            "angle_deg": 30.0,
+            "drive": {
+              "requested_deg": 30.0,
+              "actual_deg": {
+                "dynamics": null,
+                "limits": [
+                  -45.0,
+                  45.0
+                ],
+                "name": "angle",
+                "unit": "deg",
+                "value": 0.0
+              },
+              "moved": false,
+              "reason": "Dish yaw mount:1 is not connected to anything grounded (ground it, or join it to a grounded part)",
+              "unconnected": "Dish yaw mount:1",
+              "conflicts": [],
+              "errors": [],
+              "stopped_by_contact": null,
+              "stopped_by_loop": null
+            },
+            "pairs": {
+              "Dish elevation stub axle -15 || Dish rear pivot hub": 39.2699,
+              "Dish elevation stub axle -15 || Dish rear standoff": 8.2313,
+              "Dish elevation stub axle 4 || Dish rear pivot hub": 39.2699,
+              "Dish elevation stub axle 4 || Dish rear standoff": 8.2313
+            },
+            "pair_count": 4,
+            "total_mm3": 95.0024,
+            "complete": true,
+            "ms": 3.102
+          }
+        ],
+        "changed_pairs": [],
+        "changed_pair_count": 0,
+        "status": "failed_drive"
+      }
+    ],
+    "elapsed_s": 332.4
   },
-  "patched_cad": null,
+  "specs_manifest": {
+    "documents": [
+      {
+        "filename": "nasa_li_ion_propagation_mitigation.pdf",
+        "title": "NASA Perspective on Thermal Runaway Propagation Mitigation in Aerospace Li-ion Batteries",
+        "url": "https://ntrs.nasa.gov/api/citations/20150000860/downloads/20150000860.pdf",
+        "license": "public_domain",
+        "subsystem_scope": "18650 battery bay, containment, safety",
+        "pages": 22,
+        "bytes": 714331,
+        "sha256": "e80902d3545013c9857b1e7503dc916cce8b55011fd1c0e24e10bf3e62ec739b"
+      },
+      {
+        "filename": "nasa_li_ion_thermal_runaway.pdf",
+        "title": "NASA Can Cell-to-Cell Thermal Runaway Propagation be Prevented in a Li-ion Battery Module",
+        "url": "https://ntrs.nasa.gov/api/citations/20140012758/downloads/20140012758.pdf",
+        "license": "public_domain",
+        "subsystem_scope": "18650 battery bay, thermal, spacing",
+        "pages": 33,
+        "bytes": 3401415,
+        "sha256": "87f2869d1aa78996f99c023fdba55919b3b6e9ac3fc1d71c0b3505183d6c8101"
+      },
+      {
+        "filename": "nasa_mars_rover_rocky4.pdf",
+        "title": "NASA Mars Rover Mechanisms Designed for Rocky 4",
+        "url": "https://ntrs.nasa.gov/api/citations/19940025127/downloads/19940025127.pdf",
+        "license": "public_domain",
+        "subsystem_scope": "rover wheels, suspension, mobility, arm",
+        "pages": 14,
+        "bytes": 1074557,
+        "sha256": "d569ca9e0b516b4eacfcfc455a0ce8bc28e2d4173d4b8a41f9cd1c24ca46b5b5"
+      },
+      {
+        "filename": "nasa_mer_potentiometer_lessons.pdf",
+        "title": "NASA Mars Exploration Rover Potentiometer Problems, Failures and Lessons Learned",
+        "url": "https://ntrs.nasa.gov/api/citations/20060028248/downloads/20060028248.pdf",
+        "license": "public_domain",
+        "subsystem_scope": "rover joints, actuators, sensors, reliability",
+        "pages": 14,
+        "bytes": 14411048,
+        "sha256": "4421a67aa9c3fd68b9a1307fe6747a0a27f9008d6b11d6ca12bad3f668308947"
+      },
+      {
+        "filename": "nasa_rp1228_fastener_manual.pdf",
+        "title": "NASA-RP-1228 Fastener Design Manual",
+        "url": "https://ntrs.nasa.gov/api/citations/19900009424/downloads/19900009424.pdf",
+        "license": "public_domain",
+        "subsystem_scope": "fasteners, threads, locking, torque",
+        "pages": 100,
+        "bytes": 5345208,
+        "sha256": "7942e1937732b71a8a86b10b9c9454ea434220ffef7214cdb22696a5cc494602"
+      },
+      {
+        "filename": "nasa_std_5017b_mechanisms.pdf",
+        "title": "NASA-STD-5017B Design and Development Requirements for Mechanisms (EMB Draft)",
+        "url": "https://ntrs.nasa.gov/api/citations/20220014671/downloads/NASA-STD-5017B%20Final%20Draft%20for%20EMB%20for%20Export%20Control%20review.pdf",
+        "license": "public_domain",
+        "subsystem_scope": "joints, actuators, clearances, verification",
+        "pages": 126,
+        "bytes": 890653,
+        "sha256": "d13edeb21d54e328900095dd1696d4f7be91672c83fea1593185b973c4107772"
+      },
+      {
+        "filename": "nasa_std_8739_14_fasteners.pdf",
+        "title": "NASA-STD-8739.14 Fastener Procurement, Receiving Inspection, and Storage",
+        "url": "https://ntrs.nasa.gov/api/citations/20205002273/downloads/NASA-STD-8739.14.pdf",
+        "license": "public_domain",
+        "subsystem_scope": "fasteners, quality, inspection",
+        "pages": 16,
+        "bytes": 1066193,
+        "sha256": "6139d9605af2c08cdf11f898ab45da6c8913b69c70a2cf3aacc2615e529b53bd"
+      },
+      {
+        "filename": "pi5_mechanical_drawing.pdf",
+        "title": "Raspberry Pi 5 Mechanical Drawing",
+        "url": "https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-mechanical-drawing.pdf",
+        "license": "manufacturer_copyright",
+        "subsystem_scope": "Avionics Pi 5 PCB & mounting holes",
+        "pages": 1,
+        "bytes": 174949,
+        "sha256": "5dd680d6c1f5e7aa9c7b020695e315d04aac862df82ff01d4e9041cd0668d7f2"
+      },
+      {
+        "filename": "pi5_product_brief.pdf",
+        "title": "Raspberry Pi 5 Product Brief",
+        "url": "https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf",
+        "license": "manufacturer_copyright",
+        "subsystem_scope": "Avionics Pi 5 power, ports, cooling",
+        "pages": 7,
+        "bytes": 849609,
+        "sha256": "f1ca525452e6fa4e9592a6705e41fb811bf12709d0605fd7cc2099c1b25534f3"
+      },
+      {
+        "filename": "pololu_25d_datasheet.pdf",
+        "title": "Pololu 25D Metal Gearmotors Datasheet (Rev 2.0)",
+        "url": "https://www.pololu.com/file/0J1829/pololu-25d-metal-gearmotors-rev-2-0.pdf",
+        "license": "manufacturer_copyright",
+        "subsystem_scope": "Drive module 25D gearmotors, shaft, mounting",
+        "pages": 64,
+        "bytes": 4968051,
+        "sha256": "a2db2ebd88546f6bdbf0a3e2ee9a45e211151abed10f6748a8839be30a1d4f10"
+      },
+      {
+        "filename": "pololu_25d_dimension_diagram.pdf",
+        "title": "Pololu 25D Metal Gearmotor Dimension Diagram",
+        "url": "https://www.pololu.com/file/0J1634/25d-metal-gearmotor-dimension-diagram.pdf",
+        "license": "manufacturer_copyright",
+        "subsystem_scope": "Drive module 25D boss, shaft, M3 pattern",
+        "pages": 3,
+        "bytes": 170758,
+        "sha256": "2bbda2bdcbafc819e290594703e18ca3ca8ff3954343adae3a7d8791073f6b43"
+      },
+      {
+        "filename": "samsung_inr18650_25r.pdf",
+        "title": "Samsung SDI INR18650-25R Cell Specification",
+        "url": "https://www.powerstream.com/p/INR18650-25R-datasheet.pdf",
+        "license": "manufacturer_copyright",
+        "subsystem_scope": "Power bay 18650 cell envelope & ratings",
+        "pages": 15,
+        "bytes": 881239,
+        "sha256": "938499741cdc4fde9e36521691521c2020c888f2a87c29fabdcce2941f63db76"
+      }
+    ],
+    "total_pages": 415,
+    "total_bytes": 33948011
+  },
   "runs": {
     "full_context": {
       "status": "completed",
+      "mode": "full_context",
       "model": "subq-savant-1.4",
       "reasoning_effort": "high",
+      "response_id": "resp_01a28c7b5c9571b59a1c87e9b7419fa8",
       "prompt_tokens": 1165605,
       "cached_tokens": 1165568,
       "output_tokens": 28258,
       "reasoning_tokens": 22972,
       "elapsed_s": 416.3,
       "est_cost_usd": 0.02579,
+      "rag_retrieved_pages": [],
       "cad_score": {
         "wheels_found": 6,
         "solar_found": true,
@@ -2649,6 +5772,7 @@
         "wrong_page": 1,
         "unverified": 0
       },
+      "findings_count": 12,
       "findings": [
         {
           "id": "F1",
@@ -2902,13 +6026,13 @@
             {
               "doc": "samsung_inr18650_25r.pdf",
               "page": 3,
-              "quote": "Diameter 18.33 ± 0.07",
+              "quote": "Diameter 18.33 \u00b1 0.07",
               "status": "verified_exact_page"
             },
             {
               "doc": "samsung_inr18650_25r.pdf",
               "page": 3,
-              "quote": "Height 64.85 ± 0.15",
+              "quote": "Height 64.85 \u00b1 0.15",
               "status": "verified_exact_page"
             }
           ],
@@ -2954,18 +6078,289 @@
           "repair": "Increase cell center pitch to at least 20.6 mm for a 2 mm gap, and add a validated thermal barrier or intumescent between cells plus a vent path.",
           "uncertainty": "NASA tests are for specific LG/BP cells, not Samsung 25R; 2 mm is not a proven no-propagation spacing for this cell."
         }
-      ]
+      ],
+      "transfer_edits": [
+        {
+          "feature_id": 2127,
+          "body": "Hub flange -1:-90",
+          "to_component_name": "Wheel -1:-90",
+          "reason": "Wheel-axis sweep shows the M3 wheel-fixing bolts intersecting this flange by 25.9182 mm3 at 0 deg but 84.8229 mm3 at 30 deg, so the flange is stationary while the wheel/bolts rotate; it belongs to the wheel rotating group (body_transfer 2127 assigns it to Drive module -1:-90)."
+        },
+        {
+          "feature_id": 2210,
+          "body": "Hub flange -1:0",
+          "to_component_name": "Wheel -1:0",
+          "reason": "Same motion inconsistency at station -1:0: bolt/flange intersection grows from 25.9182 to 84.8229 mm3 as the wheel turns; body_transfer 2210 currently assigns the flange to Drive module -1:0."
+        },
+        {
+          "feature_id": 2293,
+          "body": "Hub flange -1:90",
+          "to_component_name": "Wheel -1:90",
+          "reason": "Same motion inconsistency at station -1:90: bolt/flange intersection grows from 25.9182 to 84.8229 mm3; body_transfer 2293 currently assigns the flange to Drive module -1:90."
+        },
+        {
+          "feature_id": 2376,
+          "body": "Hub flange 1:-90",
+          "to_component_name": "Wheel 1:-90",
+          "reason": "Same motion inconsistency at station 1:-90: bolt/flange intersection grows from 25.9182 to 84.8229 mm3; body_transfer 2376 currently assigns the flange to Drive module 1:-90."
+        },
+        {
+          "feature_id": 2459,
+          "body": "Hub flange 1:0",
+          "to_component_name": "Wheel 1:0",
+          "reason": "Same motion inconsistency at station 1:0: bolt/flange intersection grows from 25.9182 to 84.8229 mm3; body_transfer 2459 currently assigns the flange to Drive module 1:0."
+        },
+        {
+          "feature_id": 2542,
+          "body": "Hub flange 1:90",
+          "to_component_name": "Wheel 1:90",
+          "reason": "Same motion inconsistency at station 1:90: bolt/flange intersection grows from 25.9182 to 84.8229 mm3; body_transfer 2542 currently assigns the flange to Drive module 1:90."
+        }
+      ],
+      "grounding_proposals": [
+        {
+          "occurrence_name": "Avionics",
+          "attach_to": "Structure",
+          "reason": "dof=6 free occurrence; the Pi 5 and its standoffs are fixed-mounted avionics hardware."
+        },
+        {
+          "occurrence_name": "Power bay",
+          "attach_to": "Structure",
+          "reason": "dof=6 free occurrence; battery tray and retainers are fixed to the chassis."
+        },
+        {
+          "occurrence_name": "Service lid",
+          "attach_to": "Structure",
+          "reason": "dof=6 free occurrence; the bolted lid should be constrained when installed."
+        },
+        {
+          "occurrence_name": "Payload mounts",
+          "attach_to": "Structure",
+          "reason": "dof=6 free occurrence; payload rails are bolted to the chassis."
+        },
+        {
+          "occurrence_name": "Communication antennas",
+          "attach_to": "Structure",
+          "reason": "dof=6 free occurrence; antenna feet are bolted to the chassis."
+        },
+        {
+          "occurrence_name": "Service armour",
+          "attach_to": "Structure",
+          "reason": "dof=6 free occurrence; service strips are mounted to the chassis."
+        },
+        {
+          "occurrence_name": "Sample laboratory",
+          "attach_to": "Structure",
+          "reason": "dof=6 free occurrence; the sample cassette is bolted to the deck."
+        },
+        {
+          "occurrence_name": "Navigation lights",
+          "attach_to": "Structure",
+          "reason": "dof=6 free occurrence; lamp feet and status rails are fixed to the chassis."
+        },
+        {
+          "occurrence_name": "Underbody LEDs",
+          "attach_to": "Structure",
+          "reason": "dof=6 free occurrence; light rails are fixed to the chassis."
+        },
+        {
+          "occurrence_name": "Project wordmark",
+          "attach_to": "Structure",
+          "reason": "dof=6 free occurrence; badges are cosmetic fixed hardware."
+        }
+      ],
+      "missing_joints": [
+        {
+          "subsystem": "Suspension",
+          "kind": "revolute",
+          "bodies": [
+            "Trailing suspension arm -1:-90",
+            "Suspension chassis shoe -1:-90"
+          ],
+          "reason": "Drive module -1:-90 is dof=6 free; the trailing arm has no pivot joint to the chassis. Repeat at all six drive stations."
+        },
+        {
+          "subsystem": "Solar tilt actuator",
+          "kind": "prismatic",
+          "bodies": [
+            "Solar actuator barrel (-1, -62)",
+            "Solar actuator rod (-1, -62)"
+          ],
+          "reason": "The rod must extend/retract inside the barrel; the joints array has no prismatic joint."
+        },
+        {
+          "subsystem": "Shoulder hydraulic actuator",
+          "kind": "prismatic",
+          "bodies": [
+            "Shoulder hydraulic gold cylinder",
+            "Shoulder hydraulic chrome piston"
+          ],
+          "reason": "The chrome piston must slide in the gold cylinder during shoulder articulation."
+        },
+        {
+          "subsystem": "Elbow hydraulic actuator",
+          "kind": "prismatic",
+          "bodies": [
+            "Elbow hydraulic gold cylinder",
+            "Elbow hydraulic chrome piston"
+          ],
+          "reason": "The chrome piston must slide in the gold cylinder during elbow articulation."
+        },
+        {
+          "subsystem": "Wrist hydraulic actuator",
+          "kind": "prismatic",
+          "bodies": [
+            "Wrist hydraulic gold cylinder",
+            "Wrist hydraulic chrome piston"
+          ],
+          "reason": "The chrome piston must slide in the gold cylinder during wrist articulation."
+        }
+      ],
+      "uncertainties": [
+        "The motion report exposes moved flags and pair volumes but actual_deg is null and numeric reason text is not included beyond raw keys such as 'unconnected'.",
+        "Some reported overlaps may be intentional simplifications at bearings, pins, or fastener interfaces; F9 is marked needs_review rather than a confirmed defect.",
+        "No torque, load, or motor performance data is available in the CAD report, so NASA-STD-5017B torque/force margin calculations cannot be completed.",
+        "Datasheet comparisons assume the CAD bodies represent the actual hardware, not clearance envelopes.",
+        "Transfer edits for Hub flange assume the flange is the rotating wheel interface; if the bolts are instead the stationary element, the ownership fix should be reversed."
+      ],
+      "round1_patch_rejected": 6,
+      "round2_repair": {
+        "response_id": "resp_01a28c8236fc7ecfb0846ba991a7c228",
+        "prompt_tokens": 1166382,
+        "cached_tokens": 0,
+        "output_tokens": 1164,
+        "reasoning_tokens": 571,
+        "elapsed_s": 61.54,
+        "est_cost_usd": 0.11722,
+        "applied_edits": 6,
+        "rejected_edits": 0,
+        "notes": "All six flange edits use the body_transfer feature IDs from evaluated_bodies.transfer_id (2127, 2210, 2293, 2376, 2459, 2542), not the extrude IDs that created the bodies. Moving the flange into the wheel component keeps the stationary/rotating split consistent with the measured bolt-vs-flange intersection sweep.",
+        "transfer_edits": [
+          {
+            "feature_id": 2127,
+            "body": "Hub flange -1:-90",
+            "to_component_name": "Wheel -1:-90",
+            "reason": "Wheel-axis sweep shows the M3 wheel-fixing bolts intersecting this flange by 25.9182 mm3 at 0 deg but 84.8229 mm3 at 30 deg, so the flange is stationary while the wheel/bolts rotate; it belongs to the wheel rotating group (body_transfer 2127 assigns it to Drive module -1:-90)."
+          },
+          {
+            "feature_id": 2210,
+            "body": "Hub flange -1:0",
+            "to_component_name": "Wheel -1:0",
+            "reason": "Same motion inconsistency at station -1:0: bolt/flange intersection grows from 25.9182 to 84.8229 mm3 as the wheel turns; body_transfer 2210 currently assigns the flange to Drive module -1:0."
+          },
+          {
+            "feature_id": 2293,
+            "body": "Hub flange -1:90",
+            "to_component_name": "Wheel -1:90",
+            "reason": "Same motion inconsistency at station -1:90: bolt/flange intersection grows from 25.9182 to 84.8229 mm3; body_transfer 2293 currently assigns the flange to Drive module -1:90."
+          },
+          {
+            "feature_id": 2376,
+            "body": "Hub flange 1:-90",
+            "to_component_name": "Wheel 1:-90",
+            "reason": "Same motion inconsistency at station 1:-90: bolt/flange intersection grows from 25.9182 to 84.8229 mm3; body_transfer 2376 currently assigns the flange to Drive module 1:-90."
+          },
+          {
+            "feature_id": 2459,
+            "body": "Hub flange 1:0",
+            "to_component_name": "Wheel 1:0",
+            "reason": "Same motion inconsistency at station 1:0: bolt/flange intersection grows from 25.9182 to 84.8229 mm3; body_transfer 2459 currently assigns the flange to Drive module 1:0."
+          },
+          {
+            "feature_id": 2542,
+            "body": "Hub flange 1:90",
+            "to_component_name": "Wheel 1:90",
+            "reason": "Same motion inconsistency at station 1:90: bolt/flange intersection grows from 25.9182 to 84.8229 mm3; body_transfer 2542 currently assigns the flange to Drive module 1:90."
+          }
+        ]
+      }
     },
     "rag_baseline": {
       "status": "completed",
+      "mode": "rag_baseline",
       "model": "subq-savant-1.4",
       "reasoning_effort": "high",
+      "response_id": "resp_01a28c741e217717ac16b18ad7bded65",
       "prompt_tokens": 38289,
       "cached_tokens": 0,
       "output_tokens": 29798,
       "reasoning_tokens": 21311,
       "elapsed_s": 313.05,
       "est_cost_usd": 0.01873,
+      "rag_retrieved_pages": [
+        [
+          "nasa_li_ion_thermal_runaway.pdf",
+          2
+        ],
+        [
+          "nasa_mars_rover_rocky4.pdf",
+          5
+        ],
+        [
+          "nasa_mars_rover_rocky4.pdf",
+          2
+        ],
+        [
+          "nasa_li_ion_thermal_runaway.pdf",
+          1
+        ],
+        [
+          "nasa_li_ion_thermal_runaway.pdf",
+          30
+        ],
+        [
+          "pi5_mechanical_drawing.pdf",
+          1
+        ],
+        [
+          "pololu_25d_dimension_diagram.pdf",
+          1
+        ],
+        [
+          "pololu_25d_dimension_diagram.pdf",
+          2
+        ],
+        [
+          "nasa_mars_rover_rocky4.pdf",
+          3
+        ],
+        [
+          "pi5_product_brief.pdf",
+          7
+        ],
+        [
+          "pi5_product_brief.pdf",
+          1
+        ],
+        [
+          "pololu_25d_dimension_diagram.pdf",
+          3
+        ],
+        [
+          "nasa_rp1228_fastener_manual.pdf",
+          25
+        ],
+        [
+          "nasa_std_5017b_mechanisms.pdf",
+          21
+        ],
+        [
+          "nasa_rp1228_fastener_manual.pdf",
+          15
+        ],
+        [
+          "nasa_rp1228_fastener_manual.pdf",
+          4
+        ],
+        [
+          "nasa_std_5017b_mechanisms.pdf",
+          116
+        ],
+        [
+          "nasa_std_5017b_mechanisms.pdf",
+          20
+        ]
+      ],
       "cad_score": {
         "wheels_found": 1,
         "solar_found": true,
@@ -2980,6 +6375,7 @@
         "wrong_page": 0,
         "unverified": 0
       },
+      "findings_count": 15,
       "findings": [
         {
           "id": "F1",
@@ -3182,7 +6578,7 @@
               "overlap": 1.0
             }
           ],
-          "repair": "Add a Ø3.2 clearance bore at the three bolt positions in the hub flange and shift the bolt circle inboard so the minimum edge distance is at least 1.5D (4.5 mm for M3).",
+          "repair": "Add a \u00d83.2 clearance bore at the three bolt positions in the hub flange and shift the bolt circle inboard so the minimum edge distance is at least 1.5D (4.5 mm for M3).",
           "uncertainty": "Overlap at the bolt positions is partly the normal fastener/hub simplification; the bbox-derived edge distance is a maximum-extent estimate, not a local measurement of the flange contour."
         },
         {
@@ -3384,7 +6780,253 @@
           "repair": "None - recorded to document that these parameters were verified against geometry.",
           "uncertainty": "Only 5 components were supplied, so 'hydraulic_bore' = 11 mm could not be verified."
         }
+      ],
+      "transfer_edits": [
+        {
+          "feature_id": 2127,
+          "body": "Hub flange -1:-90",
+          "to_component_name": "Wheel -1:-90",
+          "reason": "The flange is clamped by the 3x M3 wheel fixings owned by the Wheel and rotates about the same axis (centre x -90, z 40) as the wheel revolute; keeping it in the unjointed Drive module seizes the wheel joint."
+        },
+        {
+          "feature_id": 2120,
+          "body": "4mm D output shaft -1:-90",
+          "to_component_name": "Wheel -1:-90",
+          "reason": "The output shaft is the wheel drive shaft and is coaxial with the wheel joint at (-90, 40); it rotates with the wheel."
+        },
+        {
+          "feature_id": 2125,
+          "body": "Clamping hub barrel -1:-90",
+          "to_component_name": "Wheel -1:-90",
+          "reason": "The clamping hub clamps the rotating 4 mm D shaft (2120) to the hub flange (2127); all three must share one component."
+        },
+        {
+          "feature_id": 2126,
+          "body": "Hub grub screw -1:-90",
+          "to_component_name": "Wheel -1:-90",
+          "reason": "The grub screw locks the clamping hub barrel onto the shaft, so it belongs to the same rotating group."
+        },
+        {
+          "feature_id": 2146,
+          "body": "Coilover upper pin -1:-90",
+          "to_component_name": "Structure",
+          "reason": "The pin passes through the chassis-mounted 'Coilover upper cheek -1:-90:-66/-57' (1952, 1953) which are in Structure; as a Drive module body the pin would slide out of the cheeks during suspension travel."
+        },
+        {
+          "feature_id": 2147,
+          "body": "Coilover upper pin cap -1:-90:-67.8",
+          "to_component_name": "Structure",
+          "reason": "Retains the upper pin, so it must follow the pin."
+        },
+        {
+          "feature_id": 2148,
+          "body": "Coilover upper pin cap -1:-90:-54",
+          "to_component_name": "Structure",
+          "reason": "Retains the upper pin, so it must follow the pin."
+        },
+        {
+          "feature_id": 2040,
+          "body": "Solar actuator pin (-1, -62, 'wing')",
+          "to_component_name": "Solar wing -1",
+          "reason": "The pin joins the actuator eye to the wing clevis, which is part of the tilting Solar wing; the wing tilt joint (1930->2882) moves it while the pin stays in Structure."
+        },
+        {
+          "feature_id": 2041,
+          "body": "Solar actuator eye (-1, -62, 'wing')",
+          "to_component_name": "Solar wing -1",
+          "reason": "The wing-side eye is pinned to the wing clevis; keeping it in Structure drove it to 0.0 mm3 overlap (fully clashed) at 30 deg tilt."
+        }
+      ],
+      "grounding_proposals": [
+        {
+          "occurrence_name": "Drive module -1:-90",
+          "attach_to": "Structure",
+          "reason": "Free 6-dof occurrence with no joint; suspension arm/bearings and coilover must pivot on the chassis."
+        },
+        {
+          "occurrence_name": "Drive module -1:0",
+          "attach_to": "Structure",
+          "reason": "Free 6-dof occurrence with no joint."
+        },
+        {
+          "occurrence_name": "Drive module -1:90",
+          "attach_to": "Structure",
+          "reason": "Free 6-dof occurrence with no joint."
+        },
+        {
+          "occurrence_name": "Drive module 1:-90",
+          "attach_to": "Structure",
+          "reason": "Free 6-dof occurrence with no joint."
+        },
+        {
+          "occurrence_name": "Drive module 1:0",
+          "attach_to": "Structure",
+          "reason": "Free 6-dof occurrence with no joint."
+        },
+        {
+          "occurrence_name": "Drive module 1:90",
+          "attach_to": "Structure",
+          "reason": "Free 6-dof occurrence with no joint."
+        },
+        {
+          "occurrence_name": "Avionics",
+          "attach_to": "Structure",
+          "reason": "Pi standoffs (2609, 2612, 2615, 2618) sit on the tub floor at z 108 (= 105 + wall 3) but the component has no joint."
+        },
+        {
+          "occurrence_name": "Power bay",
+          "attach_to": "Structure",
+          "reason": "Battery tray, straps and BMS are mounted inside the structural tub with no joint."
+        },
+        {
+          "occurrence_name": "Service lid",
+          "attach_to": "Structure",
+          "reason": "Lid is fastened to the 12 lid mounting bosses (1932-1943, z 108..142) with no joint."
+        },
+        {
+          "occurrence_name": "Payload mounts",
+          "attach_to": "Structure",
+          "reason": "Static payload interface with no joint."
+        },
+        {
+          "occurrence_name": "Communication antennas",
+          "attach_to": "Structure",
+          "reason": "Static antenna mounts; the dish chain (joints 16-17) is separate."
+        },
+        {
+          "occurrence_name": "Service armour",
+          "attachto": "Structure",
+          "reason": "Static protective shell with no joint."
+        },
+        {
+          "occurrence_name": "Sample laboratory",
+          "attach_to": "Structure",
+          "reason": "Static payload module with no joint."
+        },
+        {
+          "occurrence_name": "Navigation lights",
+          "attach_to": "Structure",
+          "reason": "Static light fixtures with no joint."
+        },
+        {
+          "occurrence_name": "Underbody LEDs",
+          "attach_to": "Structure",
+          "reason": "Static lighting with no joint."
+        },
+        {
+          "occurrence_name": "Project wordmark",
+          "attach_to": "Structure",
+          "reason": "Cosmetic marking; grounding removes it from the free-body count."
+        }
+      ],
+      "missing_joints": [
+        {
+          "subsystem": "Suspension",
+          "kind": "revolute",
+          "bodies": [
+            "Trailing suspension arm -1:-90",
+            "Suspension shaft -1:-90:-110",
+            "Suspension bearing -1:-90:-110"
+          ],
+          "reason": "Drive module is a free occurrence; the trailing arm must pivot on the chassis at the suspension shaft axis."
+        },
+        {
+          "subsystem": "Wheel drive",
+          "kind": "revolute",
+          "bodies": [
+            "4mm D output shaft -1:-90",
+            "Machined wheel centre -1:-90",
+            "Hub flange -1:-90"
+          ],
+          "reason": "The wheel revolute is currently Structure->Wheel while the motor output and hub flange are in the Drive module; the drive torque path needs a joint at the hub."
+        },
+        {
+          "subsystem": "Solar array actuator",
+          "kind": "prismatic",
+          "bodies": [
+            "Solar actuator barrel (-1, -62)",
+            "Solar actuator rod (-1, -62)"
+          ],
+          "reason": "Both are in Structure, so the rod is carried rigidly as the wing tilts, producing the 14.2484 mm3 residual rib interference."
+        },
+        {
+          "subsystem": "Arm elbow hydraulic",
+          "kind": "cylindrical",
+          "bodies": [
+            "Elbow actuator ear -14",
+            "Elbow hydraulic barrel eye fork"
+          ],
+          "reason": "The ear/fork overlap changes from 168.0 to 51.6684 mm3 with no joint defined between the actuator and the ear."
+        },
+        {
+          "subsystem": "Wrist hydraulic",
+          "kind": "cylindrical",
+          "bodies": [
+            "Wrist hydraulic rod eye fork",
+            "Tool wrist"
+          ],
+          "reason": "The rod eye fork interpenetrates the tool wrist (41.9303 -> 115.0429 mm3) because no actuator joint constrains their relative motion."
+        },
+        {
+          "subsystem": "Coilover upper pivot",
+          "kind": "revolute",
+          "bodies": [
+            "Coilover upper eye -1:-90",
+            "Coilover upper pin -1:-90",
+            "Coilover upper cheek -1:-90:-57"
+          ],
+          "reason": "Pin and cheeks are in different components and no joint connects them."
+        }
+      ],
+      "uncertainties": [
+        "Only 5 components (Structure, Drive module -1:-90, Wheel -1:-90, Avionics, Power bay) were supplied as bodies; conclusions about the other ten wheel/drive stations rely on the summary motion report.",
+        "The drive records expose key names (dof, unconnected, fixed, reason) but not their numeric values, so the exact blocking constraint of the four failed drives cannot be identified.",
+        "The 8.5 mm dimension on the Pololu 25D drawing is read from an extracted drawing; its datum (shaft centreline) is inferred from the symmetric placement of two identical values.",
+        "Whether the hub flange is intended to rotate with the wheel or to be a stationary carrier is not documented; F1 and the transfer edits assume the rotating interpretation.",
+        "Cell energy (Wh) is not modeled, so compliance with the 80-Wh thermal-runaway evaluation threshold cannot be determined.",
+        "The Pi 5 drawing is a dimension drawing with limited text; the SoC package height is not specified, so the 1.4 mm cooler gap may be a modeling omission.",
+        "Overlap volumes at fastener/hub locations (F8) may partly be intentional simplification rather than missing bores; the distinction was made using the fact that the maximum overlap (84.8229 mm3) exceeds the bolt shank volume (70.686 mm3).",
+        "The parameter 'hydraulic_bore' = 11 mm could not be checked because the forearm/distal arm bodies were not supplied."
       ]
     }
-  }
+  },
+  "comparison_matrix": [
+    {
+      "check": "Wheel bolt\u2013flange motion interpenetration (all 6)",
+      "static_only": false,
+      "rag": false,
+      "full_context": true
+    },
+    {
+      "check": "Solar wing actuator detachment (both wings)",
+      "static_only": false,
+      "rag": true,
+      "full_context": true
+    },
+    {
+      "check": "4 silent failed articulation drives (moved=false)",
+      "static_only": false,
+      "rag": true,
+      "full_context": true
+    },
+    {
+      "check": "25D output boss persistent overlap handled properly",
+      "static_only": false,
+      "rag": false,
+      "full_context": false
+    },
+    {
+      "check": "Executable body_transfer repair patch (0 false positives)",
+      "static_only": false,
+      "rag": false,
+      "full_context": false
+    },
+    {
+      "check": "Verbatim verified PDF spec citations (\u22651)",
+      "static_only": false,
+      "rag": true,
+      "full_context": true
+    }
+  ],
+  "external_specs": true
 }
