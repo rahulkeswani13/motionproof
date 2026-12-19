@@ -1,0 +1,68 @@
+{
+  "joint": "Elbow articulation",
+  "angles_deg": [
+    0,
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    22,
+    26,
+    30
+  ],
+  "series": [
+    {
+      "label": "Elbow \u00d7 shoulder link (-9)",
+      "a": "Elbow link -9",
+      "b": "Shoulder link -9",
+      "values_mm3": [
+        1072.285,
+        1079.707,
+        1088.082,
+        1097.509,
+        1108.101,
+        1119.983,
+        1133.301,
+        1153.579,
+        1177.166,
+        1204.623
+      ]
+    },
+    {
+      "label": "Fork \u00d7 actuator ear (-14)",
+      "a": "Elbow hydraulic barrel eye fork",
+      "b": "Elbow actuator ear -14",
+      "values_mm3": [
+        168.0,
+        166.728,
+        166.111,
+        165.471,
+        153.97,
+        137.653,
+        121.335,
+        99.132,
+        75.886,
+        51.668
+      ]
+    },
+    {
+      "label": "Gold cyl \u00d7 ear (10)",
+      "a": "Elbow hydraulic gold cylinder",
+      "b": "Elbow actuator ear 10",
+      "values_mm3": [
+        81.725,
+        60.074,
+        38.426,
+        20.027,
+        7.689,
+        1.846,
+        0.073,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

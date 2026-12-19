@@ -1,0 +1,51 @@
+{
+  "joint": "Tool tilt articulation",
+  "angles_deg": [
+    0,
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    22,
+    26,
+    30
+  ],
+  "series": [
+    {
+      "label": "Rod eye fork \u00d7 tool wrist",
+      "a": "Wrist hydraulic rod eye fork",
+      "b": "Tool wrist",
+      "values_mm3": [
+        41.93,
+        48.117,
+        54.518,
+        61.144,
+        68.006,
+        75.119,
+        82.498,
+        92.78,
+        103.611,
+        115.043
+      ]
+    },
+    {
+      "label": "Distal link (-9) \u00d7 wrist",
+      "a": "Distal wrist link -9",
+      "b": "Tool wrist",
+      "values_mm3": [
+        41.252,
+        41.252,
+        41.252,
+        41.258,
+        41.275,
+        41.313,
+        41.386,
+        41.562,
+        41.866,
+        42.344
+      ]
+    }
+  ]
+}

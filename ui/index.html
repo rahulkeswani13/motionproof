@@ -21,7 +21,7 @@
     applyTheme(savedTheme);
   </script>
   <title>MotionProof · 1.165M-Token CAD Audit on SubQ Savant 1.4</title>
-  <meta name="description" content="1,395 solids, 415 spec pages, 1,165,605 SubQ Savant tokens (99.997% cached, $0.0258). Blind CAD + kinematics audit breaking the 120° false-pass trap across all six wheels.">
+  <meta name="description" content="MotionProof audits 3D CAD assemblies for mechanical failures. See how SubQ Savant 1.4 reviewed the SELENE rover and 12 engineering documents in one context.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../ui/styles.css">
   <script defer src="../ui/app.js"></script>
@@ -37,7 +37,7 @@
         </svg>MotionProof
       </a>
       <nav aria-label="Audit sections">
-        <a href="#overview" aria-current="location">Overview</a><a href="#motion">Motion</a><a href="#runs">Runs</a><a href="#joints">Joints</a><a href="#findings">Findings</a><a href="#specs">Specs</a>
+        <a href="#overview" aria-current="location">Overview</a><a href="#tests">Motion</a><a href="#runs">Runs</a><a href="#joints">Joints</a><a href="#findings">Findings</a><a href="#specs">Specs</a>
       </nav>
       <div class="utilities">
         <a class="repo-link" href="https://github.com/rahulkeswani13/motionproof" target="_blank" rel="noopener noreferrer" aria-label="View source on GitHub">GitHub ↗</a>
@@ -53,40 +53,45 @@
     <div id="notice" role="alert" hidden></div>
     <div class="overview" id="overview">
       <div class="project">
-        <p class="entry">SubQ Contextmaxxing Competition</p>
-        <h1 id="headline">1,395 solids. 415 pages. 1.165M tokens.</h1>
-        <p id="story">One SubQ Savant 1.4 pass broke the 120° false-pass trap across all six rover wheels—and audited solar wings, turret/dish drives, and NASA &amp; datasheet specs together.</p>
-        <div id="coverage" aria-live="polite"></div>
-        <div id="heroStats" class="hero-stats" aria-label="Audit telemetry">
-          <span><b>1,165,605</b> tokens</span>
-          <span><b>99.997%</b> cached ($0.0258)</span>
-          <span><b>415</b> PDF pp</span>
-          <span><b>4</b> fault classes</span>
-          <span><b>0/6</b> broken after R2</span>
+        <p class="entry">SubQ Contextmaxxing Competition · Savant 1.4</p>
+        <h1 id="headline">MotionProof audits 3D CAD assemblies for mechanical failures.</h1>
+        <p id="story">SubQ Savant reviewed the SELENE rover’s parametric CAD model alongside 12 engineering standards and datasheets in one 1.165M-token context. It flagged collisions, disconnected joints, actuator failures and specification violations. SolidCraft verified Savant’s repair to all six wheel flanges.</p>
+        <div id="heroStats" class="hero-stats" aria-label="Audit scope">
+          <span><b id="solidCount">1,395</b> solids</span>
+          <span><b>3,324</b> features</span>
+          <span><b id="pageCount">415</b> pages</span>
+          <span><b id="tokenCount">1,165,605</b> tokens</span>
         </div>
-        <p id="heroSub" class="hero-sub">Un-chunked specs: full context also caught NASA-STD-5017B §4.17.2 (set screws) &amp; Samsung 25R tolerances missed by excerpts.</p>
         <div class="actions">
           <button id="playTest" aria-haspopup="dialog">
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4 20 12 6 20Z" fill="currentColor"/></svg>
-            Watch wheel test <span>5s</span>
+            Watch all tests <span>25s</span>
           </button>
           <a href="#runs">Compare runs</a>
         </div>
       </div>
       <figure class="rover">
-        <svg class="drawing" viewBox="235 92 864 535" role="img" aria-label="SELENE rover with a front wheel marked for inspection">
+        <svg class="drawing" viewBox="235 92 864 535" role="img" aria-label="SELENE rover with five motion tests">
           <image href="../assets/views/hero_iso.png" width="1280" height="800"/>
-          <g fill="none" stroke="#1856aa" stroke-width="2.8">
-            <circle cx="727" cy="501" r="58"/>
-            <path d="M686 542 657 571H440"/>
-          </g>
         </svg>
-        <figcaption>SELENE Rover <span>Rover-v7.solidcraft</span></figcaption>
-        <a href="#motion" id="inspectWheel">Inspect wheel <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
+        <figcaption>SELENE Rover <span>Select a test</span></figcaption>
+        <div id="pins"></div>
       </figure>
     </div>
+    <section id="tests" aria-labelledby="testsHeading">
+      <h2 id="testsHeading">Motion tests</h2>
+      <div id="clips"></div>
+    </section>
+    <section class="context-proof">
+      <div>
+        <h2>What changed with full context?</h2>
+        <p>With excerpts, Savant identified the faulty flange on one wheel. With the complete assembly, it located all six. It also flagged NASA’s set screw rule and Samsung’s battery dimensions, both missed by the excerpt run.</p>
+        <a href="#runs">Compare the evidence ↓</a>
+      </div>
+      <div id="coverage" aria-live="polite"></div>
+    </section>
     <div id="motion" class="motion-intro" aria-live="polite">
-      <h2>Why the wheel test matters</h2>
+      <h2>From finding to verified repair</h2>
       <p>The bolts should stay in their holes as the wheel turns. Drag the divider to compare the two designs.</p>
     </div>
     <div class="hero">
@@ -131,6 +136,7 @@
       <div class="run-heading">
         <div>
           <h2>Run comparison</h2>
+          <a id="inspectWheel" href="#motion">Inspect the wheel repair ↑</a>
           <p id="subtitle"></p>
         </div>
         <div id="telemetry" aria-label="Savant context window" aria-live="polite"></div>
@@ -198,8 +204,13 @@
       <h2 id="filmTitle">Watch the yellow bolts</h2>
       <button aria-label="Close video" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
     </form>
-    <video controls playsinline muted preload="none" width="1500" height="720" aria-describedby="filmCaption" src="../assets/demo/wheel_rotation_compare.mp4"></video>
-    <p id="filmCaption">On the left, the bolts slide out of their holes, then line up again at 120°. On the right, the plate turns with them. This clip shows the 24-edit reference design. The chart measures Savant’s six plate changes.</p>
+    <video controls playsinline muted preload="none" aria-describedby="filmCaption"></video>
+    <p id="filmCaption"></p>
+    <div class="transport">
+      <button id="previousTest">← Previous</button>
+      <span id="position" aria-live="polite"></span>
+      <button id="nextTest">Next →</button>
+    </div>
   </dialog>
 </body>
 </html>

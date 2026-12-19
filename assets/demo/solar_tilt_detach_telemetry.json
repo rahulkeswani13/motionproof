@@ -1,0 +1,51 @@
+{
+  "joint": "Port solar tilt articulation",
+  "angles_deg": [
+    0,
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    22,
+    26,
+    30
+  ],
+  "series": [
+    {
+      "label": "Eye \u00d7 wing clevis",
+      "a": "Solar actuator eye (-1, -62, 'wing')",
+      "b": "Solar actuator wing clevis (-1, -62)",
+      "values_mm3": [
+        242.631,
+        238.496,
+        140.264,
+        49.931,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "label": "Rod \u00d7 underside rib",
+      "a": "Solar actuator rod (-1, -62)",
+      "b": "Solar underside rib (-1, -62)",
+      "values_mm3": [
+        476.266,
+        476.411,
+        341.677,
+        216.967,
+        145.371,
+        99.801,
+        69.165,
+        42.245,
+        25.156,
+        14.248
+      ]
+    }
+  ]
+}

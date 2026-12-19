@@ -49,10 +49,63 @@ window.addEventListener("scroll", markSection, {passive:true});
 
 const film = $("#testFilm");
 const video = film.querySelector("video");
-$("#playTest").onclick = () => {
-  film.showModal();
-  video.currentTime = 0;
-  video.play().catch(() => { /* Native controls remain available if playback is blocked. */ });
+const tests = [
+  {
+    file:"wheel_rotation_compare", name:"Wheel hubs", point:[57,76], result:"6 of 6 flanges stay still",
+    caption:"The bolts cut through the stationary flange, then line up again at 120°. The right side shows the 24-edit reference fix. The chart below measures Savant’s separate six-edit repair."
+  },
+  {
+    file:"solar_tilt_detach", name:"Solar wing", point:[48,30], result:"Actuator pulls free",
+    caption:"Savant flagged a missing sliding joint. SolidCraft measured the port actuator eye’s overlap with the wing bracket falling from 242.6 mm³ to zero by 12°. Both wings lost contact at all four attachments."
+  },
+  {
+    file:"elbow_clash", name:"Arm elbow", point:[36,37], result:"Overlap grows by 132.3 mm³",
+    caption:"Savant flagged a clash between the elbow and shoulder links. As the elbow bends to 30°, SolidCraft measures their overlap increasing from 1,072.3 to 1,204.6 mm³."
+  },
+  {
+    file:"tool_tilt_clash", name:"Tool wrist", point:[21,48], result:"Overlap reaches 2.74×",
+    caption:"Savant flagged static wrist interference. In this separate SolidCraft test, the fork’s overlap with the wrist grows from 41.9 to 115.0 mm³ as the tool tilts to 30°."
+  },
+  {
+    file:"failed_drives_frozen", name:"Turret and dish", point:[69,25], result:"4 commands, no motion",
+    caption:"Savant flagged four failed drives. This replay illustrates the recorded SolidCraft responses. All four axes returned moved=false and unconnected. The moving needles show commands, not measured motion."
+  }
+];
+let currentTest = 0;
+let playAll = false;
+function playTest(index, sequence = false) {
+  currentTest = index;
+  playAll = sequence;
+  const test = tests[index];
+  $("#filmTitle").textContent = test.name;
+  $("#filmCaption").textContent = test.caption;
+  $("#position").textContent = (sequence ? "Playing all · " : "") + (index + 1) + " / " + tests.length;
+  video.src = "../assets/demo/" + test.file + ".mp4";
+  if (!film.open) film.showModal();
+  video.play().catch(() => { /* Native playback controls remain available. */ });
+}
+tests.forEach(({file,name,result,point}, index) => {
+  const pin = document.createElement("button");
+  pin.textContent = index + 1;
+  pin.title = "Play " + name;
+  pin.setAttribute("aria-label", pin.title);
+  pin.style.left = point[0] + "%";
+  pin.style.top = point[1] + "%";
+  const clip = document.createElement("button");
+  clip.innerHTML = `<span class="still"><img src="../assets/demo/${file}.jpg" alt=""><span>▶ 5s</span></span>
+    <strong><i>${index+1}</i>${name}</strong><small>${result}</small>`;
+  for (const button of [pin, clip]) {
+    button.setAttribute("aria-haspopup", "dialog");
+    button.onclick = () => playTest(index);
+  }
+  $("#pins").append(pin);
+  $("#clips").append(clip);
+});
+$("#playTest").onclick = () => playTest(0, true);
+$("#previousTest").onclick = () => playTest((currentTest + tests.length - 1) % tests.length, playAll);
+$("#nextTest").onclick = () => playTest((currentTest + 1) % tests.length, playAll);
+video.onended = () => {
+  if (film.open && playAll && currentTest + 1 < tests.length) playTest(currentTest + 1, true);
 };
 film.onclose = () => video.pause();
 film.onclick = event => {
@@ -65,8 +118,7 @@ function overview() {
   const rag = data.runs?.rag_baseline;
   const wheels = data.baseline_cad?.wheels ?? [];
   const total = wheels.length;
-  const pages = data.specs_manifest?.total_pages;
-  const parts = data.baseline_cad?.eval?.bodies_total;
+
   const found = full?.cad_score?.wheels_found;
   const compared = [rag,full].every(r => r?.status === "completed" && Number.isInteger(r.cad_score?.wheels_found));
   const allSix = full?.status === "completed" && found === 6 && total === 6
@@ -76,32 +128,18 @@ function overview() {
     return result?.bolt_delta_max_mm3 === 0 && result.sweep?.length === 5
       && result.sweep.every(s => s.bolt_x_flange_complete && (s.angle_deg === 0 || s.drive?.moved));
   });
-  $("#headline").textContent = allSix ? "1,395 solids. 415 pages. 1.165M tokens."
-    : "Can Savant spot a fault that only appears in motion?";
-  $("#story").textContent = allSix
-    ? "One SubQ Savant 1.4 pass broke the 120° false-pass trap across all six wheels—and audited solar wings, turret/dish drives, and NASA & datasheet specs together."
-    : "MotionProof checks how parts move together before anyone builds the rover. It compares what Savant can find using excerpts with what it can find using the complete design.";
-  const stats = $("#heroStats");
-  if (stats && full?.status === "completed") {
-    const hitPct = full.prompt_tokens ? (full.cached_tokens / full.prompt_tokens * 100).toFixed(3) : "0";
-    const brokenAfter = data.patched_cad?.wheels?.filter(w => w.has_motion_inconsistency).length;
-    stats.innerHTML = [
-      `<b>${num(full.prompt_tokens)}</b> tokens`,
-      `<b>${hitPct}%</b> cached ($${num(full.est_cost_usd, 4)})`,
-      pages ? `<b>${num(pages)}</b> PDF pp` : "",
-      `<b>4</b> fault classes`,
-      Number.isInteger(brokenAfter) ? `<b>${brokenAfter}/${total}</b> broken after R2` : "",
-    ].filter(Boolean).map(s => `<span>${s}</span>`).join("");
-  }
+  $("#solidCount").textContent = num(data.baseline_cad?.eval?.bodies_total ?? 1395);
+  $("#pageCount").textContent = num(data.specs_manifest?.total_pages ?? 415);
+  $("#tokenCount").textContent = num(full?.prompt_tokens);
   const wheelRow = (label,n) => `<div><span>${label}</span>
     <span class="wheels" aria-hidden="true">${wheels.map((_,i) =>
       `<i class="${i<n ? "found" : ""}"></i>`).join("")}</span>
     <b>${num(n)}/${total}</b> wheels identified</div>`;
   $("#coverage").innerHTML = compared && total
     ? wheelRow("With excerpts",rag.cad_score.wheels_found) + wheelRow("With full context",found) : "";
-  wheelHeading = fixed ? "All six wheels cleared the 120° false-pass trap" : "What happens when the wheel turns?";
+  wheelHeading = fixed ? "From finding to verified repair" : "What happens when the wheel turns?";
   wheelStory = fixed
-    ? "At 30°, bolts penetrate the stationary plate (84.823 mm³); at 120°, they snap into the next holes (25.918 mm³). Savant moved all six plates so every angle from 0° to 120° stays flat."
+    ? "At 30°, the wheel bolts cut into the stationary flange. At 120°, they line up with the next holes, hiding the fault. Savant’s six edits made the flanges rotate with the wheels. SolidCraft verified all six at five angles each."
     : "The bolts should stay in their holes as the wheel turns. Drag the divider to compare the two designs.";
   $("#testCaption").innerHTML = fixed
     ? "<b>Visual vs. Chart</b> Slider/video show the 24-edit reference fix (flange + D-shaft + barrel + screw). The chart plots Savant’s autonomous 6-edit Round 2 fix (flat 25.918 mm³ across all 6 wheels)."
@@ -339,6 +377,9 @@ function telemetry(run) {
   const limit = 4194304;
   const current = run.status === "completed" ? run : {};
   const pct = Math.min(100, (current.prompt_tokens || 0) / limit * 100);
+  const cacheShare = current.prompt_tokens && Number.isFinite(current.cached_tokens)
+    ? num(100 * current.cached_tokens / current.prompt_tokens, 3) + "%" : "—";
+  const cost = Number.isFinite(current.est_cost_usd) ? "$" + num(current.est_cost_usd, 4) : "—";
   const status = run.status === "error" ? badge("Savant run failed", "red")
     : run.status === "completed" ? "" : badge("Pending live Savant run", "amber");
   $("#telemetry").innerHTML = `
@@ -349,7 +390,7 @@ function telemetry(run) {
     <div class="context">
       <div><span>4M context</span><span>${num(current.prompt_tokens)} <em>/ ${num(limit)}</em></span></div>
       <div class="meter"><i style="width:${pct}%"></i></div>
-      <div><span>${num(current.cached_tokens)} cached</span><span>$0.01 / 1M cached</span></div>
+      <div><span>${cacheShare} cached</span><span>Est. audit cost ${cost}</span></div>
     </div>`;
 }
 
@@ -511,7 +552,7 @@ function scoreboard() {
   const metrics = (r) => [
     ["Prompt tokens", r => r.prompt_tokens], ["Cached tokens", r => r.cached_tokens],
     ["Elapsed", r => r.elapsed_s, n => num(n) + " s"],
-    ["Est. cost", r => r.est_cost_usd, n => "$" + num(n,5)],
+    ["Est. cost", r => r.est_cost_usd, n => "$" + num(n,4)],
     ["Wheels identified", r => r.cad_score?.wheels_found, n => n + " / 6", 6],
     ["Failed drives found", r => r.cad_score?.failed_drives_found, n => n + " / 4", 4],
     ["Citations verified", r => r.citation_score?.verified, (n,r) => n + " / " + num(r.citation_score.total), r.citation_score?.total ?? 0]

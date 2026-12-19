@@ -2,32 +2,46 @@
 
 ![SubQ Savant 1.4](https://img.shields.io/badge/model-subq--savant--1.4-095fbd)
 ![Input tokens](https://img.shields.io/badge/context-1%2C165%2C605%20tokens-07775d)
-![Cache hit](https://img.shields.io/badge/cache%20hit-99.997%25%20%7C%20%240.0258-07775d)
 ![Verifier](https://img.shields.io/badge/verifier-solidcraft--cli%200.67.1-171a1d)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
-**1,395 solids. 3,324 features. Zero CAD rebuild errors. Yet all six wheels drive their bolts straight through stationary hub flanges—and snap back at 120° to fool endpoint checks.**
+**MotionProof audits 3D CAD assemblies for mechanical failures.**
 
-MotionProof audits a real parametric 3D CAD assembly ([SELENE scientific rover](https://github.com/selun3/solidcraft-rover), MIT/Apache-2.0) against **12 real engineering standards and component datasheets (415 pages)** in one un-chunked **1,165,605-token SubQ Savant 1.4** pass — then independently verifies every kinematic claim with **`solidcraft-cli 0.67.1`** and every PDF quote with a deterministic page/text verifier. *(A separate excerpt/RAG run also surfaced two additional hardware/fastener mismatches, clearly labeled below.)*
+For the SubQ Contextmaxxing Competition, Savant 1.4 reviewed the [SELENE rover’s parametric CAD model](https://github.com/selun3/solidcraft-rover), evaluated geometry and motion traces alongside 12 engineering standards and datasheets in a single context.
 
-**Live interactive dashboard:** [motionproof-cad.vercel.app](https://motionproof-cad.vercel.app)
+**1,395 solids · 3,324 features · 415 pages · 1,165,605 input tokens**
 
-![Animated 0 to 120 degree wheel rotation comparison](assets/demo/wheel_rotation_compare.gif)
+Savant flagged collisions, disconnected joints, actuator failures and specification violations. SolidCraft independently checked the mechanical findings and verified Savant’s follow-up repair to all six wheel flanges. A separate verifier checked the cited PDF pages and quotes.
 
-*`0° → 120°` wheel comparison ([MP4](assets/demo/wheel_rotation_compare.mp4)). **Left (original):** at `30°`, all 3 bolts interpenetrate the red flange (`84.823 mm³`); at `120°`, they land cleanly inside the **next** set of holes (false pass!) while the cyan D-shaft stays frozen. **Right:** the separate **24-edit reference drivetrain fix** (`Δ = 0.000 mm³`, D-shaft rotates with the wheel). Savant's autonomous Round 2 patch applied the 6 `Hub flange` transfers (`0/6` broken wheels verified).*
+**[Explore the rover and play all five tests · 25 seconds](https://motionproof-cad.vercel.app)**
 
-![BEFORE vs AFTER wheel hub flange at 30 degrees](assets/views/flange30_side_by_side.png)
+## Five motion tests
 
----
+Each thumbnail opens a five-second MP4. The first four show CAD sweeps. The last illustrates recorded drive responses.
 
-## Why 200k / Chunked RAG Fails Here
+| [![Wheel bolts](assets/demo/wheel_rotation_compare.jpg)](assets/demo/wheel_rotation_compare.mp4) | [![Solar actuator](assets/demo/solar_tilt_detach.jpg)](assets/demo/solar_tilt_detach.mp4) | [![Arm elbow](assets/demo/elbow_clash.jpg)](assets/demo/elbow_clash.mp4) | [![Tool wrist](assets/demo/tool_tilt_clash.jpg)](assets/demo/tool_tilt_clash.mp4) | [![Turret and dish](assets/demo/failed_drives_frozen.jpg)](assets/demo/failed_drives_frozen.mp4) |
+| --- | --- | --- | --- | --- |
+| **Wheel hubs** | **Solar wing** | **Arm elbow** | **Tool wrist** | **Turret and dish** |
+| All six flanges stay still | Eye overlap falls to zero | Overlap grows by 132.3 mm³ | Overlap reaches 2.74× its starting value | All four drives report no movement |
 
-1. **Whole-assembly ownership resolution (`3,324` features, `1,395` solids):** Every wheel station separates its `extrude` feature ID (which created the flange) from its `body_transfer` ID (which owns it). Auditing all 6 stations simultaneously requires holding the full `document.json` (`645,165` SubQ tokens) plus evaluated bodies and motion traces at once — our BM25 excerpt slice (`wheels[:2]`, 5 components) fixed only **`1/6`** wheels vs. **`6/6`** in full context.
+Savant flagged static wrist interference. The moving wrist clip is a separate SolidCraft follow-up. The [solar](assets/demo/solar_tilt_detach_telemetry.json), [elbow](assets/demo/elbow_clash_telemetry.json) and [wrist](assets/demo/tool_tilt_clash_telemetry.json) measurements record overlap at each angle.
+
+## What full context added
+
+1. **Whole-assembly ownership resolution (`3,324` features, `1,395` solids):** Every wheel station separates its `extrude` feature ID (which created the flange) from its `body_transfer` ID (which owns it). Auditing all 6 stations simultaneously requires holding the full `document.json` (`645,165` SubQ tokens) plus evaluated bodies and motion traces at once — our BM25 excerpt slice (`wheels[:2]`, 5 components) identified only **`1/6`** wheels vs. **`6/6`** in full context.
 2. **Un-chunked cross-document spec checks (`415` PDF pages):** Keyword retrieval pulled generic torque tables instead of **NASA-STD-5017B §4.17.2 `[DDMR 64]`** (PDF p.49, prohibiting set screws from transmitting shaft torque) and missed **Samsung INR18650-25R** envelope tolerances (p.3, native drawing/table).
 3. **The `120°` false-pass trap:** Checking only rest and `120°` endpoints reports `25.918 mm³` at both angles on the untouched rover — missing the `84.823 mm³` interpenetration across `15°–105°`.
 4. **Silent failed drives (`moved=false`):** `Turret` and `Dish` joints sit in disconnected chains ungrounded to `Structure`, so a naive Δ-volume check reports `0` change as a false pass.
 
 ---
+
+## From finding to verified repair
+
+At 30°, three bolts penetrate a stationary wheel flange. At 120°, they line up with the next holes, so checking only the endpoints misses the fault. After feedback on the rejected first patch, Savant corrected six flange ownership edits. SolidCraft verified **0/6 broken wheels** on the bolt test at five sampled angles.
+
+![Original wheel and reference repair through 120 degrees](assets/demo/wheel_rotation_compare.gif)
+
+The [wheel video](assets/demo/wheel_rotation_compare.mp4) compares the original with a separate **24-edit reference repair** that also moves each shaft, barrel and screw. The dashboard chart measures Savant’s six flange edits.
 
 ## Architecture: How SubQ Savant Is Used
 
@@ -143,8 +157,8 @@ motionproof/
 ├── snapshot/dashboard_data.json  # Committed sanitized audit receipts & comparison matrix
 ├── src/                          # Verifier, citation checker, SubQ SSE client, ablation & server
 ├── ui/                           # Zero-build interactive dashboard (light/dark themes)
-├── scripts/                      # fetch_specs.py, build_static.py, make_demo_video.py
-└── assets/                       # Rendered views, comparison card, & 0°→120° MP4/GIF
+├── scripts/                      # fetch_specs.py, build_static.py, make_demo_video.py, make_extra_videos.py
+└── assets/                       # Rendered views, five motion clips and sweep telemetry
 ```
 
 ## Credits & Licenses

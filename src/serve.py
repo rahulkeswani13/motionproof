@@ -13,7 +13,7 @@ REPORTS = {
     "specs_manifest": "specs/manifest.json",
 }
 PUBLIC = set(REPORTS.values()) | {"runs/dashboard_data.json", "ui/index.html",
-                                  "ui/app.js", "ui/styles.css", "assets/demo/wheel_rotation_compare.mp4"}
+                                  "ui/app.js", "ui/styles.css"}
 
 
 def dashboard():
@@ -59,6 +59,7 @@ class Handler(SimpleHTTPRequestHandler):
         if ROOT in file.parents and file.is_file() and (
             file.relative_to(ROOT).as_posix() in PUBLIC
             or file.parent == ROOT / "assets/views" and file.suffix == ".png"
+            or file.parent == ROOT / "assets/demo" and file.suffix in {".mp4", ".jpg"}
             or file.parent == ROOT / "specs" and file.suffix == ".pdf"
         ):
             return super().send_head()

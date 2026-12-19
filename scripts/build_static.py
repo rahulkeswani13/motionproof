@@ -34,9 +34,11 @@ def main():
                  "side", "suspension_closeup", "top", "rear"):
         filename = name + ".png"
         shutil.copyfile(ROOT / "assets/views" / filename, views / filename)
-    movie = Path("assets/demo/wheel_rotation_compare.mp4")
-    (DIST / movie).parent.mkdir()
-    shutil.copyfile(ROOT / movie, DIST / movie)
+    demo = DIST / "assets/demo"
+    demo.mkdir()
+    for movie in (ROOT / "assets/demo").glob("*.mp4"):
+        for asset in (movie, movie.with_suffix(".jpg")):
+            shutil.copyfile(asset, demo / asset.name)
     (DIST / "runs").mkdir()
     (DIST / "runs/dashboard_data.json").write_text(json.dumps(data), encoding="utf-8")
     print(f"Built static dashboard at {DIST}")

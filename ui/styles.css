@@ -87,9 +87,6 @@ h1 { margin:12px 0 15px; font:650 clamp(35px,3.35vw,53px)/1.08 var(--heading); l
 .drawing { width:100%; height:auto }
 .rover figcaption { position:absolute; top:5%; left:4%; right:4%; display:flex; justify-content:space-between; align-items:baseline; font-weight:600 }
 .rover figcaption span { font:12px var(--mono); color:#435266 }
-#inspectWheel { color:#fff; background:#1856aa; gap:7px; position:absolute; top:89.53%; left:4%; transform:translateY(-50%); font-weight:500; font-size:13px; border-radius:5px; padding:8px 11px }
-#inspectWheel:hover { background:#0b4086; text-decoration:none }
-#inspectWheel svg { width:15px; height:15px }
 .motion-intro { border-top:1px solid var(--line); padding:28px 0 20px }
 .motion-intro h2,.run-heading h2 { font-size:clamp(22px,1.9vw,30px); letter-spacing:-.04em }
 .motion-intro p,#method { color:var(--muted); font-size:16px; line-height:1.5; margin-top:7px; text-wrap:pretty }
@@ -294,7 +291,6 @@ footer { padding:6px 0 14px }
   #coverage b { margin-left:9px }
   .rover figcaption { font-size:12px }
   .rover figcaption span { font-size:10px }
-  #inspectWheel { padding:6px 9px; font-size:12px }
   .motion-caption { grid-template-columns:53% 47% }
   .motion-caption p+p { padding-left:16px }
   .run-heading { align-items:flex-start; flex-direction:column }
@@ -446,7 +442,6 @@ footer { padding:6px 0 14px }
   .wheels i:before { width:3px; height:3px }
   #coverage>div>span:first-child { min-width:94px }
   .actions { gap:12px }
-  #inspectWheel { padding:5px 7px; font-size:11px }
   .mast nav { font-size:11px }
   #viewer .toolbar { flex-wrap:nowrap }
   .angle { font-size:0 }
@@ -516,10 +511,9 @@ footer { padding:6px 0 14px }
 /* Header repo link, compact hero telemetry bar, and architecture / honest limits footer strip */
 .repo-link { font:500 13px/1 var(--sans); color:var(--muted); padding:7px 10px; border:1px solid var(--line); border-radius:6px; white-space:nowrap }
 .repo-link:hover { color:var(--text); background:var(--hover); text-decoration:none }
-.hero-stats { display:flex; flex-wrap:wrap; gap:6px 14px; margin:-10px 0 12px; font:12.5px/1.4 var(--mono); color:var(--muted) }
+.hero-stats { display:flex; flex-wrap:wrap; gap:6px 14px; margin:18px 0 22px; font:12.5px/1.4 var(--mono); color:var(--muted) }
 .hero-stats span { display:inline-flex; gap:5px; align-items:baseline; white-space:nowrap }
 .hero-stats b { color:var(--text); font-weight:600 }
-.hero-sub { font-size:13px; line-height:1.45; color:var(--muted); margin:0 0 22px; max-width:58ch }
 #architecture { padding:26px 0 24px; border-top:1px solid var(--line) }
 .arch-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 40px }
 .arch-block h2 { font-size:17px; letter-spacing:-.02em; margin-bottom:10px }
@@ -544,4 +538,38 @@ footer { padding:6px 0 14px }
 @media (max-width:440px) {
   .repo-link { display:none }
   .hero-stats { gap:5px 10px; font-size:11.5px }
+}
+
+#pins button,#clips i {
+  display:grid; place-items:center; border-radius:50%; background:#1856aa; color:white;
+  font:600 14px var(--mono); width:30px; height:30px;
+}
+#pins button { position:absolute; transform:translate(-50%,-50%); border:2px solid white; box-shadow:0 1px 5px #172b46aa }
+#pins button:is(:hover,:focus-visible) { background:#092f65; outline:3px solid #fff9 }
+#tests { margin-top:0 }
+#clips { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:16px; margin-top:14px }
+#clips button { text-align:left; align-self:start }
+.still { position:relative; display:block }
+.still img { width:100%; display:block; border-radius:7px }
+.still span { position:absolute; bottom:8px; right:8px; color:white; background:#111b; padding:3px 7px; border-radius:4px; font:12px var(--mono) }
+#clips strong { display:flex; align-items:center; gap:8px; font:600 16px var(--heading); margin:11px 0 4px }
+#clips i { width:21px; height:21px; font-size:12px }
+#clips small { color:var(--muted); font-size:14px }
+#clips button:is(:hover,:focus-visible) img { outline:3px solid var(--blue) }
+.context-proof { display:grid; grid-template-columns:1.25fr 1fr; gap:6%; border-block:1px solid var(--line); padding:24px 0; align-items:center }
+.context-proof p { margin:8px 0; color:var(--muted); line-height:1.6 }
+#inspectWheel { margin-top:6px }
+.transport { display:flex; justify-content:space-between; align-items:center; padding:0 12px 12px; font:12px var(--mono) }
+#testFilm .transport button { width:auto; padding:0 6px; color:var(--blue); font:500 14px var(--sans) }
+@media(max-width:900px) {
+  #clips { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .context-proof { grid-template-columns:1fr; gap:0; padding-bottom:0 }
+}
+@media(max-width:600px) {
+  #clips { grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 12px }
+  #clips strong { font-size:14px; gap:5px }
+  #clips small { font-size:12px }
+  #pins button { width:26px; height:26px; font-size:12px }
+  .transport { font-size:10px; padding-inline:4px }
+  .actions { flex-wrap:wrap; gap:12px }
 }
