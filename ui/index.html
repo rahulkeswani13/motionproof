@@ -76,7 +76,7 @@
         <a href="#motion" id="inspectWheel">Inspect wheel <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
       </figure>
     </div>
-    <div id="motion" class="motion-intro">
+    <div id="motion" class="motion-intro" aria-live="polite">
       <h2>Why the wheel test matters</h2>
       <p>The bolts should stay in their holes as the wheel turns. Drag the divider to compare the two designs.</p>
     </div>
@@ -97,19 +97,27 @@
             <div id="divider"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4"/></svg></span></div>
             <input type="range" min="0" max="100" value="50" id="reveal" aria-label="Original view percentage">
           </div>
-          <img id="still" width="1280" height="800" hidden alt="">
+          <div id="still" hidden></div>
         </div>
         <div id="gallery" role="group" aria-label="CAD views"></div>
       </section>
-      <section class="panel sweep">
+      <section class="panel sweep" id="wheelSweep">
         <div class="toolbar"><h2>Bolt overlap with the plate</h2><label class="angle">Wheel angle <select id="angleLabel"><option>30°</option></select></label></div>
         <div id="chart"></div>
       </section>
+      <section class="panel sweep" id="viewEvidence" aria-label="Selected view evidence" hidden></section>
     </div>
-    <div class="motion-caption">
+    <div class="motion-caption" id="wheelCaption">
       <p><b>Image</b> The reference design moves the plate, shaft and two other parts on each wheel.</p>
       <p id="testCaption"></p>
     </div>
+    <div class="motion-caption" id="viewCaption" hidden></div>
+    <section id="highlights" hidden>
+      <h2>What else Savant found</h2>
+      <p id="auditSummary"></p>
+      <div id="viewIndex"></div>
+      <div id="moreChecks"></div>
+    </section>
     <section class="panel" id="runs">
       <div class="run-heading">
         <div>

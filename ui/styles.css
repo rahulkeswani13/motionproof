@@ -462,3 +462,53 @@ footer { padding:6px 0 14px }
   #divider span { transition:transform .12s }
   #flange:has(#reveal:active) #divider span { transform:translate(-50%,-50%) scale(.92) }
 }
+
+/* The gallery shares a single inspection area with the wheel sweep. */
+#still svg { width:100%; height:100%; overflow:hidden }
+#viewEvidence { padding:0 clamp(18px,2vw,32px); justify-content:space-between; gap:16px }
+#viewEvidence .toolbar { padding:0; border-bottom:1px solid var(--line) }
+#viewEvidence .badge { text-transform:none }
+#viewEvidence dl { margin:0 }
+#viewEvidence dl>div { display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:14px 0; border-bottom:1px solid var(--line) }
+#viewEvidence dt,#viewEvidence p,#auditSummary,.suggestions { color:var(--muted) }
+#viewEvidence dd { margin:0; font:500 clamp(15px,1.35vw,21px)/1.35 var(--mono); letter-spacing:-.045em; text-align:right }
+#viewEvidence p,.suggestions { font-size:15px; line-height:1.55; text-wrap:pretty }
+.related { display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; padding:14px 0 18px; border-top:1px solid var(--line) }
+.related button { color:var(--blue); font-weight:500; padding:5px 0; text-align:left; font-size:14px }
+.related button:hover { text-decoration:underline }
+.related code { font:12px var(--mono); white-space:nowrap }
+#highlights { padding:26px 0 0; border-top:1px solid var(--line) }
+#highlights h2 { font-size:clamp(22px,1.9vw,30px); letter-spacing:-.04em }
+#auditSummary { margin:7px 0 20px; font-size:16px; text-wrap:pretty }
+#viewIndex { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 4% }
+#viewIndex button { padding:17px 0; border-top:1px solid var(--line); display:grid; grid-template-columns:120px 1fr auto; align-items:baseline; gap:12px; text-align:left; font-size:15px }
+#viewIndex button:hover b { text-decoration:underline }
+#viewIndex b,#viewIndex span:last-child { color:var(--blue); font-weight:500 }
+#viewIndex span:last-child { font-size:18px; line-height:1 }
+#moreChecks { border-block:1px solid var(--line); margin-top:10px }
+#moreChecks summary { padding:15px 0; font-size:15px }
+.suggestions { padding:12px 24px 22px; display:grid; gap:10px }
+.suggestions b { margin-right:8px; color:var(--text); font-weight:500 }
+.suggestions .related { padding:0; border:none }
+@media (max-width:1100px) {
+  #viewIndex button { grid-template-columns:1fr auto; gap:5px; align-content:start }
+  #viewIndex span:first-of-type { grid-area:2/1 }
+  #viewEvidence dl>div { padding:10px 0 }
+  #viewEvidence { gap:12px }
+}
+@media (max-width:820px) {
+  #viewEvidence { padding:0 16px }
+  #viewEvidence .toolbar { flex-wrap:nowrap }
+  #viewEvidence dd { font-size:15px }
+  #viewEvidence .related { padding:10px 0 12px }
+}
+@media (max-width:680px) {
+  #viewIndex { grid-template-columns:1fr }
+  #viewIndex button { padding:13px 0 }
+  #viewEvidence .related { gap:4px 14px }
+  #viewEvidence small { width:100% }
+  .suggestions { padding:10px 4px 16px }
+}
+#still p { display:none }
+.enlarged #still { display:grid; grid-template-rows:minmax(0,1fr) auto }
+.enlarged #still p { display:block; background:var(--panel); color:var(--text); padding:12px 18px; line-height:1.45 }

@@ -59,6 +59,7 @@ film.onclick = event => {
   if (event.target === film) film.close();
 };
 
+let wheelHeading = $("#motion h2").textContent, wheelStory = $("#motion p").textContent;
 function overview() {
   const full = data.runs?.full_context;
   const rag = data.runs?.rag_baseline;
@@ -86,8 +87,8 @@ function overview() {
     <b>${num(n)}/${total}</b> wheels identified</div>`;
   $("#coverage").innerHTML = compared && total
     ? wheelRow("With excerpts",rag.cad_score.wheels_found) + wheelRow("With full context",found) : "";
-  $("#motion h2").textContent = fixed ? "The fix kept the bolts aligned on all six wheels" : "What happens when the wheel turns?";
-  $("#motion p").textContent = fixed
+  wheelHeading = fixed ? "The fix kept the bolts aligned on all six wheels" : "What happens when the wheel turns?";
+  wheelStory = fixed
     ? "Savant made each plate turn with its wheel. SolidCraft independently checked bolt alignment at five angles from 0° to 120°."
     : "The bolts should stay in their holes as the wheel turns. Drag the divider to compare the two designs.";
   $("#testCaption").innerHTML = fixed
@@ -106,36 +107,186 @@ function overview() {
   }
 }
 
+// Coordinates refer to the original CAD exports. Each view links to the recorded
+// findings it illustrates. The full image stays available in the enlarged viewer.
 const views = [
-  ["flange30_before", "Flange", "Hub flange · 30°"],
-  ["solar30_before", "Solar", "Solar tilt · 30°"],
-  ["hero_iso", "Isometric", "SELENE · Isometric"],
-  ["side", "Side", "SELENE · Side"],
-  ["suspension_closeup", "Suspension", "Suspension detail"],
-  ["top", "Top", "SELENE · Top"],
-  ["rear", "Rear", "SELENE · Rear"]
+  {file:"flange30_before", label:"Flange", title:"Hub flange · 30°"},
+  {
+    file:"solar30_before", label:"Solar wings", title:"Solar tilt · 30°",
+    crop:[0, 0, 1200, 900], target:[670,175,72], size:[1200,900],
+    image:"The red rod ends in midair above the blue panel. The pin at its tip should stay attached to the wing.",
+    headline:"Both solar wings pulled away from their supports",
+    story:"As each wing tilted, the rod that should lift it stayed with the chassis. Savant found that the model lacked a joint that lets the rod slide.",
+    summary:"All four rod ends lost contact as the two panels tilted.",
+    kind:"Motion test", source:"Both runs", ids:[["F7","Solar actuator"]],
+    facts:[["Wing tilt","0° → ±30°"],["Rod ends affected","4 of 4"],["Overlap per attachment","242.63 → 0 mm³"]],
+    takeaway:"The rods also crossed into the frame. Savant proposed letting each rod slide inside its cylinder so it can follow the wing.",
+    note:"SolidCraft measured both wings. The opposite signs reflect the two directions of tilt. The proposed joint still needs testing."
+  },
+  {
+    file:"hero_iso", label:"Sensor turret", title:"Sensor turret · Isometric",
+    crop:[300,45,735,575], target:[765,230,65],
+    image:"The black camera bar sits on the tall mast beside the dish. It should turn sideways and tilt up or down.",
+    headline:"The rover couldn’t aim its cameras",
+    story:"Savant checked what happened when the rover tried to turn and tilt its cameras. The sensor head stayed still both times.",
+    summary:"The camera head failed both the turn and tilt tests.",
+    kind:"Failed drives", source:"Both runs", ids:[["F3","Turn"],["F4","Tilt"]],
+    facts:[["Requested rotation","30°"],["Turn left or right","No motion"],["Tilt up or down","No motion"]],
+    takeaway:"The tilt shaft also overlaps the camera support. Savant flagged that geometry for inspection alongside the missing connection to the chassis.",
+    note:"SolidCraft returned moved=false for both axes. The test confirms the lack of motion. The cause still needs review."
+  },
+  {
+    file:"side", label:"Robotic arm", title:"Robotic arm · Side",
+    crop:[500,40,645,510], target:[798,231,43],
+    image:"Follow the orange arm up to its first bend. The two metal links meet here at the elbow.",
+    headline:"The arm’s links pushed further into each other as it bent",
+    story:"Savant compared the same two pairs of parts before and after the elbow moved. Both pairs occupied more of the same space at 30°.",
+    summary:"Two pairs of links overlapped more as the elbow bent.",
+    kind:"Motion test", source:"Both runs", ids:[["F8","Elbow"],["F9","Shoulder and wrist"]],
+    facts:[["Overlap at rest","1,072.28 mm³"],["Overlap at 30°","1,204.62 mm³"],["Increase per pair","+132.34 mm³"]],
+    takeaway:"Savant also flagged the shoulder and wrist for review. Their overlaps stayed constant and could reflect how the designer simplified those joints.",
+    note:"SolidCraft measured the increase on both sides of the elbow. It tells us where to check clearance before building the arm."
+  },
+  {
+    file:"suspension_closeup", label:"Suspension", title:"Suspension · Close-up",
+    crop:[60,0,1090,800], target:[659,352,68],
+    image:"Look above the middle wheel where the suspension arm meets the chassis. A pivot should connect the two.",
+    headline:"Six wheel assemblies had no suspension pivot in the model",
+    story:"Savant found that each wheel was connected directly to the chassis in the model. That left the suspension and motor assembly free to move in any direction.",
+    summary:"Six drive modules could move freely in the model.",
+    kind:"Assembly review", source:"Both runs", ids:[["F2","Mounts"],["F10","Set screws"]],
+    facts:[["Unconstrained drive modules","6 of 6"],["Suspension pivots defined","0"],["Proposed connection","Pivot per arm"]],
+    takeaway:"Full-context Savant also matched the six hub set screws to a NASA rule about transferring torque. An engineer needs to check whether the screws or the clamps carry that load.",
+    note:"The joint proposal is untested. The verifier located the set screw rule on PDF page 49, one page after Savant’s citation."
+  },
+  {
+    file:"top", label:"Battery pack", title:"Battery bay · Top",
+    crop:[315,264,650,536], target:[640,563,53],
+    image:"The circle locates the battery bay under the deck. The three cells are hidden from this angle.",
+    headline:"The modeled battery cells were larger than Samsung’s specs",
+    story:"Savant checked the 3D model against Samsung’s datasheet. Both diameter and length exceeded the stated tolerances.",
+    summary:"Cell dimensions exceeded the datasheet values. The gap was just 1.4 mm.",
+    kind:"Datasheet check", source:"Full context only", ids:[["F11","Dimensions"],["F12","Spacing"]],
+    facts:[["Modeled diameter × length","18.60 × 65.20 mm"],["Samsung nominal size","18.33 × 64.85 mm"],["Gap between cells","1.40 mm"]],
+    takeaway:"Both runs flagged the gap. Savant found NASA tests linking wider spacing to less damage in other cells. Those tests don’t establish a safe gap for this pack.",
+    note:"The verifier matched both dimensions on Samsung page 3 and three NASA quotes. The CAD cylinders may include clearance around each cell."
+  },
+  {
+    file:"rear", label:"Antenna dish", title:"Antenna dish · Rear",
+    crop:[383,147,514,402], target:[640,330,54],
+    image:"The oval dish faces you at the center of the rover. Its mount should let it turn and tilt independently.",
+    headline:"The communications dish couldn’t point at a target",
+    story:"The dish stayed still when asked to turn or tilt. Savant checked whether it actually moved before interpreting the collision results.",
+    summary:"Neither pointing axis moved when commanded.",
+    kind:"Failed drives", source:"Both runs", ids:[["F5","Turn"],["F6","Tilt"]],
+    facts:[["Requested rotation","30°"],["Turn left or right","No motion"],["Tilt up or down","No motion"]],
+    takeaway:"A check for new collisions alone would miss this. The dish never moved, so the overlap stayed exactly the same.",
+    note:"Both dish axes and both camera axes returned moved=false. Savant identified all four failures in each run."
+  }
 ];
 
+let currentView = 0;
+// These editorial captions and finding IDs belong to the reviewed competition
+// report. Do not pair them with new runs, whose IDs restart at F1.
+const recorded = () => data.generated_at === "2026-12-19T04:21:07.289068+00:00"
+  && data.runs?.full_context?.status === "completed" && data.runs?.rag_baseline?.status === "completed";
+const evidenceLink = ([id,label],run="full_context") =>
+  `<button data-finding="${id}" data-run="${run}">${esc(label)} <code>${id} ↓</code></button>`;
+
+function renderView() {
+  const view = views[currentView];
+  const wheel = currentView === 0;
+  const reviewed = recorded();
+  $("#wheelSweep").hidden = !wheel;
+  $("#viewEvidence").hidden = wheel;
+  $("#wheelCaption").hidden = !wheel;
+  $("#viewCaption").hidden = wheel;
+  $("#motion h2").textContent = wheel ? wheelHeading : reviewed ? view.headline : view.title;
+  $("#motion p").textContent = wheel ? wheelStory : reviewed ? view.story : view.image;
+  if (wheel) return;
+
+  const [x,y,r] = view.target;
+  const [width,height] = view.size ?? [1280,800];
+  const crop = document.body.classList.contains("enlarged") ? [0,0,width,height] : view.crop;
+  $("#still").innerHTML = `<svg viewBox="${crop.join(" ")}" role="img" aria-label="${esc(view.image)}">
+    <image width="${width}" height="${height}" href="../assets/views/${view.file}.png"/>
+    <circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="white" stroke-width="5" vector-effect="non-scaling-stroke"/>
+    <circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#1856aa" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+  </svg><p>${esc(view.image)}</p>`;
+  $("#viewCaption").innerHTML = `<p><b>Image</b> ${esc(view.image)}</p><p><b>${reviewed ? "Evidence" : "Report"}</b> ${reviewed ? esc(view.note) : "Recorded findings unavailable for this view."}</p>`;
+  $("#viewEvidence").innerHTML = reviewed ? `
+    <div class="toolbar"><h2>${view.kind}</h2>${badge(view.source,"blue")}</div>
+    <dl>${view.facts.map(([name,value]) => `<div><dt>${esc(name)}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl>
+    <p>${esc(view.takeaway)}</p>
+    <div class="related"><small>View evidence</small>${view.ids.map(id => evidenceLink(id)).join("")}</div>`
+    : empty("Open Findings & citations to inspect the current run.");
+}
+
+function highlights() {
+  $("#highlights").hidden = !recorded();
+  if (!recorded()) return;
+  const full = data.runs.full_context;
+  $("#auditSummary").textContent = `Savant reported ${full.findings.length} findings with the full design. Only that run caught the battery size mismatch and linked the hub screws to NASA’s torque rule. Select a system to inspect the evidence.`;
+  $("#viewIndex").innerHTML = views.slice(1).map((v,i) =>
+    `<button data-view="${i+1}"><b>${v.label}</b><span>${v.summary}</span><span aria-hidden="true">↗</span></button>`).join("");
+  const mounts = full.grounding_proposals ?? [], joints = full.missing_joints ?? [];
+  const proposals = mounts.length || joints.length ? `<details><summary><b>Savant proposed ${mounts.length} fixed attachments and ${joints.length} missing joints</b></summary>
+    <div class="suggestions"><p>These changes still need engineering review and testing.</p>
+    <p><b>Attach to the chassis</b> ${mounts.map(m => esc(m.occurrence_name)).join(", ")}.</p>
+    <p><b>Model the missing motion</b> ${joints.map(j => esc(j.subsystem) + (j.kind === "prismatic" ? " (slide)" : " (pivot)")).join(", ")}.</p></div></details>` : "";
+  const excerptFindings = [
+    ["F12","Motor hole spacing off by 1.10 mm"], ["F8","Bolt holes near the edge"],
+    ["F11","1.4 mm cooler gap"], ["F6","Tool interference"], ["F7","Arm joint checks"],
+    ["F13","Shock mount"], ["F10","Missing battery data"], ["F14","Missing torque data"],
+    ["F15","Dimensions that matched"]
+  ];
+  const extra = `<details><summary><b>What the excerpt run caught separately</b></summary>
+      <div class="suggestions">
+        <p>With excerpts, Savant also flagged a motor mounting mismatch and a possible gap under the computer’s cooler. Select a finding to check the source and its limitations.</p>
+        <div class="related">${excerptFindings.map(id => evidenceLink(id,"rag_baseline")).join("")}</div>
+      </div></details>`;
+  $("#moreChecks").innerHTML = proposals + extra;
+}
+
 function showView(index) {
-  const [file, , title] = views[index];
-  $("#viewTitle").textContent = title;
+  currentView = index;
+  $("#viewTitle").textContent = views[index].title;
   $("#flange").hidden = index !== 0;
   $("#modes").hidden = index !== 0;
-  const still = $("#still");
-  still.hidden = index === 0;
-  if (index) {
-    still.src = "../assets/views/" + file + ".png";
-    still.alt = title;
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) still.animate([{opacity:.35}, {opacity:1}], 200);
-  }
+  $("#still").hidden = index === 0;
+  renderView();
   selected("#gallery", b => Number(b.dataset.index) === index);
 }
 
-$("#gallery").innerHTML = views.map(([file, label], i) =>
-  `<button data-index="${i}" title="${esc(views[i][2])}" aria-label="${label}"><img width="80" height="52" src="../assets/views/${file}.png" alt=""><span>${label}</span></button>`).join("");
+$("#gallery").innerHTML = views.map(({file,label,title}, i) =>
+  `<button data-index="${i}" title="${esc(title)}" aria-label="${label}"><img width="80" height="52" src="../assets/views/${file}.png" alt=""><span>${label}</span></button>`).join("");
 $("#gallery").onclick = e => {
   const button = e.target.closest("button");
-  if (button) showView(Number(button.dataset.index));
+  if (!button) return;
+  showView(Number(button.dataset.index));
+  if (!document.body.classList.contains("enlarged")
+    && $("#motion h2").getBoundingClientRect().top < $("header").getBoundingClientRect().bottom
+    && $("#gallery").getBoundingClientRect().bottom - $("#motion").getBoundingClientRect().top < innerHeight - $("header").offsetHeight - 16) {
+    $("#motion").scrollIntoView();
+  }
+};
+$("#viewIndex").onclick = e => {
+  const button = e.target.closest("[data-view]");
+  if (!button) return;
+  showView(Number(button.dataset.view));
+  $("#gallery [aria-pressed=true]").focus({preventScroll:true});
+  $("#motion").scrollIntoView();
+};
+$("#moreChecks").onclick = $("#viewEvidence").onclick = e => {
+  const button = e.target.closest("[data-finding]");
+  if (!button) return;
+  runKey = button.dataset.run;
+  $("#filters button").click();
+  const detail = [...$("#inspector").children].find(el => el.dataset.id === button.dataset.finding);
+  if (!detail) return;
+  detail.open = true;
+  detail.querySelector("summary").focus({preventScroll:true});
+  detail.scrollIntoView();
 };
 showView(0);
 $("#inspectWheel").onclick = () => {
@@ -159,8 +310,10 @@ $("#modes").onclick = e => {
 };
 function enlarge(open) {
   document.body.classList.toggle("enlarged", open);
+  if (currentView) renderView();
   $("#expand").setAttribute("aria-pressed", open);
   $("#expand").title = open ? "Exit enlarged view (Esc)" : "Enlarge CAD view";
+  if (currentView) renderView();
   $("#expand").setAttribute("aria-label", $("#expand").title);
   document.querySelectorAll(".skip,header,main > :not(.hero),.sweep").forEach(el => el.inert = open);
   $("#expand").focus({preventScroll:true});
@@ -428,7 +581,7 @@ function inspector() {
     const tone = ["critical","high"].includes(f.severity) ? "red" : f.severity === "medium" ? "amber" : "blue";
     const citations = f.citations ?? [];
     const codes = new Set(citations.map(c => c.status));
-    return `<details><summary><code>${esc(f.id)}</code>${badge(f.severity,tone)}<b>${esc(f.title)}</b>
+    return `<details data-id="${esc(f.id)}"><summary><code>${esc(f.id)}</code>${badge(f.severity,tone)}<b>${esc(f.title)}</b>
       ${f.cad_verified === true ? badge("Verified CAD","green") : ""}
       ${[...codes].map(s => badge(...(statuses.get(s) ?? ["Unverified","amber"]))).join("")}</summary>
       <div class="evidence">
@@ -494,6 +647,8 @@ async function load() {
   $("#notice").hidden = !!next;
   $("#notice").textContent = "Dashboard data unavailable. Showing local files and reference values. Use Reload reports to try again.";
   overview();
+  renderView();
+  highlights();
   telemetry(data.runs?.full_context ?? {});
   chart();
   matrix();
