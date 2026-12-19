@@ -1,43 +1,43 @@
 {
   "project": "MotionProof",
   "design": "Rover-v7.solidcraft",
-  "generated_at": "2026-12-19T04:04:22.762681+00:00",
+  "generated_at": "2026-12-19T04:14:00.451788+00:00",
   "comparison_matrix": [
     {
       "check": "Wheel bolt–flange motion interpenetration (all 6)",
       "static_only": false,
       "rag": false,
-      "full_context": null
+      "full_context": true
     },
     {
       "check": "Solar wing actuator detachment (both wings)",
       "static_only": false,
       "rag": true,
-      "full_context": null
+      "full_context": true
     },
     {
       "check": "4 silent failed articulation drives (moved=false)",
       "static_only": false,
       "rag": true,
-      "full_context": null
+      "full_context": true
     },
     {
       "check": "25D output boss persistent overlap handled properly",
       "static_only": false,
       "rag": false,
-      "full_context": null
+      "full_context": false
     },
     {
       "check": "Executable body_transfer repair patch (0 false positives)",
       "static_only": false,
       "rag": false,
-      "full_context": null
+      "full_context": false
     },
     {
       "check": "Verbatim verified PDF spec citations (≥1)",
       "static_only": false,
       "rag": true,
-      "full_context": null
+      "full_context": true
     }
   ],
   "baseline_cad": {
@@ -2623,10 +2623,339 @@
       "timeline_errors": 0
     }
   },
-  "patched_cad": {
-    "eval": {}
-  },
+  "patched_cad": null,
   "runs": {
+    "full_context": {
+      "status": "completed",
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "high",
+      "prompt_tokens": 1165605,
+      "cached_tokens": 1165568,
+      "output_tokens": 28258,
+      "reasoning_tokens": 22972,
+      "elapsed_s": 416.3,
+      "est_cost_usd": 0.02579,
+      "cad_score": {
+        "wheels_found": 6,
+        "solar_found": true,
+        "failed_drives_found": 4,
+        "boss_overlap_handled": false,
+        "transfer_edits_count": 6,
+        "false_positives": 0
+      },
+      "citation_score": {
+        "total": 6,
+        "verified": 5,
+        "wrong_page": 1,
+        "unverified": 0
+      },
+      "findings": [
+        {
+          "id": "F1",
+          "category": "motion_inconsistency",
+          "severity": "critical",
+          "title": "Wheel bolts rotate against a stationary hub flange at all six wheel axes",
+          "bodies": [
+            "Hub flange -1:-90",
+            "Wheel fixing M3 -1:-90:0 shank",
+            "Hub flange 1:90",
+            "Wheel fixing M3 1:90:0 shank"
+          ],
+          "feature_ids": [
+            42,
+            49,
+            292,
+            299
+          ],
+          "evidence": "Motion report: has_motion_inconsistency=true for all six wheel stations. At station -1:-90, bolt_x_flange_total_mm3 = 25.9182 at 0 deg, 84.8229 at 30 deg and 60 deg, and 25.9182 at 120 deg; bolt_delta_max_mm3 = 58.9047; flange_owner='Drive module -1:-90', bolt0_owner='Wheel -1:-90'. The same pattern is reported at -1:0, -1:90, 1:-90, 1:0, and 1:90.",
+          "citations": [],
+          "repair": "Move the rotating hub flange into the corresponding Wheel component, or define the wheel joint between the drive-module output and the wheel so the bolts and flange share one rigid rotating body. Review clamping hub barrel and grub screw ownership with the same logic.",
+          "uncertainty": "The motion report identifies the flange/bolt ownership mismatch but does not prove whether the flange or the bolts are the intended rotating interface; the transfer edit below assumes the flange rotates with the wheel."
+        },
+        {
+          "id": "F2",
+          "category": "motion_inconsistency",
+          "severity": "critical",
+          "title": "Drive modules are free 6-dof bodies and the wheel joints bypass them",
+          "bodies": [
+            "25D motor can -1:-90",
+            "25D gearbox -1:-90",
+            "4mm D output shaft -1:-90",
+            "Trailing suspension arm -1:-90",
+            "Suspension chassis shoe -1:-90"
+          ],
+          "feature_ids": [
+            24,
+            25,
+            27,
+            473,
+            461
+          ],
+          "evidence": "dof_table: occurrence 2109 'Drive module -1:-90' has dof=6; all six drive modules appear in free_occurrences; free_occurrence_count=16. Joints 1-6 connect occurrence 1930 'Structure' directly to Wheel occurrences (2162, 2245, 2328, 2411, 2494, 2577), not to Drive module. No joint connects 'Trailing suspension arm -1:-90' to 'Suspension chassis shoe -1:-90'.",
+          "citations": [],
+          "repair": "Add a revolute suspension joint between each drive module's trailing arm/shaft and the chassis shoe, plus a coilover constraint, and connect the wheel axis at the drive-module output instead of directly from Structure to Wheel.",
+          "uncertainty": "The CAD does not label which of the two suspension bosses is the primary pivot; joint placement needs suspension geometry review."
+        },
+        {
+          "id": "F3",
+          "category": "failed_drive",
+          "severity": "high",
+          "title": "Turret azimuth drive reports moved=false with no connected body pairs",
+          "bodies": [
+            "Turret fixed yaw bearing",
+            "Turret rotating collar"
+          ],
+          "feature_ids": [
+            1653,
+            1654
+          ],
+          "evidence": "Non-wheel joint 'Turret azimuth articulation' (id 7, child 'Turret yaw', parent 'Turret pedestal'): at 0 deg and 30 deg drive.moved=false; pair_count=0; total_mm3=0; raw keys include 'unconnected'.",
+          "citations": [],
+          "repair": "Re-establish the joint frame between the fixed yaw bearing and the rotating collar, add the azimuth actuator, and verify the drive moves before re-running the motion sweep.",
+          "uncertainty": "The report does not expose the numeric 'reason' text beyond the 'unconnected' key."
+        },
+        {
+          "id": "F4",
+          "category": "failed_drive",
+          "severity": "high",
+          "title": "Turret elevation is blocked and the elevation shaft overlaps the sensor head",
+          "bodies": [
+            "Turret elevation shaft",
+            "Unified sensor crossbeam",
+            "Stereo camera housing",
+            "Searchlight housing -33",
+            "Searchlight housing 33"
+          ],
+          "feature_ids": [
+            1663,
+            1664,
+            1665,
+            1671,
+            1678
+          ],
+          "evidence": "Joint 'Turret elevation articulation' (id 8): moved=false at 0 deg and 30 deg; total overlap 5069.9592 mm3 unchanged. Largest pairs: 'Turret elevation shaft || Unified sensor crossbeam'=2657.7874; 'Stereo camera housing || Turret elevation shaft'=1017.876; 'Searchlight housing -33 || Turret elevation shaft'=559.0513; 'Searchlight housing 33 || Turret elevation shaft'=559.0513.",
+          "citations": [],
+          "repair": "Add a clearance bore and bearing seat in the sensor crossbeam, camera housing, and searchlight housings for the elevation shaft, or relocate the shaft, then re-verify the joint reaches its commanded angles.",
+          "uncertainty": "Some overlap may be intentional bearing simplification, but 2657.8 mm3 through the crossbeam is too large for a bearing interface."
+        },
+        {
+          "id": "F5",
+          "category": "failed_drive",
+          "severity": "high",
+          "title": "Dish azimuth drive reports moved=false with no connected pairs",
+          "bodies": [
+            "Dish yaw fixed bearing",
+            "Dish yaw rotating ring"
+          ],
+          "feature_ids": [
+            1542,
+            1543
+          ],
+          "evidence": "Joint 'Dish azimuth articulation' (id 16, child 'Dish yaw mount', parent 'Dish pedestal'): moved=false at 0 deg and 30 deg; pair_count=0; total_mm3=0; raw keys include 'unconnected'.",
+          "citations": [],
+          "repair": "Align the yaw bearing and rotating ring joint frames, add the azimuth actuator, and verify motion.",
+          "uncertainty": "No numeric reason text is provided."
+        },
+        {
+          "id": "F6",
+          "category": "failed_drive",
+          "severity": "high",
+          "title": "Dish elevation is blocked by stub-axle/pivot-hub overlap",
+          "bodies": [
+            "Dish elevation stub axle -15",
+            "Dish elevation stub axle 4",
+            "Dish rear pivot hub",
+            "Dish rear standoff"
+          ],
+          "feature_ids": [
+            1549,
+            1550,
+            1551,
+            1552
+          ],
+          "evidence": "Joint 'Dish elevation articulation' (id 17): moved=false at 0 deg and 30 deg; total overlap 95.0024 mm3 unchanged. Pairs: 'Dish elevation stub axle -15 || Dish rear pivot hub'=39.2699; 'Dish elevation stub axle -15 || Dish rear standoff'=8.2313; the same values occur for 'Dish elevation stub axle 4'.",
+          "citations": [],
+          "repair": "Open the pivot hub bore to clear the stub axles or add the elevation bearing; ensure both stub axles are concentric with the joint axis.",
+          "uncertainty": "The overlap could be a press-fit simplification, but the joint fails to move."
+        },
+        {
+          "id": "F7",
+          "category": "missing_attachment",
+          "severity": "high",
+          "title": "Linear actuators have no prismatic joints; solar actuator separates from wing clevis and its rod intersects the frame",
+          "bodies": [
+            "Solar actuator barrel (-1, -62)",
+            "Solar actuator rod (-1, -62)",
+            "Solar actuator eye (-1, -62, 'wing')",
+            "Solar actuator wing clevis (-1, -62)",
+            "Shoulder hydraulic gold cylinder",
+            "Shoulder hydraulic chrome piston"
+          ],
+          "feature_ids": [
+            1185,
+            1186,
+            1190,
+            1191,
+            997,
+            998
+          ],
+          "evidence": "Joints array contains 17 joints, all kind='revolute'; no prismatic joint exists for any hydraulic or solar actuator. Evaluated ownership: 'Solar actuator barrel (-1, -62)' and 'Solar actuator rod (-1, -62)' are owned by Structure, while 'Solar actuator wing clevis (-1, -62)' is owned by Solar wing -1. During port solar tilt 0 deg to 30 deg: 'Solar actuator eye (-1, -62, 'wing') || Solar actuator wing clevis (-1, -62)' changes 242.6311 to 0.0 mm3; 'Solar actuator rod (-1, -62) || Solar underside rib (-1, -62)' changes 476.2658 to 14.2484; new 'Orange solar frame -1 || Solar actuator rod (-1, -62)'=115.5158 mm3.",
+          "citations": [],
+          "repair": "Add a prismatic joint between each actuator barrel and rod, a spherical or revolute joint between rod eye and wing clevis, and correct actuator ownership so the rod follows the wing. Re-run the tilt sweep.",
+          "uncertainty": "The CAD may model actuators as rigid show parts; the motion sweep shows they cannot follow the wing."
+        },
+        {
+          "id": "F8",
+          "category": "motion_inconsistency",
+          "severity": "high",
+          "title": "Elbow articulation increases interpenetration between elbow and shoulder links",
+          "bodies": [
+            "Elbow link -9",
+            "Shoulder link -9",
+            "Elbow link 5",
+            "Shoulder link 5"
+          ],
+          "feature_ids": [
+            900,
+            896,
+            902,
+            898
+          ],
+          "evidence": "Joint 'Elbow articulation' 0 deg to 30 deg: 'Elbow link -9 || Shoulder link -9' changes 1072.2848 to 1204.6233 mm3 (delta +132.3385); 'Elbow link 5 || Shoulder link 5' changes 1072.2848 to 1204.6233 mm3 (delta +132.3385).",
+          "citations": [],
+          "repair": "Adjust the elbow/shoulder link profiles or add clearance at the overlapping ligament; verify with a section view.",
+          "uncertainty": "The overlap may be a simplified pin/boss region; the positive delta indicates it worsens with motion."
+        },
+        {
+          "id": "F9",
+          "category": "needs_review",
+          "severity": "medium",
+          "title": "Large static hydraulic eye/fork overlaps at shoulder and wrist joints",
+          "bodies": [
+            "Shoulder hydraulic barrel eye fork",
+            "Shoulder joint shaft",
+            "Shoulder rolling bearing 5",
+            "Shoulder retaining cap 17",
+            "Wrist hydraulic barrel eye fork",
+            "Wrist joint shaft",
+            "Wrist rolling bearing 5",
+            "Wrist retaining cap 17"
+          ],
+          "feature_ids": [
+            1002,
+            907,
+            911,
+            913,
+            1034,
+            933,
+            937,
+            939
+          ],
+          "evidence": "Shoulder static pairs: 'Shoulder hydraulic barrel eye fork || Shoulder joint shaft'=428.0065; 'Shoulder hydraulic barrel eye fork || Shoulder rolling bearing 5'=149.7338; 'Shoulder hydraulic barrel eye fork || Shoulder retaining cap 17'=98.8105. Wrist static pairs: 'Wrist hydraulic barrel eye fork || Wrist joint shaft'=480.6637; 'Wrist hydraulic barrel eye fork || Wrist rolling bearing 5'=201.5391; 'Wrist hydraulic barrel eye fork || Wrist retaining cap 17'=63.2699. All are unchanged across the swept angles.",
+          "citations": [],
+          "repair": "Review with section views; add a proper bore or spherical bearing in the eye/fork if these are real joints. Do not simply delete the eye geometry.",
+          "uncertainty": "These may be simplified solid eye/fork models around shafts; no bore feature is present in the CAD evidence."
+        },
+        {
+          "id": "F10",
+          "category": "spec_mismatch",
+          "severity": "high",
+          "title": "Hub grub screw is a set screw used to transmit torque",
+          "bodies": [
+            "Hub grub screw -1:-90",
+            "Clamping hub barrel -1:-90"
+          ],
+          "feature_ids": [
+            40,
+            37
+          ],
+          "evidence": "Hub grub screw -1:-90 is a 3 mm-diameter set screw (radius 1.5, height 4.3) in the clamping hub barrel; the hub barrel has a 2.5 mm-diameter cross hole (r=1.25). Six occurrences exist: -1:-90, -1:0, -1:90, 1:-90, 1:0, and 1:90.",
+          "citations": [
+            {
+              "doc": "nasa_std_5017b_mechanisms.pdf",
+              "page": 48,
+              "quote": "4.17.2 [DDMR 64] Set screws shall not be used to transmit torque between a shaft and a component mounted on the shaft.",
+              "status": "found_different_page",
+              "actual_page": 49
+            }
+          ],
+          "repair": "Replace the grub-screw torque path with a clamped hub, a keyed or D-shaft interface plus axial retainer, or another DDMR-64-compliant connection.",
+          "uncertainty": "The CAD shows the set screw but not the final torque path; the clamping hub may rely on friction plus the set screw."
+        },
+        {
+          "id": "F11",
+          "category": "spec_mismatch",
+          "severity": "low",
+          "title": "18650 cell envelope is larger than the Samsung 25R datasheet",
+          "bodies": [
+            "18650 rechargeable cell -20",
+            "18650 rechargeable cell 0",
+            "18650 rechargeable cell 20"
+          ],
+          "feature_ids": [
+            341,
+            347,
+            353
+          ],
+          "evidence": "CAD cell cylinders: radius 9.3 mm, height 65.2 mm (diameter 18.6 mm). Samsung INR18650-25R datasheet: diameter 18.33 +/- 0.07 mm, height 64.85 +/- 0.15 mm. CAD diameter is 0.27 mm over nominal; height is 0.35 mm over nominal.",
+          "citations": [
+            {
+              "doc": "samsung_inr18650_25r.pdf",
+              "page": 3,
+              "quote": "Diameter 18.33 ± 0.07",
+              "status": "verified_exact_page"
+            },
+            {
+              "doc": "samsung_inr18650_25r.pdf",
+              "page": 3,
+              "quote": "Height 64.85 ± 0.15",
+              "status": "verified_exact_page"
+            }
+          ],
+          "repair": "Model the cell at the datasheet envelope (r=9.165 mm, height 64.85 mm) or explicitly name it a clearance envelope.",
+          "uncertainty": "The 9.3 mm radius may be a protective envelope rather than the bare cell; the body is named '18650 rechargeable cell'."
+        },
+        {
+          "id": "F12",
+          "category": "spec_mismatch",
+          "severity": "high",
+          "title": "Battery cell pitch gives only a 1.4 mm gap and no thermal barrier",
+          "bodies": [
+            "18650 rechargeable cell -20",
+            "18650 rechargeable cell 0",
+            "18650 rechargeable cell 20"
+          ],
+          "feature_ids": [
+            341,
+            347,
+            353
+          ],
+          "evidence": "Cell centers are y=-20, 0, 20 mm; radius 9.3 mm gives a surface gap of 20 - 2*9.3 = 1.4 mm. No intumescent, radiant-barrier, or cell-spacing body is present in the assembly. NASA thermal-runaway testing uses 2 mm and 4 mm spacing and reports that increasing spacing reduces adjacent-cell damage; the 4 mm LG B4 test showed no propagation.",
+          "citations": [
+            {
+              "doc": "nasa_li_ion_thermal_runaway.pdf",
+              "page": 5,
+              "quote": "3x3, 2mm Air",
+              "status": "verified_exact_page"
+            },
+            {
+              "doc": "nasa_li_ion_thermal_runaway.pdf",
+              "page": 9,
+              "quote": "LG B4 4mm Cell-to-Cell Space at 100% SOC",
+              "status": "verified_exact_page"
+            },
+            {
+              "doc": "nasa_li_ion_thermal_runaway.pdf",
+              "page": 30,
+              "quote": "Increasing cell spacing decreased adjacent cell damage",
+              "status": "verified_exact_page"
+            }
+          ],
+          "repair": "Increase cell center pitch to at least 20.6 mm for a 2 mm gap, and add a validated thermal barrier or intumescent between cells plus a vent path.",
+          "uncertainty": "NASA tests are for specific LG/BP cells, not Samsung 25R; 2 mm is not a proven no-propagation spacing for this cell."
+        }
+      ]
+    },
     "rag_baseline": {
       "status": "completed",
       "model": "subq-savant-1.4",
@@ -3057,131 +3386,5 @@
         }
       ]
     }
-  },
-  "specs_manifest": {
-    "documents": [
-      {
-        "filename": "nasa_li_ion_propagation_mitigation.pdf",
-        "title": "NASA Perspective on Thermal Runaway Propagation Mitigation in Aerospace Li-ion Batteries",
-        "url": "https://ntrs.nasa.gov/api/citations/20150000860/downloads/20150000860.pdf",
-        "license": "public_domain",
-        "subsystem_scope": "18650 battery bay, containment, safety",
-        "pages": 22,
-        "bytes": 714331,
-        "sha256": "e80902d3545013c9857b1e7503dc916cce8b55011fd1c0e24e10bf3e62ec739b"
-      },
-      {
-        "filename": "nasa_li_ion_thermal_runaway.pdf",
-        "title": "NASA Can Cell-to-Cell Thermal Runaway Propagation be Prevented in a Li-ion Battery Module",
-        "url": "https://ntrs.nasa.gov/api/citations/20140012758/downloads/20140012758.pdf",
-        "license": "public_domain",
-        "subsystem_scope": "18650 battery bay, thermal, spacing",
-        "pages": 33,
-        "bytes": 3401415,
-        "sha256": "87f2869d1aa78996f99c023fdba55919b3b6e9ac3fc1d71c0b3505183d6c8101"
-      },
-      {
-        "filename": "nasa_mars_rover_rocky4.pdf",
-        "title": "NASA Mars Rover Mechanisms Designed for Rocky 4",
-        "url": "https://ntrs.nasa.gov/api/citations/19940025127/downloads/19940025127.pdf",
-        "license": "public_domain",
-        "subsystem_scope": "rover wheels, suspension, mobility, arm",
-        "pages": 14,
-        "bytes": 1074557,
-        "sha256": "d569ca9e0b516b4eacfcfc455a0ce8bc28e2d4173d4b8a41f9cd1c24ca46b5b5"
-      },
-      {
-        "filename": "nasa_mer_potentiometer_lessons.pdf",
-        "title": "NASA Mars Exploration Rover Potentiometer Problems, Failures and Lessons Learned",
-        "url": "https://ntrs.nasa.gov/api/citations/20060028248/downloads/20060028248.pdf",
-        "license": "public_domain",
-        "subsystem_scope": "rover joints, actuators, sensors, reliability",
-        "pages": 14,
-        "bytes": 14411048,
-        "sha256": "4421a67aa9c3fd68b9a1307fe6747a0a27f9008d6b11d6ca12bad3f668308947"
-      },
-      {
-        "filename": "nasa_rp1228_fastener_manual.pdf",
-        "title": "NASA-RP-1228 Fastener Design Manual",
-        "url": "https://ntrs.nasa.gov/api/citations/19900009424/downloads/19900009424.pdf",
-        "license": "public_domain",
-        "subsystem_scope": "fasteners, threads, locking, torque",
-        "pages": 100,
-        "bytes": 5345208,
-        "sha256": "7942e1937732b71a8a86b10b9c9454ea434220ffef7214cdb22696a5cc494602"
-      },
-      {
-        "filename": "nasa_std_5017b_mechanisms.pdf",
-        "title": "NASA-STD-5017B Design and Development Requirements for Mechanisms (EMB Draft)",
-        "url": "https://ntrs.nasa.gov/api/citations/20220014671/downloads/NASA-STD-5017B%20Final%20Draft%20for%20EMB%20for%20Export%20Control%20review.pdf",
-        "license": "public_domain",
-        "subsystem_scope": "joints, actuators, clearances, verification",
-        "pages": 126,
-        "bytes": 890653,
-        "sha256": "d13edeb21d54e328900095dd1696d4f7be91672c83fea1593185b973c4107772"
-      },
-      {
-        "filename": "nasa_std_8739_14_fasteners.pdf",
-        "title": "NASA-STD-8739.14 Fastener Procurement, Receiving Inspection, and Storage",
-        "url": "https://ntrs.nasa.gov/api/citations/20205002273/downloads/NASA-STD-8739.14.pdf",
-        "license": "public_domain",
-        "subsystem_scope": "fasteners, quality, inspection",
-        "pages": 16,
-        "bytes": 1066193,
-        "sha256": "6139d9605af2c08cdf11f898ab45da6c8913b69c70a2cf3aacc2615e529b53bd"
-      },
-      {
-        "filename": "pi5_mechanical_drawing.pdf",
-        "title": "Raspberry Pi 5 Mechanical Drawing",
-        "url": "https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-mechanical-drawing.pdf",
-        "license": "manufacturer_copyright",
-        "subsystem_scope": "Avionics Pi 5 PCB & mounting holes",
-        "pages": 1,
-        "bytes": 174949,
-        "sha256": "5dd680d6c1f5e7aa9c7b020695e315d04aac862df82ff01d4e9041cd0668d7f2"
-      },
-      {
-        "filename": "pi5_product_brief.pdf",
-        "title": "Raspberry Pi 5 Product Brief",
-        "url": "https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf",
-        "license": "manufacturer_copyright",
-        "subsystem_scope": "Avionics Pi 5 power, ports, cooling",
-        "pages": 7,
-        "bytes": 849609,
-        "sha256": "f1ca525452e6fa4e9592a6705e41fb811bf12709d0605fd7cc2099c1b25534f3"
-      },
-      {
-        "filename": "pololu_25d_datasheet.pdf",
-        "title": "Pololu 25D Metal Gearmotors Datasheet (Rev 2.0)",
-        "url": "https://www.pololu.com/file/0J1829/pololu-25d-metal-gearmotors-rev-2-0.pdf",
-        "license": "manufacturer_copyright",
-        "subsystem_scope": "Drive module 25D gearmotors, shaft, mounting",
-        "pages": 64,
-        "bytes": 4968051,
-        "sha256": "a2db2ebd88546f6bdbf0a3e2ee9a45e211151abed10f6748a8839be30a1d4f10"
-      },
-      {
-        "filename": "pololu_25d_dimension_diagram.pdf",
-        "title": "Pololu 25D Metal Gearmotor Dimension Diagram",
-        "url": "https://www.pololu.com/file/0J1634/25d-metal-gearmotor-dimension-diagram.pdf",
-        "license": "manufacturer_copyright",
-        "subsystem_scope": "Drive module 25D boss, shaft, M3 pattern",
-        "pages": 3,
-        "bytes": 170758,
-        "sha256": "2bbda2bdcbafc819e290594703e18ca3ca8ff3954343adae3a7d8791073f6b43"
-      },
-      {
-        "filename": "samsung_inr18650_25r.pdf",
-        "title": "Samsung SDI INR18650-25R Cell Specification",
-        "url": "https://www.powerstream.com/p/INR18650-25R-datasheet.pdf",
-        "license": "manufacturer_copyright",
-        "subsystem_scope": "Power bay 18650 cell envelope & ratings",
-        "pages": 15,
-        "bytes": 881239,
-        "sha256": "938499741cdc4fde9e36521691521c2020c888f2a87c29fabdcce2941f63db76"
-      }
-    ],
-    "total_pages": 415,
-    "total_bytes": 33948011
   }
 }

@@ -1,8 +1,15 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null,
-  "outputDirectory": "public",
+  "version": 2,
+  "buildCommand": "python3 scripts/build_static.py",
+  "outputDirectory": "dist",
   "rewrites": [
+    { "source": "/", "destination": "/ui/index.html" },
     { "source": "/api/data", "destination": "/runs/dashboard_data.json" }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
+    }
   ]
 }

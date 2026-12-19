@@ -1,10 +1,18 @@
-.DS_Store
-.vercel/
+# Downloaded references, extracted text, API state, and unfiltered local runs
+specs/*.pdf
+specs/_*.json
+runs/
+data/eval_out.json
+data/.eval_*.json
+work/
+
+# Local settings and generated files
 .env*
 *.secret
+*.pem
+*.key
+.vercel/
+dist/
 __pycache__/
-*.pdf
-*.solidcraft
-*_raw.json
-_subq_file_ids.json
-_text_index.json
+*.pyc
+.DS_Store

@@ -1,17 +1,14 @@
-"""Refresh the public audit snapshot from the adjacent local MotionProof checkout."""
+"""Refresh the public audit snapshot from the current local audit."""
 import json
 from pathlib import Path
 import re
-import shutil
-import sys
 
 HERE = Path(__file__).resolve().parent
-SOURCE = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / "motionproof"
-PUBLIC = HERE / "public"
+PUBLIC = HERE / "snapshot"
 
 
 def read(name):
-    return json.loads((SOURCE / name).read_text(encoding="utf-8"))
+    return json.loads((HERE / name).read_text(encoding="utf-8"))
 
 
 def select(record, names):
@@ -31,6 +28,9 @@ snapshot = read("runs/dashboard_data.json")
 data = select(snapshot, "project design generated_at comparison_matrix")
 for key in ("baseline_cad", "patched_cad"):
     cad = snapshot.get(key) or {}
+    if not cad:
+        data[key] = None
+        continue
     data[key] = select(cad, "wheels non_wheel_joints joint_count feature_count")
     data[key]["eval"] = select(cad.get("eval") or {}, "bodies_total bodies_closed timeline_errors")
 
@@ -43,13 +43,5 @@ for key in ("full_context", "rag_baseline"):
             reasoning_tokens elapsed_s est_cost_usd cad_score citation_score findings
         """)
 
-manifest = snapshot.get("specs_manifest") or read("specs/manifest.json")
-data["specs_manifest"] = manifest
-write("specs/manifest.json", manifest)
-write("runs/dashboard_data.json", data)
-views = PUBLIC / "assets/views"
-views.mkdir(parents=True, exist_ok=True)
-for name in ("flange30_before", "flange30_after", "solar30_before", "hero_iso",
-             "side", "suspension_closeup", "top", "rear"):
-    shutil.copyfile(SOURCE / "assets/views" / (name + ".png"), views / (name + ".png"))
+write("dashboard_data.json", data)
 print("Refreshed", data.get("generated_at"), {k: r.get("status") for k, r in data["runs"].items()})

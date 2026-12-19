@@ -34,7 +34,7 @@ function showView(index) {
   const still = $("#still");
   still.hidden = index === 0;
   if (index) {
-    still.src = "/assets/views/" + file + ".png";
+    still.src = "../assets/views/" + file + ".png";
     still.alt = title;
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) still.animate([{opacity:.35}, {opacity:1}], 200);
   }
@@ -42,7 +42,7 @@ function showView(index) {
 }
 
 $("#gallery").innerHTML = views.map(([file, label], i) =>
-  `<button data-index="${i}"><img src="/assets/views/${file}.png" alt="">${label}</button>`).join("");
+  `<button data-index="${i}"><img src="../assets/views/${file}.png" alt="">${label}</button>`).join("");
 $("#gallery").onclick = e => {
   const button = e.target.closest("button");
   if (button) showView(Number(button.dataset.index));
@@ -263,9 +263,12 @@ const statuses = new Map([
 function pdfLink(file, name, page) {
   if (!file || !/^[^/\\]+\.pdf$/i.test(file)) return esc(name);
   const hash = Number.isInteger(Number(page)) && page > 0 ? "#page=" + Number(page) : "";
-  const doc = data.specs_manifest?.documents?.find(d => d.filename === file);
-  if (!doc?.url?.startsWith("https://")) return esc(name);
-  return `<a href="${esc(doc.url)}${hash}" target="_blank" rel="noopener noreferrer">${esc(name)} ↗</a>`;
+  if (data.external_specs) {
+    const doc = data.specs_manifest?.documents?.find(d => d.filename === file);
+    if (!doc?.url?.startsWith("https://")) return esc(name);
+    return `<a href="${esc(doc.url)}${hash}" target="_blank" rel="noopener noreferrer">${esc(name)} ↗</a>`;
+  }
+  return `<a href="../specs/${encodeURIComponent(file)}${hash}" target="_blank" rel="noopener">${esc(name)} ↗</a>`;
 }
 function citation(c) {
   const link = pdfLink(c.doc, c.doc + " · p. " + (c.page ?? "—"), c.page);
@@ -349,14 +352,16 @@ async function read(path) {
 }
 async function load() {
   $("#reload").disabled = true;
-  const next = await read("/runs/dashboard_data.json");
+  const next = await read("/api/data") ?? await read("../runs/dashboard_data.json");
   data = next ?? {};
-  if (!data.specs_manifest?.documents) data.specs_manifest = await read("/specs/manifest.json");
-  if (!data.runs?.[runKey]?.findings?.length && data.runs?.rag_baseline?.findings?.length && !data.runs?.full_context) {
-    runKey = "rag_baseline";
+  if (!data.specs_manifest?.documents) data.specs_manifest = await read("../specs/manifest.json");
+  if (!next) {
+    data.baseline_cad = await read("../runs/baseline_motion_report.json");
+    data.patched_cad = await read("../runs/patched_motion_report.json");
   }
+  if (!data.runs?.full_context && data.runs?.rag_baseline?.findings?.length) runKey = "rag_baseline";
   $("#notice").hidden = !!next;
-  $("#notice").textContent = "Audit snapshot unavailable. Showing reference values.";
+  $("#notice").textContent = "Dashboard data unavailable. Showing local files and reference values.";
   telemetry(data.runs?.full_context ?? {});
   chart();
   matrix();
