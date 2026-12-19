@@ -1,0 +1,126 @@
+{
+  "documents": [
+    {
+      "filename": "nasa_li_ion_propagation_mitigation.pdf",
+      "title": "NASA Perspective on Thermal Runaway Propagation Mitigation in Aerospace Li-ion Batteries",
+      "url": "https://ntrs.nasa.gov/api/citations/20150000860/downloads/20150000860.pdf",
+      "license": "public_domain",
+      "subsystem_scope": "18650 battery bay, containment, safety",
+      "pages": 22,
+      "bytes": 714331,
+      "sha256": "e80902d3545013c9857b1e7503dc916cce8b55011fd1c0e24e10bf3e62ec739b"
+    },
+    {
+      "filename": "nasa_li_ion_thermal_runaway.pdf",
+      "title": "NASA Can Cell-to-Cell Thermal Runaway Propagation be Prevented in a Li-ion Battery Module",
+      "url": "https://ntrs.nasa.gov/api/citations/20140012758/downloads/20140012758.pdf",
+      "license": "public_domain",
+      "subsystem_scope": "18650 battery bay, thermal, spacing",
+      "pages": 33,
+      "bytes": 3401415,
+      "sha256": "87f2869d1aa78996f99c023fdba55919b3b6e9ac3fc1d71c0b3505183d6c8101"
+    },
+    {
+      "filename": "nasa_mars_rover_rocky4.pdf",
+      "title": "NASA Mars Rover Mechanisms Designed for Rocky 4",
+      "url": "https://ntrs.nasa.gov/api/citations/19940025127/downloads/19940025127.pdf",
+      "license": "public_domain",
+      "subsystem_scope": "rover wheels, suspension, mobility, arm",
+      "pages": 14,
+      "bytes": 1074557,
+      "sha256": "d569ca9e0b516b4eacfcfc455a0ce8bc28e2d4173d4b8a41f9cd1c24ca46b5b5"
+    },
+    {
+      "filename": "nasa_mer_potentiometer_lessons.pdf",
+      "title": "NASA Mars Exploration Rover Potentiometer Problems, Failures and Lessons Learned",
+      "url": "https://ntrs.nasa.gov/api/citations/20060028248/downloads/20060028248.pdf",
+      "license": "public_domain",
+      "subsystem_scope": "rover joints, actuators, sensors, reliability",
+      "pages": 14,
+      "bytes": 14411048,
+      "sha256": "4421a67aa9c3fd68b9a1307fe6747a0a27f9008d6b11d6ca12bad3f668308947"
+    },
+    {
+      "filename": "nasa_rp1228_fastener_manual.pdf",
+      "title": "NASA-RP-1228 Fastener Design Manual",
+      "url": "https://ntrs.nasa.gov/api/citations/19900009424/downloads/19900009424.pdf",
+      "license": "public_domain",
+      "subsystem_scope": "fasteners, threads, locking, torque",
+      "pages": 100,
+      "bytes": 5345208,
+      "sha256": "7942e1937732b71a8a86b10b9c9454ea434220ffef7214cdb22696a5cc494602"
+    },
+    {
+      "filename": "nasa_std_5017b_mechanisms.pdf",
+      "title": "NASA-STD-5017B Design and Development Requirements for Mechanisms (EMB Draft)",
+      "url": "https://ntrs.nasa.gov/api/citations/20220014671/downloads/NASA-STD-5017B%20Final%20Draft%20for%20EMB%20for%20Export%20Control%20review.pdf",
+      "license": "public_domain",
+      "subsystem_scope": "joints, actuators, clearances, verification",
+      "pages": 126,
+      "bytes": 890653,
+      "sha256": "d13edeb21d54e328900095dd1696d4f7be91672c83fea1593185b973c4107772"
+    },
+    {
+      "filename": "nasa_std_8739_14_fasteners.pdf",
+      "title": "NASA-STD-8739.14 Fastener Procurement, Receiving Inspection, and Storage",
+      "url": "https://ntrs.nasa.gov/api/citations/20205002273/downloads/NASA-STD-8739.14.pdf",
+      "license": "public_domain",
+      "subsystem_scope": "fasteners, quality, inspection",
+      "pages": 16,
+      "bytes": 1066193,
+      "sha256": "6139d9605af2c08cdf11f898ab45da6c8913b69c70a2cf3aacc2615e529b53bd"
+    },
+    {
+      "filename": "pi5_mechanical_drawing.pdf",
+      "title": "Raspberry Pi 5 Mechanical Drawing",
+      "url": "https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-mechanical-drawing.pdf",
+      "license": "manufacturer_copyright",
+      "subsystem_scope": "Avionics Pi 5 PCB & mounting holes",
+      "pages": 1,
+      "bytes": 174949,
+      "sha256": "5dd680d6c1f5e7aa9c7b020695e315d04aac862df82ff01d4e9041cd0668d7f2"
+    },
+    {
+      "filename": "pi5_product_brief.pdf",
+      "title": "Raspberry Pi 5 Product Brief",
+      "url": "https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf",
+      "license": "manufacturer_copyright",
+      "subsystem_scope": "Avionics Pi 5 power, ports, cooling",
+      "pages": 7,
+      "bytes": 849609,
+      "sha256": "f1ca525452e6fa4e9592a6705e41fb811bf12709d0605fd7cc2099c1b25534f3"
+    },
+    {
+      "filename": "pololu_25d_datasheet.pdf",
+      "title": "Pololu 25D Metal Gearmotors Datasheet (Rev 2.0)",
+      "url": "https://www.pololu.com/file/0J1829/pololu-25d-metal-gearmotors-rev-2-0.pdf",
+      "license": "manufacturer_copyright",
+      "subsystem_scope": "Drive module 25D gearmotors, shaft, mounting",
+      "pages": 64,
+      "bytes": 4968051,
+      "sha256": "a2db2ebd88546f6bdbf0a3e2ee9a45e211151abed10f6748a8839be30a1d4f10"
+    },
+    {
+      "filename": "pololu_25d_dimension_diagram.pdf",
+      "title": "Pololu 25D Metal Gearmotor Dimension Diagram",
+      "url": "https://www.pololu.com/file/0J1634/25d-metal-gearmotor-dimension-diagram.pdf",
+      "license": "manufacturer_copyright",
+      "subsystem_scope": "Drive module 25D boss, shaft, M3 pattern",
+      "pages": 3,
+      "bytes": 170758,
+      "sha256": "2bbda2bdcbafc819e290594703e18ca3ca8ff3954343adae3a7d8791073f6b43"
+    },
+    {
+      "filename": "samsung_inr18650_25r.pdf",
+      "title": "Samsung SDI INR18650-25R Cell Specification",
+      "url": "https://www.powerstream.com/p/INR18650-25R-datasheet.pdf",
+      "license": "manufacturer_copyright",
+      "subsystem_scope": "Power bay 18650 cell envelope & ratings",
+      "pages": 15,
+      "bytes": 881239,
+      "sha256": "938499741cdc4fde9e36521691521c2020c888f2a87c29fabdcce2941f63db76"
+    }
+  ],
+  "total_pages": 415,
+  "total_bytes": 33948011
+}

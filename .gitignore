@@ -1,0 +1,10 @@
+.DS_Store
+.vercel/
+.env*
+*.secret
+__pycache__/
+*.pdf
+*.solidcraft
+*_raw.json
+_subq_file_ids.json
+_text_index.json

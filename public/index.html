@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>MotionProof · SELENE Rover</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/ui/styles.css">
+  <script defer src="/ui/app.js"></script>
+</head>
+<body>
+  <header id="motion">
+    <div class="wrap mast">
+      <div class="brand">
+        <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round">
+          <path d="M24 3 43 14 24 25 5 14Z" fill="currentColor" fill-opacity=".15"/>
+          <path d="M5 14v20l19 11V25M43 14v10M14 20v9l10 6"/>
+          <path d="m30 35 5 5 10-13" stroke-width="4"/>
+        </svg>
+        <div><h1>MotionProof</h1><p id="subtitle">SELENE Rover (1,395 solids · 0 CAD errors) × 12 Real Engineering Specs (415 pp)</p></div>
+      </div>
+      <nav aria-label="Dashboard sections">
+        <a href="#motion">Motion</a><a href="#joints">Joints</a><a href="#runs">Runs</a><a href="#findings">Findings</a><a href="#specs">Specs</a>
+        <button id="reload" aria-label="Reload reports" title="Reload reports"><svg viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1 7M20 4v6h-6"/></svg></button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="notice" role="alert" hidden></div>
+    <section id="telemetry" class="panel" aria-label="Savant context window" aria-live="polite"></section>
+    <div class="hero">
+      <section id="viewer" class="panel" aria-label="CAD comparison">
+        <div class="toolbar">
+          <h2><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12M3 7l9 5 9-5"/></svg><span id="viewTitle">Hub flange · 30°</span></h2>
+          <div class="segment" id="modes" aria-label="Flange comparison">
+            <button data-value="100">Before</button><button data-value="50" aria-pressed="true">Split</button><button data-value="0">After</button>
+          </div>
+          <button id="expand" aria-label="Enlarge CAD view" title="Enlarge CAD view"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+        </div>
+        <div id="viewport">
+          <div id="flange">
+            <img src="/assets/views/flange30_after.png" alt="Patched green flange with three aligned bolts and cyan D-shaft">
+            <img id="before" src="/assets/views/flange30_before.png" alt="Original Rover-v7 with three yellow bolts intersecting the red flange">
+            <div class="plate left">Original</div><div class="plate right">Patched</div>
+            <div id="divider"><span><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4"/></svg></span></div>
+            <input type="range" min="0" max="100" value="50" id="reveal" aria-label="Original view percentage">
+          </div>
+          <img id="still" hidden alt="">
+        </div>
+        <div id="gallery" aria-label="CAD views"></div>
+      </section>
+      <section class="panel sweep">
+        <div class="toolbar"><h2><svg viewBox="0 0 24 24"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg>Wheel bolt × Hub flange overlap</h2><span class="unit">mm³</span></div>
+        <div id="chart"></div>
+      </section>
+    </div>
+    <div id="filters" role="group" aria-label="Filter joints and findings">
+      <svg viewBox="0 0 24 24"><path d="M3 6h18M6 12h12m-9 6h6"/></svg>
+      <button aria-pressed="true">All</button><button>Verified CAD</button><button>Spec Citation</button><button>Failed Drive</button><button>Needs Review</button><button>Unverified</button>
+    </div>
+    <section class="panel" id="joints">
+      <div class="toolbar">
+        <h2><svg viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 10h18M3 15h18M10 4v16"/></svg>Joint motion matrix <span class="count" id="jointCount"></span></h2>
+        <div id="summary"></div>
+      </div>
+      <div class="scroll" id="matrix"></div>
+    </section>
+    <section class="panel" id="runs">
+      <div class="toolbar"><h2><svg viewBox="0 0 24 24"><path d="M4 3v17h17M9 15V9m5 6V4m5 11v-4"/></svg>Run comparison</h2></div>
+      <div id="scores"></div>
+      <div class="scroll" id="comparison"></div>
+    </section>
+    <section class="panel" id="findings">
+      <div class="toolbar">
+        <h2><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10l2 2 4-4"/></svg>Findings &amp; citations <span class="count" id="findingCount"></span></h2>
+        <button id="clearFilter" class="badge blue" aria-label="Clear findings and joint filter" hidden></button>
+        <div class="segment" id="runChoice"><button data-run="full_context" aria-pressed="true">Full-Context Savant</button><button data-run="rag_baseline">RAG Baseline</button></div>
+      </div>
+      <div id="inspector"></div>
+    </section>
+    <section class="panel" id="specs">
+      <div class="toolbar"><h2><svg viewBox="0 0 24 24"><path d="M4 4v16M9 4v16m5-15 6 14"/></svg>Spec library</h2><span id="docCount"></span></div>
+      <div class="scroll" id="library"></div>
+    </section>
+    <footer><span>MotionProof / Rover-v7.solidcraft · Recorded audit</span><a href="#motion">Back to top ↑</a></footer>
+  </main>
+</body>
+</html>
