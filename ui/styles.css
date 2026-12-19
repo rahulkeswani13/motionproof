@@ -512,3 +512,36 @@ footer { padding:6px 0 14px }
 #still p { display:none }
 .enlarged #still { display:grid; grid-template-rows:minmax(0,1fr) auto }
 .enlarged #still p { display:block; background:var(--panel); color:var(--text); padding:12px 18px; line-height:1.45 }
+
+/* Header repo link, compact hero telemetry bar, and architecture / honest limits footer strip */
+.repo-link { font:500 13px/1 var(--sans); color:var(--muted); padding:7px 10px; border:1px solid var(--line); border-radius:6px; white-space:nowrap }
+.repo-link:hover { color:var(--text); background:var(--hover); text-decoration:none }
+.hero-stats { display:flex; flex-wrap:wrap; gap:6px 14px; margin:-10px 0 12px; font:12.5px/1.4 var(--mono); color:var(--muted) }
+.hero-stats span { display:inline-flex; gap:5px; align-items:baseline; white-space:nowrap }
+.hero-stats b { color:var(--text); font-weight:600 }
+.hero-sub { font-size:13px; line-height:1.45; color:var(--muted); margin:0 0 22px; max-width:58ch }
+#architecture { padding:26px 0 24px; border-top:1px solid var(--line) }
+.arch-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 40px }
+.arch-block h2 { font-size:17px; letter-spacing:-.02em; margin-bottom:10px }
+.arch-lead { font-size:13.5px; line-height:1.55; color:var(--muted); margin-bottom:14px }
+.arch-lead code,.arch-econ code,.limits-list code { font:12px var(--mono); color:var(--text); background:var(--subtle); padding:1px 5px; border-radius:4px }
+.tok-bar { display:flex; height:12px; border-radius:6px; overflow:hidden; border:1px solid var(--line); background:var(--subtle); margin-bottom:12px }
+.tok-bar span { display:block; height:100% }
+.seg-cad { background:var(--blue) }
+.seg-pdf { background:var(--green) }
+.seg-txt { background:var(--amber) }
+.tok-legend { list-style:none; padding:0; margin:0 0 12px; display:grid; gap:6px; font-size:13px; color:var(--muted) }
+.tok-legend li { display:flex; align-items:center; gap:8px }
+.tok-legend i { display:inline-block; width:10px; height:10px; border-radius:2px; flex-shrink:0 }
+.tok-legend b { color:var(--text); font-family:var(--mono); font-weight:600 }
+.arch-econ { font-size:12.5px; line-height:1.55; color:var(--muted) }
+.limits-list { margin:0; padding-left:18px; display:grid; gap:7px; font-size:13px; line-height:1.5; color:var(--muted) }
+.limits-list b { color:var(--text); font-weight:600 }
+@media (max-width:780px) {
+  .arch-grid { grid-template-columns:1fr; gap:22px }
+  .repo-link { padding:6px 8px; font-size:12px }
+}
+@media (max-width:440px) {
+  .repo-link { display:none }
+  .hero-stats { gap:5px 10px; font-size:11.5px }
+}

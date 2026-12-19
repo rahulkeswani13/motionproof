@@ -20,8 +20,8 @@
     }
     applyTheme(savedTheme);
   </script>
-  <title>MotionProof · How Savant found a fault across six rover wheels</title>
-  <meta name="description" content="Compare two SubQ Savant audits of the SELENE rover. See how the complete design helped Savant trace a wheel fault and how independent motion tests checked the repair.">
+  <title>MotionProof · 1.165M-Token CAD Audit on SubQ Savant 1.4</title>
+  <meta name="description" content="1,395 solids, 415 spec pages, 1,165,605 SubQ Savant tokens (99.997% cached, $0.0258). Blind CAD + kinematics audit breaking the 120° false-pass trap across all six wheels.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../ui/styles.css">
   <script defer src="../ui/app.js"></script>
@@ -40,6 +40,7 @@
         <a href="#overview" aria-current="location">Overview</a><a href="#motion">Motion</a><a href="#runs">Runs</a><a href="#joints">Joints</a><a href="#findings">Findings</a><a href="#specs">Specs</a>
       </nav>
       <div class="utilities">
+        <a class="repo-link" href="https://github.com/rahulkeswani13/motionproof" target="_blank" rel="noopener noreferrer" aria-label="View source on GitHub">GitHub ↗</a>
         <button id="reload" aria-label="Reload reports" title="Reload reports"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1 7M20 4v6h-6"/></svg></button>
         <div class="segment" id="theme" role="group" aria-label="Color theme">
           <button data-mode="light" aria-label="Light mode" title="Light mode"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
@@ -53,9 +54,17 @@
     <div class="overview" id="overview">
       <div class="project">
         <p class="entry">SubQ Contextmaxxing Competition</p>
-        <h1 id="headline">Can Savant spot a fault that only appears in motion?</h1>
-        <p id="story">MotionProof checks how the parts of a 3D design move together before anyone builds it.</p>
+        <h1 id="headline">1,395 solids. 415 pages. 1.165M tokens.</h1>
+        <p id="story">One SubQ Savant 1.4 pass broke the 120° false-pass trap across all six rover wheels—and audited solar wings, turret/dish drives, and NASA &amp; datasheet specs together.</p>
         <div id="coverage" aria-live="polite"></div>
+        <div id="heroStats" class="hero-stats" aria-label="Audit telemetry">
+          <span><b>1,165,605</b> tokens</span>
+          <span><b>99.997%</b> cached ($0.0258)</span>
+          <span><b>415</b> PDF pp</span>
+          <span><b>4</b> fault classes</span>
+          <span><b>0/6</b> broken after R2</span>
+        </div>
+        <p id="heroSub" class="hero-sub">Un-chunked specs: full context also caught NASA-STD-5017B §4.17.2 (set screws) &amp; Samsung 25R tolerances missed by excerpts.</p>
         <div class="actions">
           <button id="playTest" aria-haspopup="dialog">
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4 20 12 6 20Z" fill="currentColor"/></svg>
@@ -154,7 +163,35 @@
       <div class="toolbar"><h2>Spec library</h2><span id="docCount"></span></div>
       <div class="scroll" tabindex="0" role="region" aria-label="Specifications" id="library"></div>
     </section>
-    <footer><span>MotionProof / Rover-v7.solidcraft · Recorded audit</span><a href="#overview">Back to top</a></footer>
+    <section class="panel" id="architecture" aria-label="How Savant is used and honest limits">
+      <div class="arch-grid">
+        <div class="arch-block">
+          <h2>How SubQ Savant is used</h2>
+          <p class="arch-lead">One streaming <code>/v1/responses</code> pass keeps the entire rover, evaluated geometry, motion sweep, and all 415 spec pages in context—no vector DB or chunked RAG.</p>
+          <div class="tok-bar" role="img" aria-label="1,165,605 input token breakdown: 645k document.json, 287k 7 native PDFs, and 233k 5 text PDFs plus evaluated bodies and motion report">
+            <span class="seg-cad" style="width:55.3%" title="document.json — 645,165 tokens (55.3%)"></span>
+            <span class="seg-pdf" style="width:24.7%" title="7 native PDFs (204 pp) — 287,482 tokens (24.7%)"></span>
+            <span class="seg-txt" style="width:20.0%" title="5 page-anchored NASA PDFs (211 pp) + 1,395 evaluated bodies + motion report — ~232,958 tokens (20.0%)"></span>
+          </div>
+          <ul class="tok-legend">
+            <li><i class="seg-cad"></i><b>645k</b> <code>document.json</code> (3,324 features)</li>
+            <li><i class="seg-pdf"></i><b>287k</b> 7 native PDFs (204 pp, drawings/tables)</li>
+            <li><i class="seg-txt"></i><b>~233k</b> 5 text NASA PDFs (211 pp) + 1,395 bodies &amp; motion report</li>
+          </ul>
+          <p class="arch-econ"><b>Cost:</b> Round 1 warm cache hit <code>1,165,568 / 1,165,605</code> (<code>$0.0258</code>) · Round 2 cold self-repair (<code>$0.1172</code>, <code>applied=6, rejected=0</code>) · Verifier: <code>solidcraft-cli 0.67.1</code> + verbatim page checker.</p>
+        </div>
+        <div class="arch-block">
+          <h2>Honest limits</h2>
+          <ul class="limits-list">
+            <li><b>Single-run variance (n=1):</b> Pololu 25D (<code>±9.05</code> vs <code>8.5 mm</code>) and NASA-RP-1228 edge distance (<code>1.33D &lt; 1.5D</code>) were caught by the excerpt run, not full context.</li>
+            <li><b>RAG scope:</b> To simulate a small-context slice, the excerpt run received 18 BM25 PDF pages, 5 components, and <code>wheels[:2]</code>; both runs received the same motion-symptom summary.</li>
+            <li><b>6 vs 24 edits:</b> Savant’s autonomous Round 2 patch moved all 6 hub flanges (<code>0/6</code> wheels broken). The slider &amp; video show the separate 24-edit reference fix that also rotates each D-shaft, barrel, and grub screw.</li>
+            <li><b>Modeling &amp; material notes:</b> Flange material is <code>Default</code> (reported volumes are geometric interpenetration). On <code>F4</code>/<code>F6</code>, Savant speculated overlap blocked motion; SolidCraft returned <code>unconnected</code> / <code>moved=false</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <footer><span>MotionProof / Rover-v7.solidcraft · Recorded audit · <a href="https://github.com/rahulkeswani13/motionproof" target="_blank" rel="noopener noreferrer">Source &amp; snapshot JSON ↗</a></span><a href="#overview">Back to top</a></footer>
   </main>
   <dialog id="testFilm" aria-labelledby="filmTitle" aria-describedby="filmCaption">
     <form method="dialog">

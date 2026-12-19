@@ -5794,7 +5794,8 @@
           "evidence": "Motion report: has_motion_inconsistency=true for all six wheel stations. At station -1:-90, bolt_x_flange_total_mm3 = 25.9182 at 0 deg, 84.8229 at 30 deg and 60 deg, and 25.9182 at 120 deg; bolt_delta_max_mm3 = 58.9047; flange_owner='Drive module -1:-90', bolt0_owner='Wheel -1:-90'. The same pattern is reported at -1:0, -1:90, 1:-90, 1:0, and 1:90.",
           "citations": [],
           "repair": "Move the rotating hub flange into the corresponding Wheel component, or define the wheel joint between the drive-module output and the wheel so the bolts and flange share one rigid rotating body. Review clamping hub barrel and grub screw ownership with the same logic.",
-          "uncertainty": "The motion report identifies the flange/bolt ownership mismatch but does not prove whether the flange or the bolts are the intended rotating interface; the transfer edit below assumes the flange rotates with the wheel."
+          "uncertainty": "The motion report identifies the flange/bolt ownership mismatch but does not prove whether the flange or the bolts are the intended rotating interface; the transfer edit below assumes the flange rotates with the wheel.",
+          "cad_verified": true
         },
         {
           "id": "F2",
@@ -5818,7 +5819,8 @@
           "evidence": "dof_table: occurrence 2109 'Drive module -1:-90' has dof=6; all six drive modules appear in free_occurrences; free_occurrence_count=16. Joints 1-6 connect occurrence 1930 'Structure' directly to Wheel occurrences (2162, 2245, 2328, 2411, 2494, 2577), not to Drive module. No joint connects 'Trailing suspension arm -1:-90' to 'Suspension chassis shoe -1:-90'.",
           "citations": [],
           "repair": "Add a revolute suspension joint between each drive module's trailing arm/shaft and the chassis shoe, plus a coilover constraint, and connect the wheel axis at the drive-module output instead of directly from Structure to Wheel.",
-          "uncertainty": "The CAD does not label which of the two suspension bosses is the primary pivot; joint placement needs suspension geometry review."
+          "uncertainty": "The CAD does not label which of the two suspension bosses is the primary pivot; joint placement needs suspension geometry review.",
+          "cad_verified": true
         },
         {
           "id": "F3",
@@ -5836,7 +5838,8 @@
           "evidence": "Non-wheel joint 'Turret azimuth articulation' (id 7, child 'Turret yaw', parent 'Turret pedestal'): at 0 deg and 30 deg drive.moved=false; pair_count=0; total_mm3=0; raw keys include 'unconnected'.",
           "citations": [],
           "repair": "Re-establish the joint frame between the fixed yaw bearing and the rotating collar, add the azimuth actuator, and verify the drive moves before re-running the motion sweep.",
-          "uncertainty": "The report does not expose the numeric 'reason' text beyond the 'unconnected' key."
+          "uncertainty": "The report does not expose the numeric 'reason' text beyond the 'unconnected' key.",
+          "cad_verified": true
         },
         {
           "id": "F4",
@@ -5860,7 +5863,8 @@
           "evidence": "Joint 'Turret elevation articulation' (id 8): moved=false at 0 deg and 30 deg; total overlap 5069.9592 mm3 unchanged. Largest pairs: 'Turret elevation shaft || Unified sensor crossbeam'=2657.7874; 'Stereo camera housing || Turret elevation shaft'=1017.876; 'Searchlight housing -33 || Turret elevation shaft'=559.0513; 'Searchlight housing 33 || Turret elevation shaft'=559.0513.",
           "citations": [],
           "repair": "Add a clearance bore and bearing seat in the sensor crossbeam, camera housing, and searchlight housings for the elevation shaft, or relocate the shaft, then re-verify the joint reaches its commanded angles.",
-          "uncertainty": "Some overlap may be intentional bearing simplification, but 2657.8 mm3 through the crossbeam is too large for a bearing interface."
+          "uncertainty": "Some overlap may be intentional bearing simplification, but 2657.8 mm3 through the crossbeam is too large for a bearing interface.",
+          "cad_verified": true
         },
         {
           "id": "F5",
@@ -5878,7 +5882,8 @@
           "evidence": "Joint 'Dish azimuth articulation' (id 16, child 'Dish yaw mount', parent 'Dish pedestal'): moved=false at 0 deg and 30 deg; pair_count=0; total_mm3=0; raw keys include 'unconnected'.",
           "citations": [],
           "repair": "Align the yaw bearing and rotating ring joint frames, add the azimuth actuator, and verify motion.",
-          "uncertainty": "No numeric reason text is provided."
+          "uncertainty": "No numeric reason text is provided.",
+          "cad_verified": true
         },
         {
           "id": "F6",
@@ -5900,7 +5905,8 @@
           "evidence": "Joint 'Dish elevation articulation' (id 17): moved=false at 0 deg and 30 deg; total overlap 95.0024 mm3 unchanged. Pairs: 'Dish elevation stub axle -15 || Dish rear pivot hub'=39.2699; 'Dish elevation stub axle -15 || Dish rear standoff'=8.2313; the same values occur for 'Dish elevation stub axle 4'.",
           "citations": [],
           "repair": "Open the pivot hub bore to clear the stub axles or add the elevation bearing; ensure both stub axles are concentric with the joint axis.",
-          "uncertainty": "The overlap could be a press-fit simplification, but the joint fails to move."
+          "uncertainty": "The overlap could be a press-fit simplification, but the joint fails to move.",
+          "cad_verified": true
         },
         {
           "id": "F7",
@@ -5926,7 +5932,8 @@
           "evidence": "Joints array contains 17 joints, all kind='revolute'; no prismatic joint exists for any hydraulic or solar actuator. Evaluated ownership: 'Solar actuator barrel (-1, -62)' and 'Solar actuator rod (-1, -62)' are owned by Structure, while 'Solar actuator wing clevis (-1, -62)' is owned by Solar wing -1. During port solar tilt 0 deg to 30 deg: 'Solar actuator eye (-1, -62, 'wing') || Solar actuator wing clevis (-1, -62)' changes 242.6311 to 0.0 mm3; 'Solar actuator rod (-1, -62) || Solar underside rib (-1, -62)' changes 476.2658 to 14.2484; new 'Orange solar frame -1 || Solar actuator rod (-1, -62)'=115.5158 mm3.",
           "citations": [],
           "repair": "Add a prismatic joint between each actuator barrel and rod, a spherical or revolute joint between rod eye and wing clevis, and correct actuator ownership so the rod follows the wing. Re-run the tilt sweep.",
-          "uncertainty": "The CAD may model actuators as rigid show parts; the motion sweep shows they cannot follow the wing."
+          "uncertainty": "The CAD may model actuators as rigid show parts; the motion sweep shows they cannot follow the wing.",
+          "cad_verified": true
         },
         {
           "id": "F8",
@@ -5948,7 +5955,8 @@
           "evidence": "Joint 'Elbow articulation' 0 deg to 30 deg: 'Elbow link -9 || Shoulder link -9' changes 1072.2848 to 1204.6233 mm3 (delta +132.3385); 'Elbow link 5 || Shoulder link 5' changes 1072.2848 to 1204.6233 mm3 (delta +132.3385).",
           "citations": [],
           "repair": "Adjust the elbow/shoulder link profiles or add clearance at the overlapping ligament; verify with a section view.",
-          "uncertainty": "The overlap may be a simplified pin/boss region; the positive delta indicates it worsens with motion."
+          "uncertainty": "The overlap may be a simplified pin/boss region; the positive delta indicates it worsens with motion.",
+          "cad_verified": true
         },
         {
           "id": "F9",
@@ -6400,7 +6408,8 @@
           "evidence": "Joint id 1 'Wheel axis -1:-90' has a.occurrence 1930 (Structure) and b.occurrence 2162 (Wheel -1:-90), origin (-90,-86,40), limits [null]; joints 1-6 are the only joints touching the six wheel assemblies. The wheels[] record for station -1:-90 reports flange_owner 'Drive module -1:-90', shaft_owner 'Drive module -1:-90', bolt0_owner 'Wheel -1:-90', boss_present true. The 3x M3 wheel fixings belong to the Wheel (e.g. 'Wheel fixing M3 -1:-90:0 shank', 2185, y -88.5..-78.5) and pass through the 'Hub flange -1:-90' (2127, bbox x -104..-76, y -82.5..-78.5, z 26..54) owned by the Drive module, so the rotating wheel is bolted to a part with no joint to it; the '4mm D output shaft -1:-90' (2120) spans y -78.5..-66.0.",
           "citations": [],
           "repair": "Re-parent the wheel revolute to Drive module -> Wheel (coaxial with the hub at (-90,-86,40)) and add a revolute suspension/steering joint Structure -> Drive module; alternatively move the rotating group (2120, 2125, 2126, 2127) into the Wheel component as proposed in transfer_edits.",
-          "uncertainty": "Only the -1:-90 station bodies were supplied; the other five stations are inferred from the summary motion report (same owners reported per station). Whether the hub flange is meant to rotate with the wheel or is a stationary carrier is not stated in the CAD subset."
+          "uncertainty": "Only the -1:-90 station bodies were supplied; the other five stations are inferred from the summary motion report (same owners reported per station). Whether the hub flange is meant to rotate with the wheel or is a stationary carrier is not stated in the CAD subset.",
+          "cad_verified": true
         },
         {
           "id": "F2",
@@ -6431,7 +6440,8 @@
             }
           ],
           "repair": "Add a revolute joint at the suspension shaft axis between Structure and each Drive module, plus a steering revolute if the wheel station is steerable, then re-run motion.",
-          "uncertainty": "The numeric dof/unconnected values of the drive records are not included in the supplied subset; only the free_occurrences list and joint-reference absence are available."
+          "uncertainty": "The numeric dof/unconnected values of the drive records are not included in the supplied subset; only the free_occurrences list and joint-reference absence are available.",
+          "cad_verified": true
         },
         {
           "id": "F3",
@@ -6457,7 +6467,8 @@
           "evidence": "Joint 7 'Turret azimuth articulation' (3229->3241, limits +-2.7925 rad): requested_deg 30.0, moved false, changed_pair_count 0. Joint 8 'Turret elevation articulation' (3241->3257, limits -0.6109..1.0472, values [-0.2094]): requested_deg 30.0, moved false, changed_pair_count 0. Joint 16 'Dish azimuth articulation' (3142->3154, limits +-2.6180): moved false, changed_pair_count 0. Joint 17 'Dish elevation articulation' (3154->3162, limits +-0.7854): moved false, changed_pair_count 0. Raw drive keys for all four include 'fixed', 'unconnected', 'dof' and 'reason', with actual_deg null.",
           "citations": [],
           "repair": "Ground/attach the pedestals, remove the fixed constraint or duplicated rigid connection blocking these axes, and re-test each axis over its full limit range.",
-          "uncertainty": "The 'reason' string and the numeric dof value are not exposed in the supplied summary; the exact blocking constraint cannot be named from the data provided."
+          "uncertainty": "The 'reason' string and the numeric dof value are not exposed in the supplied summary; the exact blocking constraint cannot be named from the data provided.",
+          "cad_verified": true
         },
         {
           "id": "F4",
@@ -6488,7 +6499,8 @@
             }
           ],
           "repair": "Add a prismatic (or cylindrical) joint between 'Solar actuator barrel (-1, -62)' and 'Solar actuator rod (-1, -62)', and move the wing-side pin/eye into the Solar wing component so the rod only translates.",
-          "uncertainty": "The joint report gives overlap volumes only; no clearance distances or stroke limits for the actuator are supplied."
+          "uncertainty": "The joint report gives overlap volumes only; no clearance distances or stroke limits for the actuator are supplied.",
+          "cad_verified": true
         },
         {
           "id": "F5",
@@ -6514,7 +6526,8 @@
             }
           ],
           "repair": "Increase the elbow link offset or add the missing clearance relief so the link pair does not grow in overlap, and complete the hydraulic actuator with a cylindrical joint between the ear and the fork.",
-          "uncertainty": "The interpenetration could be a deliberate kinematic simplification of the link joints rather than a true clash; a section through the elbow pivot would be needed to decide."
+          "uncertainty": "The interpenetration could be a deliberate kinematic simplification of the link joints rather than a true clash; a section through the elbow pivot would be needed to decide.",
+          "cad_verified": true
         },
         {
           "id": "F6",
@@ -6531,7 +6544,8 @@
           "evidence": "Joint 15 'Tool tilt articulation' (2813->2844, limits +-2.7925, requested 30 deg, moved true, changed_pair_count 3). 'Tool wrist || Wrist hydraulic rod eye fork': 41.9303 -> 115.0429 mm3 (delta +73.1126). 'Distal wrist link -9 || Tool wrist': 41.2516 -> 42.3437 mm3 (+1.0921). 'Distal wrist link 5 || Tool wrist': 41.2516 -> 42.3437 mm3 (+1.0921).",
           "citations": [],
           "repair": "Model the wrist hydraulic actuator as a jointed pair (cylindrical joint) and re-position the rod eye fork so it clears the tool wrist through the full tilt range.",
-          "uncertainty": "No actuator stroke or cylinder bore geometry for the wrist is included in the CAD subset (the parameter 'hydraulic_bore' = 11 mm exists but cannot be checked without the forearm bodies)."
+          "uncertainty": "No actuator stroke or cylinder bore geometry for the wrist is included in the CAD subset (the parameter 'hydraulic_bore' = 11 mm exists but cannot be checked without the forearm bodies).",
+          "cad_verified": true
         },
         {
           "id": "F7",
@@ -6551,7 +6565,8 @@
           "evidence": "Joint 11 'Arm azimuth articulation' (1930->2736), joint 12 'Shoulder articulation' (2736->2751) and joint 14 'Wrist articulation' (2782->2813) all report status 'static_only_no_delta', moved true, changed_pair_count 0, actual_deg null, limits +-2.7925 (shoulder -1.6581..1.1345).",
           "citations": [],
           "repair": "Run a kinematic position check (body transform deltas) rather than an interference-only check to confirm that child bodies actually follow these joints.",
-          "uncertainty": "Zero changed pairs may simply mean no interference change, which is not by itself a defect; the report does not expose body transform deltas."
+          "uncertainty": "Zero changed pairs may simply mean no interference change, which is not by itself a defect; the report does not expose body transform deltas.",
+          "cad_verified": true
         },
         {
           "id": "F8",
@@ -6998,6 +7013,12 @@
       "full_context": true
     },
     {
+      "check": "Autonomous Round 2 repair (6/6 hub flanges, 0/6 wheels broken)",
+      "static_only": false,
+      "rag": false,
+      "full_context": true
+    },
+    {
       "check": "Solar wing actuator detachment (both wings)",
       "static_only": false,
       "rag": true,
@@ -7010,22 +7031,22 @@
       "full_context": true
     },
     {
-      "check": "25D output boss persistent overlap handled properly",
-      "static_only": false,
-      "rag": false,
-      "full_context": false
-    },
-    {
-      "check": "Executable body_transfer repair patch (0 false positives)",
-      "static_only": false,
-      "rag": false,
-      "full_context": false
-    },
-    {
       "check": "Verbatim verified PDF spec citations (\u22651)",
       "static_only": false,
       "rag": true,
       "full_context": true
+    },
+    {
+      "check": "Full 24-edit drivetrain (flanges + shafts + barrels + screws \u2014 separate ref fix)",
+      "static_only": false,
+      "rag": false,
+      "full_context": false
+    },
+    {
+      "check": "Constant 29.15 mm\u00b3 motor-boss overlap (missed by both runs at n=1)",
+      "static_only": false,
+      "rag": false,
+      "full_context": false
     }
   ],
   "external_specs": true

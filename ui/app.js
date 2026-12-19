@@ -76,23 +76,35 @@ function overview() {
     return result?.bolt_delta_max_mm3 === 0 && result.sweep?.length === 5
       && result.sweep.every(s => s.bolt_x_flange_complete && (s.angle_deg === 0 || s.drive?.moved));
   });
-  $("#headline").textContent = allSix ? "Savant found a hidden fault on all six wheels."
+  $("#headline").textContent = allSix ? "1,395 solids. 415 pages. 1.165M tokens."
     : "Can Savant spot a fault that only appears in motion?";
   $("#story").textContent = allSix
-    ? `In the 3D model, the wheels turned but their mounting plates stayed still. MotionProof gave Savant ${parts ? "all " + num(parts) + " parts" : "the full design"}, motion tests and ${pages ? num(pages) + " pages of " : ""}specs in one request.`
+    ? "One SubQ Savant 1.4 pass broke the 120° false-pass trap across all six wheels—and audited solar wings, turret/dish drives, and NASA & datasheet specs together."
     : "MotionProof checks how parts move together before anyone builds the rover. It compares what Savant can find using excerpts with what it can find using the complete design.";
+  const stats = $("#heroStats");
+  if (stats && full?.status === "completed") {
+    const hitPct = full.prompt_tokens ? (full.cached_tokens / full.prompt_tokens * 100).toFixed(3) : "0";
+    const brokenAfter = data.patched_cad?.wheels?.filter(w => w.has_motion_inconsistency).length;
+    stats.innerHTML = [
+      `<b>${num(full.prompt_tokens)}</b> tokens`,
+      `<b>${hitPct}%</b> cached ($${num(full.est_cost_usd, 4)})`,
+      pages ? `<b>${num(pages)}</b> PDF pp` : "",
+      `<b>4</b> fault classes`,
+      Number.isInteger(brokenAfter) ? `<b>${brokenAfter}/${total}</b> broken after R2` : "",
+    ].filter(Boolean).map(s => `<span>${s}</span>`).join("");
+  }
   const wheelRow = (label,n) => `<div><span>${label}</span>
     <span class="wheels" aria-hidden="true">${wheels.map((_,i) =>
       `<i class="${i<n ? "found" : ""}"></i>`).join("")}</span>
     <b>${num(n)}/${total}</b> wheels identified</div>`;
   $("#coverage").innerHTML = compared && total
     ? wheelRow("With excerpts",rag.cad_score.wheels_found) + wheelRow("With full context",found) : "";
-  wheelHeading = fixed ? "The fix kept the bolts aligned on all six wheels" : "What happens when the wheel turns?";
+  wheelHeading = fixed ? "All six wheels cleared the 120° false-pass trap" : "What happens when the wheel turns?";
   wheelStory = fixed
-    ? "Savant made each plate turn with its wheel. SolidCraft independently checked bolt alignment at five angles from 0° to 120°."
+    ? "At 30°, bolts penetrate the stationary plate (84.823 mm³); at 120°, they snap into the next holes (25.918 mm³). Savant moved all six plates so every angle from 0° to 120° stays flat."
     : "The bolts should stay in their holes as the wheel turns. Drag the divider to compare the two designs.";
   $("#testCaption").innerHTML = fixed
-    ? "<b>Measurements</b> Savant changed just the six plates. The chart shows one wheel. A flat line means the bolts stay aligned."
+    ? "<b>Visual vs. Chart</b> Slider/video show the 24-edit reference fix (flange + D-shaft + barrel + screw). The chart plots Savant’s autonomous 6-edit Round 2 fix (flat 25.918 mm³ across all 6 wheels)."
     : "<b>Measurements</b> The chart shows one wheel. Reference values appear when a motion report is unavailable.";
   $("#method").textContent = compared
     ? `Both runs used the same model and question. The first saw part of the design and 18 selected pages. The second saw the complete rover and all 12 documents together (${num(full.prompt_tokens)} input tokens).`
